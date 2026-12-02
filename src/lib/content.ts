@@ -212,9 +212,30 @@ export function homeworkSlugsUpToLesson(
   maxLesson?: number,
 ): string[] {
   return HOMEWORK_TASKS.filter(
-    (t) =>
-      t.track === track && t.topic === topic && (maxLesson == null || t.lesson <= maxLesson),
+    (t) => t.track === track && t.topic === topic && (maxLesson == null || t.lesson <= maxLesson),
   ).map((t) => t.slug);
+}
+
+/**
+ * Practice-task slugs for every topic whose lessons are ALL complete (tasks and
+ * quiz). Boss battles draw only from these, so a timed mixed run never tests
+ * something the student has not been taught. A topic with no lessons never
+ * counts - there is nothing for the student to have completed.
+ */
+export function practiceSlugsForCompletedTopics(
+  track: TrackKey,
+  passedTaskSlugs: Set<string>,
+  quizPassedLessonSlugs: Set<string>,
+): Set<string> {
+  const result = new Set<string>();
+  for (const topic of topicsWithLessons(track)) {
+    const lessons = lessonsForTopic(track, topic);
+    if (!lessons.every((l) => isLessonComplete(l.slug, passedTaskSlugs, quizPassedLessonSlugs))) {
+      continue;
+    }
+    for (const p of practiceTasksForTopic(track, topic)) result.add(p.slug);
+  }
+  return result;
 }
 
 export function quizForLesson(lessonSlug: string) {
