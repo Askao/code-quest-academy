@@ -1121,6 +1121,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-files-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 15,
@@ -1152,6 +1153,7 @@
     },
     {
       "slug": "gcse-files-p-02",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 20,
@@ -1183,6 +1185,7 @@
     },
     {
       "slug": "gcse-files-p-03",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 20,
@@ -1214,6 +1217,7 @@
     },
     {
       "slug": "gcse-files-p-04",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 30,
@@ -1245,6 +1249,7 @@
     },
     {
       "slug": "gcse-files-p-05",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 30,
@@ -1280,6 +1285,7 @@
     },
     {
       "slug": "gcse-files-p-06",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 2,
       "xp": 20,
@@ -1315,6 +1321,7 @@
     },
     {
       "slug": "gcse-files-p-07",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 3,
       "xp": 25,
@@ -1350,6 +1357,7 @@
     },
     {
       "slug": "gcse-files-p-08",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1385,6 +1393,7 @@
     },
     {
       "slug": "gcse-files-p-09",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 30,
@@ -1420,6 +1429,7 @@
     },
     {
       "slug": "gcse-files-p-10",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 35,
@@ -1455,6 +1465,7 @@
     },
     {
       "slug": "gcse-files-p-11",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1482,6 +1493,7 @@
     },
     {
       "slug": "gcse-files-p-12",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1509,6 +1521,7 @@
     },
     {
       "slug": "gcse-files-p-13",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1536,6 +1549,7 @@
     },
     {
       "slug": "gcse-files-p-14",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1563,6 +1577,7 @@
     },
     {
       "slug": "gcse-files-p-15",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1590,6 +1605,7 @@
     },
     {
       "slug": "gcse-files-p-16",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1621,6 +1637,7 @@
     },
     {
       "slug": "gcse-files-p-17",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1652,6 +1669,7 @@
     },
     {
       "slug": "gcse-files-p-18",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1687,6 +1705,7 @@
     },
     {
       "slug": "gcse-files-p-19",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1718,6 +1737,7 @@
     },
     {
       "slug": "gcse-files-p-20",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1753,6 +1773,7 @@
     },
     {
       "slug": "gcse-files-p-s1",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1789,6 +1810,7 @@
     },
     {
       "slug": "gcse-files-p-s2",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1821,6 +1843,7 @@
     },
     {
       "slug": "gcse-files-p-s3",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1857,6 +1880,7 @@
     },
     {
       "slug": "gcse-files-p-s4",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1884,6 +1908,99 @@
         {
           "stdin": "10",
           "expect": "Total plays: 10"
+        }
+      ]
+    }
+  ],
+  "projectTasks": [
+    {
+      "slug": "gcse-files-proj1a",
+      "tier": 4,
+      "difficulty": 2,
+      "xp": 30,
+      "group": "gcse-files-bigproj1",
+      "part": "A",
+      "title": "Shopping basket — Part A: save the basket",
+      "brief": "A shopping app saves each customer's basket to a file. The program is built in three parts — each part builds directly on the code you write for the one before it, so keep what you've written rather than starting over.\n\n**Part A.** Input a whole number N (at least 1). Then input N item names, one per line. Write each item to a file called `basket.txt`, one item per line. Then open `basket.txt` again, read it back, and print `Items saved: ` followed by how many lines the file has.\n\nExample: the items `milk`, `eggs`, `bread` prints `Items saved: 3`.",
+      "starter": "",
+      "hints": [
+        "Open the file in write mode (`\"w\"`) and write each item with a newline after it: `file.write(item + \"\\n\")`. Close the file before you read it back.",
+        "Open `basket.txt` again in read mode and use `readlines()`. The number of lines is `len(...)` of that list."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nmilk\neggs\nbread",
+          "expect": "Items saved: 3"
+        },
+        {
+          "stdin": "1\ntea",
+          "expect": "Items saved: 1"
+        },
+        {
+          "stdin": "4\napples\npears\nplums\ngrapes",
+          "expect": "Items saved: 4"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-files-proj1b",
+      "tier": 4,
+      "difficulty": 3,
+      "xp": 35,
+      "group": "gcse-files-bigproj1",
+      "part": "B",
+      "title": "Shopping basket — Part B: show the basket",
+      "brief": "**Part B.** Your code carries on from Part A — keep everything you already wrote and add to it. After the `Items saved` line, print every item that is in the file, one per line, starting each line with `- ` (a dash and a space). Remove the newline that is stored after each item before you print it.\n\nExample: the items `milk`, `eggs` prints:\n`Items saved: 2`\n`- milk`\n`- eggs`",
+      "starter": "",
+      "hints": [
+        "Each line from `readlines()` ends with a newline. `line.strip()` removes it.",
+        "Loop through the lines you already read: `for line in lines:` and print `\"- \" + line.strip()`."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nmilk\neggs\nbread",
+          "expect": "Items saved: 3\n- milk\n- eggs\n- bread"
+        },
+        {
+          "stdin": "1\ntea",
+          "expect": "Items saved: 1\n- tea"
+        },
+        {
+          "stdin": "4\napples\npears\nplums\ngrapes",
+          "expect": "Items saved: 4\n- apples\n- pears\n- plums\n- grapes"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-files-proj1c",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 40,
+      "group": "gcse-files-bigproj1",
+      "part": "C",
+      "title": "Shopping basket — Part C: is it in the basket?",
+      "brief": "**Part C.** Your code carries on from Part B — keep everything you already wrote and add to it. After the N items, input one more name: the item to look for. After the list you already print, print `Found` if that item is in the file, or `Not found` if it is not. The match must be exact.\n\nExample: the items `milk`, `eggs` and a search for `eggs` ends with `Found`.",
+      "starter": "",
+      "hints": [
+        "The item to look for is the next `input()` after the N items, so read it after the file loop.",
+        "Check each line with `line.strip() == wanted`, or build a list of the stripped items and use `in`."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nmilk\neggs\nbread\neggs",
+          "expect": "Items saved: 3\n- milk\n- eggs\n- bread\nFound"
+        },
+        {
+          "stdin": "3\nmilk\neggs\nbread\ncheese",
+          "expect": "Items saved: 3\n- milk\n- eggs\n- bread\nNot found"
+        },
+        {
+          "stdin": "1\ntea\nTea",
+          "expect": "Items saved: 1\n- tea\nNot found"
+        },
+        {
+          "stdin": "4\napples\npears\nplums\ngrapes\ngrapes",
+          "expect": "Items saved: 4\n- apples\n- pears\n- plums\n- grapes\nFound"
         }
       ]
     }

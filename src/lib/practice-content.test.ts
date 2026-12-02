@@ -52,7 +52,9 @@ test("every practice task is complete, and unique within its topic", () => {
         // all, or an empty program would pass it. Doesn't apply to SQL: a
         // task's schema and query are fixed, so there's only ever one result
         // to check (see SQL_TOPICS above).
-        assert.ok(p.tests.length >= 3, `${p.slug}: needs 3+ test cases`);
+        // A task that reads no input (print this, store that) has one fixed answer, so one case is right.
+        const readsNoInput = p.tests.every((x) => !x.stdin);
+        assert.ok(readsNoInput ? p.tests.length >= 1 : p.tests.length >= 3, `${p.slug}: needs 3+ test cases`);
         const inputs = p.tests.map((x) => x.stdin ?? "");
         assert.equal(new Set(inputs).size, inputs.length, `${p.slug}: repeated test input`);
       }
@@ -65,6 +67,22 @@ test("every practice task has a database row", () => {
   for (const { data } of topics) {
     for (const p of data.practiceTasks ?? []) {
       assert.ok(migrations.includes(`'${p.slug}'`), `${p.slug}: no challenges row in any migration`);
+    }
+  }
+});
+
+test("every lesson has at least 5 practice tasks of its own, and every practice task names a real lesson", () => {
+  for (const { data } of topics) {
+    const lessonCount = (data as unknown as { lessons?: unknown[] }).lessons?.length ?? 0;
+    if (lessonCount === 0) continue;
+    const counts = new Map<number, number>();
+    for (const p of data.practiceTasks ?? []) {
+      const lesson = (p as unknown as { lesson?: number }).lesson;
+      assert.ok(lesson && lesson >= 1 && lesson <= lessonCount, `${p.slug}: lesson ${lesson} is not one of the topic's ${lessonCount} lessons`);
+      if (!p.stretch) counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
+    }
+    for (let l = 1; l <= lessonCount; l++) {
+      assert.ok((counts.get(l) ?? 0) >= 5, `${data.topic} lesson ${l}: only ${counts.get(l) ?? 0} practice tasks (need 5)`);
     }
   }
 });

@@ -536,6 +536,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-combining-techniques-p-01",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -567,6 +568,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-02",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -598,6 +600,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-03",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -637,6 +640,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-04",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -668,6 +672,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-05",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -703,6 +708,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-06",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -734,6 +740,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-07",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -769,6 +776,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-08",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -800,6 +808,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-09",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -835,6 +844,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-10",
+      "lesson": 1,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -870,6 +880,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-11",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -905,6 +916,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-12",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -940,6 +952,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-13",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -974,7 +987,76 @@
       ]
     },
     {
+      "slug": "gcse-combining-techniques-p-14",
+      "lesson": 3,
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Bus fares",
+      "brief": "A bus charges each passenger by age:\n- under 5: free\n- 5 to 15: £1\n- 16 or over: £2\n\nInput a whole number N (at least 1), the number of passengers. Then input each passenger's age (a whole number), one per line.\n\nPrint `Total: £` followed by the total fare for everyone.\n\nExample: the ages `4`, `10`, `30` prints `Total: £3`.",
+      "starter": "",
+      "hints": [
+        "Use a `for` loop that runs N times. Inside it, work out one passenger's fare with `if`, `elif` and `else`.",
+        "Add each fare to a running `total` that starts at 0. Print it after the loop."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n4\n10\n30",
+          "expect": "Total: £3"
+        },
+        {
+          "stdin": "1\n70",
+          "expect": "Total: £2"
+        },
+        {
+          "stdin": "4\n2\n5\n16\n15",
+          "expect": "Total: £4"
+        },
+        {
+          "stdin": "2\n0\n3",
+          "expect": "Total: £0"
+        },
+        {
+          "stdin": "5\n5\n15\n16\n4\n4",
+          "expect": "Total: £4"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-combining-techniques-p-15",
+      "lesson": 3,
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Warm days",
+      "brief": "Input a whole number N (at least 1), the number of temperature readings. Then input N readings (whole numbers), one per line.\n\nA day is warm if its reading is over 20.\n\nPrint two lines: `Warmest: ` followed by the highest reading, and `Warm days: ` followed by how many readings were over 20.\n\nExample: the readings `18`, `22`, `25`, `19` prints:\n`Warmest: 25`\n`Warm days: 2`",
+      "starter": "",
+      "hints": [
+        "Keep two things as you loop: the highest reading so far, and a count of warm days. Start `warmest` with the first reading, or with a very low number.",
+        "For each reading, update `warmest` if the reading is higher, and add 1 to the count if the reading is over 20."
+      ],
+      "tests": [
+        {
+          "stdin": "4\n18\n22\n25\n19",
+          "expect": "Warmest: 25\nWarm days: 2"
+        },
+        {
+          "stdin": "1\n30",
+          "expect": "Warmest: 30\nWarm days: 1"
+        },
+        {
+          "stdin": "3\n10\n11\n12",
+          "expect": "Warmest: 12\nWarm days: 0"
+        },
+        {
+          "stdin": "5\n21\n20\n22\n19\n23",
+          "expect": "Warmest: 23\nWarm days: 3"
+        }
+      ]
+    },
+    {
       "slug": "gcse-combining-techniques-p-s1",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1011,6 +1093,7 @@
     },
     {
       "slug": "gcse-combining-techniques-p-s2",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,

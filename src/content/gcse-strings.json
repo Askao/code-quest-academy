@@ -1221,6 +1221,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-strings-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1252,6 +1253,7 @@
     },
     {
       "slug": "gcse-strings-p-02",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1283,6 +1285,7 @@
     },
     {
       "slug": "gcse-strings-p-03",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1318,6 +1321,7 @@
     },
     {
       "slug": "gcse-strings-p-04",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 20,
@@ -1349,6 +1353,7 @@
     },
     {
       "slug": "gcse-strings-p-05",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1388,6 +1393,7 @@
     },
     {
       "slug": "gcse-strings-p-06",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 2,
       "xp": 15,
@@ -1423,6 +1429,7 @@
     },
     {
       "slug": "gcse-strings-p-07",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1458,6 +1465,7 @@
     },
     {
       "slug": "gcse-strings-p-08",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1493,6 +1501,7 @@
     },
     {
       "slug": "gcse-strings-p-09",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1528,6 +1537,7 @@
     },
     {
       "slug": "gcse-strings-p-10",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 30,
@@ -1563,6 +1573,7 @@
     },
     {
       "slug": "gcse-strings-p-11",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1594,6 +1605,7 @@
     },
     {
       "slug": "gcse-strings-p-12",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1625,6 +1637,7 @@
     },
     {
       "slug": "gcse-strings-p-13",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1656,6 +1669,7 @@
     },
     {
       "slug": "gcse-strings-p-14",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1691,6 +1705,7 @@
     },
     {
       "slug": "gcse-strings-p-15",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1730,6 +1745,7 @@
     },
     {
       "slug": "gcse-strings-p-16",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1765,6 +1781,7 @@
     },
     {
       "slug": "gcse-strings-p-17",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1796,6 +1813,7 @@
     },
     {
       "slug": "gcse-strings-p-18",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1839,6 +1857,7 @@
     },
     {
       "slug": "gcse-strings-p-19",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1874,6 +1893,7 @@
     },
     {
       "slug": "gcse-strings-p-20",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1909,6 +1929,7 @@
     },
     {
       "slug": "gcse-strings-p-s1",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1949,6 +1970,7 @@
     },
     {
       "slug": "gcse-strings-p-s2",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1989,6 +2011,7 @@
     },
     {
       "slug": "gcse-strings-p-s3",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2029,6 +2052,7 @@
     },
     {
       "slug": "gcse-strings-p-s4",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,

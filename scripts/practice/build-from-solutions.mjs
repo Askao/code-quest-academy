@@ -7,7 +7,7 @@
 // A level: TRACK=alevel (topic keys such as "recursion" or "data structures"; the
 // file is src/content/alevel-<topic>.json, created if it does not exist).
 // Homework pool instead of practice: KIND=homework (slugs ...-hw-NN, rows are
-// homework_only). Both default to GCSE practice.
+// homework_only). Both default to GCSE practice. A practice task may set `lesson` (the lesson it practises).
 //
 // An authoring file exports `tasks`: { key, tier, difficulty, xp, title, brief,
 // hints: [a, b], inputs: [stdin, ...], solution, stretch?, starter? }. Without
@@ -87,8 +87,10 @@ for (const t of tasks) {
     tests.push({ stdin, expect: r.output });
     console.log(`  ${JSON.stringify(stdin).padEnd(38)} => ${JSON.stringify(r.output)}`);
   }
-  if (tests.length < 3) { bad++; console.log("  TOO FEW TESTS"); }
-  if (new Set(tests.map((x) => x.expect)).size < 2) { bad++; console.log("  EVERY TEST GIVES THE SAME ANSWER"); }
+  // A task that reads no input has one fixed answer (mark it `fixed: true` and give it inputs: [""]).
+  if (!t.fixed && tests.length < 3) { bad++; console.log("  TOO FEW TESTS"); }
+  if (!t.fixed && new Set(tests.map((x) => x.expect)).size < 2) { bad++; console.log("  EVERY TEST GIVES THE SAME ANSWER"); }
+  if (t.fixed && t.inputs.some((x) => x !== "")) { bad++; console.log("  A FIXED TASK MUST NOT USE INPUT"); }
   if (t.hints.length < 2) { bad++; console.log("  NEEDS TWO HINTS"); }
   const empty = await run("", t.inputs[0]);
   if (!empty.error && empty.output === tests[0]?.expect) { bad++; console.log("  AN EMPTY PROGRAM PASSES"); }
@@ -98,7 +100,7 @@ for (const t of tasks) {
     if (fails === 0) { bad++; console.log("  THE STARTER ALREADY PASSES"); }
   }
   pool.set(slug, {
-    slug, ...(KIND === "homework" ? { lesson: 1 } : {}), tier: t.tier, difficulty: t.difficulty, xp: t.xp, ...(t.stretch ? { stretch: true } : {}),
+    slug, ...(KIND === "homework" ? { lesson: 1 } : t.lesson ? { lesson: t.lesson } : {}), tier: t.tier, difficulty: t.difficulty, xp: t.xp, ...(t.stretch ? { stretch: true } : {}),
     title: t.title, brief: t.brief, starter: t.starter ?? "", hints: t.hints, tests,
   });
   rows.push(`(${q(slug)}, ${q(TRACK)}, ${q(topic)}, ${q(t.title)}, 'See lesson content.', ${t.difficulty}, ${t.xp}, true)`);

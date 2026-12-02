@@ -1194,6 +1194,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-lists-p-01",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1225,6 +1226,7 @@
     },
     {
       "slug": "gcse-lists-p-02",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1256,6 +1258,7 @@
     },
     {
       "slug": "gcse-lists-p-03",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 20,
@@ -1287,6 +1290,7 @@
     },
     {
       "slug": "gcse-lists-p-04",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1322,6 +1326,7 @@
     },
     {
       "slug": "gcse-lists-p-05",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 30,
@@ -1353,6 +1358,7 @@
     },
     {
       "slug": "gcse-lists-p-06",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 2,
       "xp": 15,
@@ -1388,6 +1394,7 @@
     },
     {
       "slug": "gcse-lists-p-07",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1423,6 +1430,7 @@
     },
     {
       "slug": "gcse-lists-p-08",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1462,6 +1470,7 @@
     },
     {
       "slug": "gcse-lists-p-09",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1497,6 +1506,7 @@
     },
     {
       "slug": "gcse-lists-p-10",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 30,
@@ -1532,6 +1542,7 @@
     },
     {
       "slug": "gcse-lists-p-11",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1559,6 +1570,7 @@
     },
     {
       "slug": "gcse-lists-p-12",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1586,6 +1598,7 @@
     },
     {
       "slug": "gcse-lists-p-13",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1617,6 +1630,7 @@
     },
     {
       "slug": "gcse-lists-p-14",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1644,6 +1658,7 @@
     },
     {
       "slug": "gcse-lists-p-15",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1683,6 +1698,7 @@
     },
     {
       "slug": "gcse-lists-p-16",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1718,6 +1734,7 @@
     },
     {
       "slug": "gcse-lists-p-17",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1757,6 +1774,7 @@
     },
     {
       "slug": "gcse-lists-p-18",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1788,6 +1806,7 @@
     },
     {
       "slug": "gcse-lists-p-19",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1827,6 +1846,7 @@
     },
     {
       "slug": "gcse-lists-p-20",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1858,6 +1878,7 @@
     },
     {
       "slug": "gcse-lists-p-s1",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1894,6 +1915,7 @@
     },
     {
       "slug": "gcse-lists-p-s2",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1934,6 +1956,7 @@
     },
     {
       "slug": "gcse-lists-p-s3",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1970,6 +1993,7 @@
     },
     {
       "slug": "gcse-lists-p-s4",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
