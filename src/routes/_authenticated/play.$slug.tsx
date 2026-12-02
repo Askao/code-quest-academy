@@ -23,6 +23,7 @@ import { pickChallenge, recordAttempt, type Challenge } from "@/lib/progress";
 import { shouldRestoreSolution } from "@/lib/saved-solution";
 import {
   completedTaskSlugs,
+  practiceSlugsForCompletedTopics,
   projectsForTopic,
   tasksForLesson,
   tasksInGroup,
@@ -88,7 +89,7 @@ function Play() {
   const editorColorScheme = useEditorColorScheme();
   const { slug } = Route.useParams();
   const search = Route.useSearch();
-  const { user } = useAuth();
+  const { user, isTeacher } = useAuth();
   const navigate = useNavigate();
 
   const [code, setCode] = useState("");
@@ -128,7 +129,7 @@ function Play() {
   // own task order) to material the student has actually covered, same as
   // Practice/Recap - see completedTaskSlugs in content.ts. A-level has no
   // lesson content yet, so this only meaningfully restricts GCSE.
-  const { data: onlySlugs } = useQuery({
+  const { data: coveredSlugs } = useQuery({
     queryKey: ["completed-task-slugs", user?.id, challenge?.track],
     enabled: !!user && !!challenge,
     queryFn: async () => {
@@ -150,7 +151,12 @@ function Play() {
         ),
       );
       const quizPassed = new Set((quizRes.data ?? []).map((r) => r.lesson_slug));
-      return completedTaskSlugs(challenge!.track, passedSlugs, quizPassed);
+      return {
+        // Lesson tasks covered so far (for non-practice "next" picks).
+        covered: completedTaskSlugs(challenge!.track, passedSlugs, quizPassed),
+        // Practice tasks from topics finished in lessons (for mixed boss battles).
+        boss: practiceSlugsForCompletedTopics(challenge!.track, passedSlugs, quizPassed),
+      };
     },
   });
 
@@ -533,7 +539,12 @@ function Play() {
       level: challenge.difficulty,
       excludeIds: [challenge.id],
       practiceOnly: isPracticeFamily,
-      ...(onlySlugs && !isPracticeFamily ? { onlySlugs } : {}),
+      ...(coveredSlugs && !isPracticeFamily ? { onlySlugs: coveredSlugs.covered } : {}),
+      // A mixed boss battle has no single topic, so keep every question after
+      // the first inside the topics this student has completed.
+      ...(coveredSlugs && search.mode === "boss" && !search.topic && !isTeacher
+        ? { onlySlugs: coveredSlugs.boss }
+        : {}),
     });
     if (!next) {
       toast.error("No more challenges here yet");

@@ -195,6 +195,23 @@ function Practice() {
     );
   };
 
+  // Boss battles are stricter than practice: a topic only counts once EVERY
+  // one of its lessons is complete (tasks and quiz), because a boss battle is
+  // timed and mixes difficulty - it should only test things already taught.
+  // Teachers skip the rule; A level has no lesson content yet so it is exempt;
+  // a GCSE topic with no lessons has nothing to complete, so it is left out.
+  const topicCompleted = (topic: string) => {
+    if (isTeacher) return true;
+    if (track !== "gcse") return true;
+    const lessons = lessonsForTopic(track, topic);
+    return (
+      lessons.length > 0 &&
+      lessons.every((l) =>
+        isLessonComplete(l.slug, data?.passedSlugs ?? new Set(), data?.quizPassed ?? new Set()),
+      )
+    );
+  };
+
   // Capstone Projects has no lessons of its own, so the usual "finish a
   // lesson in this topic" unlock rule doesn't apply (and would trivially
   // unlock it for everyone, since lessons.length === 0 above). It unlocks
@@ -232,18 +249,31 @@ function Practice() {
         )
       : undefined;
 
+  // The mixed boss battle draws only from topics the student has fully
+  // finished in lessons.
+  const bossTopics = practiceTopics.filter((t) => topicCompleted(t.key));
+  const bossSlugs =
+    track === "gcse"
+      ? new Set(bossTopics.flatMap((t) => practiceTasksForTopic(track, t.key).map((p) => p.slug)))
+      : undefined;
+
   const start = async (topic: string | undefined, mode: "practice" | "boss") => {
+    if (mode === "boss" && (topic ? !topicCompleted(topic) : bossTopics.length === 0)) {
+      toast.error("Finish every lesson in a topic to unlock its boss battle");
+      return;
+    }
     // Mixed boss battles (no single topic) pull from every topic they've
     // unlocked at once - pitched a notch above their current average so
     // it's a genuine stretch, not their everyday level.
     const level = topic ? levelFor(topic) : Math.min(5, overallLevel() + 1);
+    const onlySlugs = mode === "boss" ? bossSlugs : mixedPracticeSlugs;
     const challenge = await pickChallenge({
       track,
       ...(topic ? { topic } : {}),
       level,
       excludeIds: data?.recent ?? [],
       practiceOnly: true,
-      ...(!topic && mixedPracticeSlugs && !isTeacher ? { onlySlugs: mixedPracticeSlugs } : {}),
+      ...(!topic && !isTeacher && onlySlugs ? { onlySlugs } : {}),
     });
     if (!challenge) {
       toast.error(
@@ -326,6 +356,28 @@ function Practice() {
           Every session pulls a different challenge, chosen from your current level in that topic.
         </p>
       </div>
+
+      <section
+        className="panel flex flex-wrap items-center gap-4 p-5"
+        aria-labelledby="boss-heading"
+      >
+        <div className="flex-1">
+          <h2 id="boss-heading" className="text-lg font-semibold">
+            Boss battle
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Ten minutes of mixed tasks, 1.25× XP. How many can you clear?
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {bossTopics.length > 0
+              ? `Draws from the topics you have finished: ${bossTopics.map((t) => topicLabel(t.key)).join(", ")}.`
+              : "Finish every lesson in a topic to unlock your first boss battle."}
+          </p>
+        </div>
+        <Button onClick={() => start(undefined, "boss")} disabled={bossTopics.length === 0}>
+          Start boss battle
+        </Button>
+      </section>
 
       <section className="panel p-5">
         <h2 className="text-lg font-semibold">Today's recap</h2>
@@ -530,8 +582,13 @@ function Practice() {
                   <Button
                     size="sm"
                     variant="secondary"
+                    disabled={!topicCompleted(t.key)}
                     onClick={() => start(t.key, "boss")}
-                    title="5 minute timed run"
+                    title={
+                      topicCompleted(t.key)
+                        ? "Timed run"
+                        : "Finish every lesson in this topic to unlock the boss battle"
+                    }
                   >
                     Boss
                   </Button>
@@ -727,16 +784,6 @@ function Practice() {
           </div>
         </section>
       ) : null}
-
-      <div className="panel flex flex-wrap items-center gap-4 p-5">
-        <div className="flex-1">
-          <h2 className="text-lg font-semibold">Mixed boss battle</h2>
-          <p className="text-sm text-muted-foreground">
-            Ten minutes, random topics from this track, 1.25× XP. How many can you clear?
-          </p>
-        </div>
-        <Button onClick={() => start(undefined, "boss")}>Start boss battle</Button>
-      </div>
     </div>
   );
 }
