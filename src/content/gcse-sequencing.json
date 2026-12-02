@@ -1573,7 +1573,7 @@
       "difficulty": 5,
       "xp": 40,
       "title": "Petrol station queue time",
-      "brief": "Input the number of cars ahead of you in a petrol station queue, a whole number. Input the average time each car takes at the pump in seconds, which may include decimals. Input how long you expect your own fill-up to take in seconds. Print your total wait for the cars ahead, then the total time including your own fill-up, then that total converted to minutes rounded to 1 decimal place, in the format `Wait: <n>s`, `Total: <n>s`, `Minutes: <n>`.",
+      "brief": "You are in a queue at a petrol station. Input three numbers, one per line:\n1. how many cars are ahead of you (a whole number)\n2. how many seconds each car takes at the pump (it can have decimals)\n3. how many seconds your own fill-up will take (it can have decimals)\n\nPrint three lines:\n`Wait: <n>s` is the time for the cars ahead of you\n`Total: <n>s` is that wait plus your own fill-up\n`Minutes: <n>` is the total in minutes, rounded to 1 decimal place\n\nExample: 5 cars, 90 seconds each and a 120 second fill-up prints:\n`Wait: 450.0s`\n`Total: 570.0s`\n`Minutes: 9.5`",
       "starter": "",
       "hints": [
         "Work out the wait for the cars ahead first (cars times average time), then add your own fill-up time for the total.",

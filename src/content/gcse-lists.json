@@ -494,7 +494,7 @@
       "xp": 40,
       "stretch": true,
       "title": "Class test averages",
-      "brief": "A teacher records the scores of 3 students, each of whom sat 3 tests — 9 values in total, read one per line, all of student 1's scores first, then all of student 2's, then all of student 3's.\n\nFor each student, print their average score rounded to 1 decimal place, in the format `Student <n>: <average>`. After all three, print which student had the highest average, in the format `Best: <n>`.\n\nFor example, if student 1 averages 60.0, student 2 averages 90.0, and student 3 averages 45.0, student 2 has the highest average.",
+      "brief": "3 students each sat 3 tests. You will be given 9 scores, one per line.\n\nThe first 3 scores are for student 1. The next 3 are for student 2. The last 3 are for student 3.\n\nPrint each student's average score, rounded to 1 decimal place, like this:\n`Student 1: 60.0`\n\nAfter the three averages, print the number of the student with the highest average, like this:\n`Best: 2`\n\nExample: if the averages are 60.0, 90.0 and 45.0, student 2 is best, so you print `Best: 2`.",
       "starter": "",
       "hints": [
         "Build a 2D list: an outer loop for each of the 3 students, an inner loop reading that student's 3 scores into their own row.",

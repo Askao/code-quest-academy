@@ -1519,7 +1519,7 @@
       "difficulty": 4,
       "xp": 25,
       "title": "Fuel tank check",
-      "brief": "Input a fuel tank's capacity in litres, then how much fuel is currently in it, both of which may include decimals. Print how many more litres are needed to fill it, then what percentage full it currently is, in the format `Needed: <n>` then `Percent full: <n>%`.",
+      "brief": "A fuel tank has a capacity in litres. Input two numbers, one per line (they can have decimals):\n1. the capacity of the tank in litres\n2. how many litres are in the tank now\n\nPrint two lines:\n`Needed: <n>` is how many more litres are needed to fill the tank\n`Percent full: <n>%` is how full the tank is, as a percentage\n\nExample: a 50 litre tank with 37.5 litres in it prints:\n`Needed: 12.5`\n`Percent full: 75.0%`",
       "starter": "",
       "hints": [
         "The amount needed is capacity minus current fuel; the percentage full is current divided by capacity, times 100.",

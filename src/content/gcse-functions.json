@@ -372,7 +372,7 @@
       "difficulty": 3,
       "xp": 20,
       "title": "Three parameters",
-      "brief": "Write a function called `total_cost(price, quantity, delivery)` that returns price multiplied by quantity, plus delivery.\n\nInput the price (a decimal), then the quantity (a whole number), then the delivery charge (a decimal), one per line. Print the result of calling total_cost on them, rounded to 2 decimal places.",
+      "brief": "Write a function called `total_cost` with three parameters: `price`, `quantity` and `delivery`. It should return `price * quantity + delivery`.\n\nThen write the main program:\n1. Input the price (it can have decimals).\n2. Input the quantity (a whole number).\n3. Input the delivery charge (it can have decimals).\n4. Call `total_cost` with these three values.\n5. Print the result, rounded to 2 decimal places with `round()`.\n\nExample: a price of 2.5, a quantity of 3 and a delivery charge of 1.5 prints `9.0`.",
       "starter": "def total_cost(price, quantity, delivery):\n    pass\n",
       "hints": [
         "A function can take three parameters, and its return statement can combine them with any calculation.",

@@ -413,7 +413,7 @@
       "difficulty": 4,
       "xp": 30,
       "title": "Longest streak of passes",
-      "brief": "Input a whole number N. Input N whole number test scores, one at a time. Print the length of the longest run of consecutive passes in a row (a pass is 40 or more). A single fail breaks the streak back to zero.\n\nFor example, scores 50, 60, 30, 45, 70, 80 have a streak of 2 (50, 60), which breaks at 30, then a streak of 3 (45, 70, 80) — the longest is 3.",
+      "brief": "Input a whole number N. Then input N test scores, one per line.\n\nA score of 40 or more is a pass. A streak is a row of passes with no fail in between. A fail ends the streak.\n\nPrint the length of the longest streak. If there are no passes, print `0`.\n\nExample: the scores 50, 60, 30, 45, 70, 80 have two streaks. The first is 50, 60 (length 2). The 30 is a fail, so it ends that streak. The second is 45, 70, 80 (length 3). The longest is 3, so print `3`.",
       "starter": "",
       "hints": [
         "Track two values: the current streak (reset to 0 on a fail) and the longest streak seen so far (only updated when the current one grows past it).",

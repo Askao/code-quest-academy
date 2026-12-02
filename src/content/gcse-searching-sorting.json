@@ -321,7 +321,7 @@
       "difficulty": 2,
       "xp": 20,
       "title": "Count the comparisons",
-      "brief": "Input a whole number N, then N more whole numbers, then a target. Using a linear search, count how many items are actually checked before the search stops (whether it finds the target or reaches the end), and print that count.",
+      "brief": "Input a whole number N. Then input N whole numbers, one per line. Then input a target number.\n\nDo a linear search. This means you check the numbers one at a time, from the first, until you find the target or run out of numbers.\n\nPrint how many numbers you checked. Count the number that matched too, if there was one.\n\nExample: the numbers are 3, 8, 1, 9, 5 and the target is 9. You check 3, 8, 1 and 9, then stop. Print `4`.",
       "starter": "",
       "hints": [
         "Increase the count on every check, including the one that finds the match, then stop straight away.",
@@ -425,7 +425,7 @@
       "difficulty": 3,
       "xp": 30,
       "title": "Count all occurrences",
-      "brief": "Input a whole number N, then N more whole numbers, which may include duplicates, then a target. Print how many times the target appears in the list in total — this time checking every item, not stopping at the first match.",
+      "brief": "Input a whole number N. Then input N whole numbers, one per line. The same number can appear more than once. Then input a target number.\n\nPrint how many times the target appears in the list. Check every number. Do not stop at the first match.\n\nExample: the numbers are 3, 7, 3, 3, 9 and the target is 3, so print `3`. If the target is not in the list, print `0`.",
       "starter": "",
       "hints": [
         "Unlike a normal search, this has to check every item to be sure of the total count - there's no early stopping here.",
@@ -473,7 +473,7 @@
       "difficulty": 2,
       "xp": 15,
       "title": "Binary search - found or not",
-      "brief": "Input a whole number N, then N whole numbers that are **already sorted** in ascending order, then a target. Using a binary search, print `True` if the target is in the list, otherwise `False`.",
+      "brief": "Input a whole number N. Then input N whole numbers, one per line. They are already in order, smallest first. Then input a target number to look for.\n\nUse a binary search to look for the target. Print `True` if it is in the list. Print `False` if it is not.",
       "starter": "",
       "hints": [
         "Track a low and a high boundary, checking the middle index between them each time round the loop.",
@@ -641,7 +641,7 @@
       "difficulty": 2,
       "xp": 15,
       "title": "Merge two sorted lists",
-      "brief": "Input a whole number, then that many whole numbers **already sorted**, building list A. Input another whole number, then that many already-sorted whole numbers, building list B. Merge both lists into a single sorted list, and print it, all on one line separated by spaces.",
+      "brief": "You are given two lists of whole numbers. Each list is already in order, smallest first.\n\nTo input list A, first input how many numbers it has, then input those numbers, one per line. Input list B in the same way.\n\nJoin the two lists into one list that is also in order, smallest first. Print it on one line, with a space between the numbers.\n\nExample: if A is 2, 5 and B is 1, 8, print `1 2 5 8`.",
       "starter": "",
       "hints": [
         "Compare the front of each list and take whichever is smaller, moving that list's pointer on by one - then add on whatever's left over once one list runs out.",
