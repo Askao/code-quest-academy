@@ -1,6 +1,6 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X, UserRound } from "lucide-react";
+import { ChevronDown, Menu, X, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useFillMissingHomework } from "@/hooks/useFillMissingHomework";
@@ -9,6 +9,70 @@ import { ShareBar } from "@/components/ShareBar";
 import { TeacherFeedbackPrompt } from "@/components/TeacherFeedback";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+/** The two menus that group the less-used pages, so the bar stays short. */
+const NAV_GROUPS = [
+  {
+    label: "Learn",
+    items: [
+      { to: "/learn", label: "Lessons", hint: "Work through a topic in order" },
+      { to: "/practice", label: "Practise", hint: "More tasks on what you have learnt" },
+      { to: "/revise", label: "Revise", hint: "Exam-style papers" },
+    ],
+  },
+  {
+    label: "Compete",
+    items: [
+      { to: "/duels", label: "Duels", hint: "Race another student" },
+      { to: "/leaderboard", label: "Leaderboard", hint: "See where you rank" },
+      { to: "/locker", label: "Locker", hint: "Avatars and banners you have unlocked" },
+    ],
+  },
+] as const;
+
+function NavGroup({
+  label,
+  items,
+}: {
+  label: string;
+  items: readonly { to: string; label: string; hint: string }[];
+}) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  // A group counts as current when you are on any of its pages, or on a task
+  // or lesson reached from them (/play and /learn/...).
+  const active = items.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`));
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-secondary hover:text-foreground ${
+            active ? "bg-primary/10 text-primary" : "text-muted-foreground"
+          }`}
+        >
+          {label}
+          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-64">
+        {items.map((item) => (
+          <DropdownMenuItem key={item.to} asChild className="cursor-pointer py-2">
+            <Link to={item.to as never} className="flex flex-col items-start gap-0.5">
+              <span className="font-medium">{item.label}</span>
+              <span className="text-xs text-muted-foreground">{item.hint}</span>
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 function NavLink({
   to,
@@ -44,32 +108,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const navLinks = (
+  const staffLinks = (
     <>
-      <NavLink to="/dashboard" onClick={closeMenu}>
-        Dashboard
-      </NavLink>
-      <NavLink to="/learn" onClick={closeMenu}>
-        Lessons
-      </NavLink>
-      <NavLink to="/practice" onClick={closeMenu}>
-        Practise
-      </NavLink>
-      <NavLink to="/revise" onClick={closeMenu}>
-        Revise
-      </NavLink>
-      <NavLink to="/ide" onClick={closeMenu}>
-        IDE
-      </NavLink>
-      <NavLink to="/duels" onClick={closeMenu}>
-        Duels
-      </NavLink>
-      <NavLink to="/leaderboard" onClick={closeMenu}>
-        Leaderboard
-      </NavLink>
-      <NavLink to="/locker" onClick={closeMenu}>
-        Locker
-      </NavLink>
       {isTeacher ? (
         <NavLink to="/teacher" onClick={closeMenu}>
           Teacher
@@ -80,6 +120,60 @@ export function AppShell({ children }: { children: ReactNode }) {
           Admin
         </NavLink>
       ) : null}
+    </>
+  );
+
+  const [learn, compete] = NAV_GROUPS;
+
+  // Wide screens: four short items plus the staff links.
+  const navLinks = (
+    <>
+      <NavLink to="/dashboard" onClick={closeMenu}>
+        Dashboard
+      </NavLink>
+      <NavGroup label={learn.label} items={learn.items} />
+      <NavLink to="/ide" onClick={closeMenu}>
+        IDE
+      </NavLink>
+      <NavGroup label={compete.label} items={compete.items} />
+      {staffLinks}
+    </>
+  );
+
+  // Phones: the same groups, written out as headed lists in the open menu.
+  const mobileLinks = (
+    <>
+      <NavLink to="/dashboard" onClick={closeMenu}>
+        Dashboard
+      </NavLink>
+      {[learn].map((group) => (
+        <div key={group.label} className="mt-2 flex flex-col gap-1">
+          <p className="px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            {group.label}
+          </p>
+          {group.items.map((item) => (
+            <NavLink key={item.to} to={item.to} onClick={closeMenu}>
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+      ))}
+      <NavLink to="/ide" onClick={closeMenu}>
+        IDE
+      </NavLink>
+      {[compete].map((group) => (
+        <div key={group.label} className="mt-2 flex flex-col gap-1">
+          <p className="px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            {group.label}
+          </p>
+          {group.items.map((item) => (
+            <NavLink key={item.to} to={item.to} onClick={closeMenu}>
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+      ))}
+      {isTeacher || isAdmin ? <div className="mt-2 flex flex-col gap-1">{staffLinks}</div> : null}
     </>
   );
 
@@ -138,7 +232,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         {user && menuOpen ? (
           <nav className="flex flex-col gap-1 border-t border-border px-4 py-3 lg:hidden">
-            {navLinks}
+            {mobileLinks}
           </nav>
         ) : null}
       </header>
