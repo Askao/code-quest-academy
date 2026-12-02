@@ -64,7 +64,7 @@ function ConfirmEmail() {
   return (
     <div className="mx-auto flex min-h-screen max-w-sm items-center px-4">
       <div className="panel w-full space-y-4 p-6">
-        <p className="font-mono text-sm text-primary">&gt;_ H-Code</p>
+        <p className="text-base font-bold text-primary">H-Code Academy</p>
         {valid ? (
           <>
             <h1 className="text-2xl font-bold">

@@ -23,8 +23,8 @@ function NavLink({
     <Link
       to={to as never}
       onClick={onClick}
-      className="rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-      activeProps={{ className: "bg-secondary text-foreground" }}
+      className="rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+      activeProps={{ className: "bg-primary/10 text-primary" }}
     >
       {children}
     </Link>
@@ -85,13 +85,13 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
           <Link
             to={user ? "/dashboard" : "/"}
-            className="mr-2 shrink-0 font-mono text-lg font-bold whitespace-nowrap text-primary"
+            className="mr-2 shrink-0 text-lg font-bold whitespace-nowrap text-foreground"
           >
-            &gt;_ H-Code
+            <span className="text-primary">H-Code</span> Academy
           </Link>
 
           {user ? (

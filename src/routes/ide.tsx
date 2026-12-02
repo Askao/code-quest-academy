@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { checkSyntax, getPyodide, runInteractive } from "@/lib/python-runner";
 import { highlightErrorLine, pythonEditorExtensions } from "@/lib/python-lint";
+import { useEditorColorScheme } from "@/lib/editor-theme";
 
 export const Route = createFileRoute("/ide")({
   ssr: false,
@@ -45,6 +46,7 @@ function loadDraft() {
 }
 
 function Ide() {
+  const editorColorScheme = useEditorColorScheme();
   const { user } = useAuth();
   const qc = useQueryClient();
 
@@ -150,11 +152,7 @@ function Ide() {
   };
 
   const loadProgram = async (id: string) => {
-    const { data } = await supabase
-      .from("ide_programs")
-      .select("*")
-      .eq("id", id)
-      .maybeSingle();
+    const { data } = await supabase.from("ide_programs").select("*").eq("id", id).maybeSingle();
     if (!data) return;
     setCode(data.code);
     setCurrentId(data.id);
@@ -261,7 +259,7 @@ function Ide() {
             <CodeMirror
               value={code}
               height="100%"
-              theme="dark"
+              theme={editorColorScheme}
               extensions={pythonEditorExtensions}
               onChange={(value) => {
                 setCode(value);
@@ -318,7 +316,9 @@ function Ide() {
                   />
                 </div>
               ) : null}
-              {runError ? <pre className="whitespace-pre-wrap text-destructive">{runError}</pre> : null}
+              {runError ? (
+                <pre className="whitespace-pre-wrap text-destructive">{runError}</pre>
+              ) : null}
               {!output && !runError && !waitingForInput ? (
                 <p className="text-muted-foreground">(no output)</p>
               ) : null}

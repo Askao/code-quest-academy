@@ -216,8 +216,8 @@ function AuthPage() {
     return (
       <div className="flex min-h-screen items-center justify-center px-4">
         <div className="panel w-full max-w-md p-8">
-          <Link to="/" className="font-mono text-sm text-primary">
-            &gt;_ H-Code
+          <Link to="/" className="text-base font-bold text-primary">
+            H-Code Academy
           </Link>
           <h1 className="mt-4 text-2xl font-bold">Set a new password</h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -258,11 +258,15 @@ function AuthPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="panel w-full max-w-md p-8">
-        <Link to="/" className="font-mono text-sm text-primary">
-          &gt;_ H-Code
+        <Link to="/" className="text-base font-bold text-primary">
+          H-Code Academy
         </Link>
         <h1 className="mt-4 text-2xl font-bold">
-          {mode === "signup" ? "Create your account" : mode === "forgot" ? "Reset your password" : "Welcome back"}
+          {mode === "signup"
+            ? "Create your account"
+            : mode === "forgot"
+              ? "Reset your password"
+              : "Welcome back"}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {mode === "signup"
@@ -407,7 +411,9 @@ function AuthPage() {
 
         <button
           className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground"
-          onClick={() => setMode(mode === "signup" ? "signin" : mode === "forgot" ? "signin" : "signup")}
+          onClick={() =>
+            setMode(mode === "signup" ? "signin" : mode === "forgot" ? "signin" : "signup")
+          }
         >
           {mode === "signup"
             ? "Already have an account? Sign in"

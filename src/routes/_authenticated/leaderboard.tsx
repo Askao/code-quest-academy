@@ -32,7 +32,7 @@ const TOP_N = 10;
 type Row = { id: string; name: string; avatar?: string | null; cells: ReactNode[] };
 
 function rankIcon(i: number) {
-  return i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1;
+  return i + 1;
 }
 
 function LeaderboardTable({
@@ -218,7 +218,7 @@ function Leaderboard() {
               <span key="xp" className="text-primary">
                 {xp}
               </span>,
-              `${s?.streak_days ?? 0} 🔥`,
+              `${s?.streak_days ?? 0}`,
               wins.get(id) ?? 0,
             ] as ReactNode[],
           };
@@ -263,28 +263,38 @@ function Leaderboard() {
         }),
       ]);
       return {
-        topXp: (topXp.data ?? []).map((r: { id: string; name: string; avatar: string | null; xp: number; streak_days: number }) => ({
-          id: r.id,
-          name: r.name,
-          avatar: r.avatar,
-          cells: [
-            levelFromXp(r.xp).level,
-            <span key="xp" className="text-primary">
-              {r.xp}
-            </span>,
-            `${r.streak_days} 🔥`,
-          ] as ReactNode[],
-        })),
-        improved: (improved.data ?? []).map((r: { id: string; name: string; avatar: string | null; xp_gained: number }) => ({
-          id: r.id,
-          name: r.name,
-          avatar: r.avatar,
-          cells: [
-            <span key="gained" className="text-primary">
-              +{r.xp_gained} XP
-            </span>,
-          ] as ReactNode[],
-        })),
+        topXp: (topXp.data ?? []).map(
+          (r: {
+            id: string;
+            name: string;
+            avatar: string | null;
+            xp: number;
+            streak_days: number;
+          }) => ({
+            id: r.id,
+            name: r.name,
+            avatar: r.avatar,
+            cells: [
+              levelFromXp(r.xp).level,
+              <span key="xp" className="text-primary">
+                {r.xp}
+              </span>,
+              `${r.streak_days}`,
+            ] as ReactNode[],
+          }),
+        ),
+        improved: (improved.data ?? []).map(
+          (r: { id: string; name: string; avatar: string | null; xp_gained: number }) => ({
+            id: r.id,
+            name: r.name,
+            avatar: r.avatar,
+            cells: [
+              <span key="gained" className="text-primary">
+                +{r.xp_gained} XP
+              </span>,
+            ] as ReactNode[],
+          }),
+        ),
       };
     },
   });

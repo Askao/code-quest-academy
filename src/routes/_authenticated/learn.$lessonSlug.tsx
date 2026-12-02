@@ -407,7 +407,7 @@ function LessonPage() {
   if (locked) {
     return (
       <div className="panel p-6">
-        <p className="font-medium">🔒 This lesson is locked.</p>
+        <p className="font-medium">This lesson is locked.</p>
         <p className="mt-2 text-sm text-muted-foreground">
           {enrolled
             ? "Your teacher hasn't set this lesson yet."
@@ -481,7 +481,7 @@ function LessonPage() {
           </div>
           {!quizGateOpen ? (
             <div className="mt-4 rounded-lg border border-border p-4 opacity-60">
-              <p className="font-medium">🔒 Locked</p>
+              <p className="font-medium">Locked</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 Complete the quick check above first.
               </p>
@@ -494,7 +494,7 @@ function LessonPage() {
                   return (
                     <li key={task.slug} className="rounded-lg border border-border p-3 opacity-50">
                       <span className="flex items-start gap-3">
-                        <span className="text-muted-foreground">🔒</span>
+                        <span className="text-xs text-muted-foreground">Locked</span>
                         <span className="min-w-0">
                           <span className="block font-medium">{task.title}</span>
                           <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -544,14 +544,14 @@ function LessonPage() {
           )}
           {quizGateOpen && stretchTasks.length > 0 ? (
             <div className="mt-5 border-t border-border pt-4">
-              <p className="text-sm font-medium text-primary">⭐ Extra challenge</p>
+              <p className="text-sm font-medium text-primary">Extra challenge</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 Optional — harder than you need for this lesson. Skip it or come back later.
               </p>
               {!allRequiredPassed ? (
                 <div className="mt-3 rounded-lg border border-border p-3 opacity-50">
                   <span className="flex items-start gap-3">
-                    <span className="text-muted-foreground">🔒</span>
+                    <span className="text-xs text-muted-foreground">Locked</span>
                     <span className="text-sm text-muted-foreground">
                       Complete the practice tasks above first
                     </span>
@@ -577,7 +577,7 @@ function LessonPage() {
                             passed.has(task.slug) ? "text-primary" : "text-muted-foreground"
                           }
                         >
-                          {passed.has(task.slug) ? "✓" : "⭐"}
+                          {passed.has(task.slug) ? "✓" : "+"}
                         </span>
                         <span className="min-w-0">
                           <span className="block font-medium">{task.title}</span>

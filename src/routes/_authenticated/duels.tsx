@@ -76,7 +76,9 @@ function Duels() {
               "id",
               others.map((o) => o.student_id),
             )
-        : { data: [] as { id: string; full_name: string | null; selected_avatar: string | null }[] };
+        : {
+            data: [] as { id: string; full_name: string | null; selected_avatar: string | null }[],
+          };
       const nameOf = new Map((profiles.data ?? []).map((p) => [p.id, p.full_name]));
       const avatarOf = new Map((profiles.data ?? []).map((p) => [p.id, p.selected_avatar]));
       return {
@@ -130,7 +132,7 @@ function Duels() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold">Duels ⚔</h1>
+        <h1 className="text-3xl font-bold">Duels</h1>
         <p className="mt-1 text-muted-foreground">
           Pick a classmate, both solve the same challenge — fastest correct answer wins.
         </p>
@@ -139,8 +141,8 @@ function Duels() {
       {streak >= DUEL_STREAK_THRESHOLD ? (
         <div className="panel flex flex-wrap items-center justify-between gap-3 border-primary/40 p-4">
           <p className="text-sm">
-            You've lost your last <strong>{streak}</strong> duels in a row. No shame in it — a bit of
-            Practice on your weaker topics before the next one might help.
+            You've lost your last <strong>{streak}</strong> duels in a row. No shame in it — a bit
+            of Practice on your weaker topics before the next one might help.
           </p>
           <Button asChild size="sm" variant="secondary">
             <Link to="/practice">Go to Practice</Link>

@@ -302,7 +302,12 @@ function Practice() {
     if (!user) return;
     setResetting(true);
     const slugs = practiceTasksForTopic(track, topicKey).map((p) => p.slug);
-    const result = await resetProgress({ userId: user.id, track, topic: topicKey, taskSlugs: slugs });
+    const result = await resetProgress({
+      userId: user.id,
+      track,
+      topic: topicKey,
+      taskSlugs: slugs,
+    });
     setResetting(false);
     setConfirmingReset(null);
     if (!result.ok) {
@@ -440,7 +445,7 @@ function Practice() {
             else toast.error("Finish a lesson first — nothing unlocked to surprise you with yet");
           }}
         >
-          🎲 Surprise me
+          Surprise me
         </Button>
       </div>
 
@@ -458,7 +463,7 @@ function Practice() {
           if (!unlocked) {
             return (
               <div key={t.key} className="panel flex flex-col p-5 opacity-50">
-                <p className="font-semibold">🔒 {t.label}</p>
+                <p className="font-semibold">{t.label} (locked)</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Finish a lesson in this topic to unlock practice.
                 </p>
@@ -528,7 +533,7 @@ function Practice() {
                     onClick={() => start(t.key, "boss")}
                     title="5 minute timed run"
                   >
-                    Boss ⚔
+                    Boss
                   </Button>
                 </div>
               )}
@@ -537,7 +542,7 @@ function Practice() {
                 onClick={() => setBrowsingTopic(browsingTopic === t.key ? null : t.key)}
                 className="mt-3 text-left font-mono text-xs text-muted-foreground underline decoration-dotted hover:text-foreground"
               >
-                {browsingTopic === t.key ? "▲ Hide task list" : "🔍 Find a specific task"}
+                {browsingTopic === t.key ? "▲ Hide task list" : "Find a specific task"}
               </button>
               {browsingTopic === t.key ? (
                 <div className="mt-2 max-h-72 space-y-1 overflow-y-auto rounded-md border border-border p-3">
@@ -595,7 +600,7 @@ function Practice() {
               if (!unlocked) {
                 return (
                   <div key={t.key} className="panel p-5 opacity-50">
-                    <p className="font-semibold">🔒 {t.label}</p>
+                    <p className="font-semibold">{t.label} (locked)</p>
                     <p className="mt-1 text-sm text-muted-foreground">
                       {t.key === "capstone"
                         ? "Finish the Subprograms project to unlock Capstone Projects."
@@ -634,7 +639,7 @@ function Practice() {
                         return (
                           <div key={p.slug} className="panel flex flex-wrap items-center gap-3 p-4">
                             <span className={done ? "text-success" : "text-muted-foreground"}>
-                              {done ? "✓" : "🏗"}
+                              {done ? "✓" : "○"}
                             </span>
                             <div className="flex-1">
                               <p className="font-medium">{p.title}</p>
@@ -671,7 +676,8 @@ function Practice() {
                             {item.parts.map((p, i) => {
                               const done = data?.passedSlugs.has(p.slug) ?? false;
                               const priorDone =
-                                i === 0 || (data?.passedSlugs.has(item.parts[i - 1]!.slug) ?? false);
+                                i === 0 ||
+                                (data?.passedSlugs.has(item.parts[i - 1]!.slug) ?? false);
                               const locked = !done && !priorDone;
                               const partLabel = p.title.split(" — ")[1] ?? p.title;
                               return (
@@ -680,7 +686,7 @@ function Practice() {
                                   className={`flex flex-wrap items-center gap-3 rounded-md bg-secondary/40 p-3 ${locked ? "opacity-50" : ""}`}
                                 >
                                   <span className={done ? "text-success" : "text-muted-foreground"}>
-                                    {done ? "✓" : locked ? "🔒" : "🏗"}
+                                    {done ? "✓" : locked ? "–" : "○"}
                                   </span>
                                   <div className="flex-1">
                                     <p className="text-sm font-medium">{partLabel}</p>
@@ -693,7 +699,11 @@ function Practice() {
                                       Locked
                                     </Button>
                                   ) : (
-                                    <Button asChild size="sm" variant={done ? "secondary" : "default"}>
+                                    <Button
+                                      asChild
+                                      size="sm"
+                                      variant={done ? "secondary" : "default"}
+                                    >
                                       <Link
                                         to="/play/$slug"
                                         params={{ slug: p.slug }}

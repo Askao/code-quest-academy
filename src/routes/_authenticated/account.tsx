@@ -109,7 +109,9 @@ function Account() {
         </div>
         <div className="panel p-5">
           <p className="font-mono text-xs text-muted-foreground">STREAK</p>
-          <p className="mt-1 text-3xl font-bold text-warning">{data?.stats?.streak_days ?? 0} 🔥</p>
+          <p className="mt-1 text-3xl font-bold text-warning">
+            {data?.stats?.streak_days ?? 0} {data?.stats?.streak_days === 1 ? "day" : "days"}
+          </p>
           <p className="mt-1 text-xs text-muted-foreground">
             Best: {data?.stats?.best_streak ?? 0} days
           </p>
