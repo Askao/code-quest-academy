@@ -17,6 +17,10 @@ import selection from "@/content/gcse-selection.json";
 import sequencing from "@/content/gcse-sequencing.json";
 import strings from "@/content/gcse-strings.json";
 import databases from "@/content/gcse-databases.json";
+import alevelAlgorithms from "@/content/alevel-algorithms.json";
+import alevelDataStructures from "@/content/alevel-data-structures.json";
+import alevelOop from "@/content/alevel-oop.json";
+import alevelRecursion from "@/content/alevel-recursion.json";
 import { GCSE_TOPICS, topicsFor, type Board, type TrackKey } from "@/lib/game";
 
 export type LessonContent = {
@@ -132,6 +136,10 @@ const RAW = [
   robustPrograms,
   databases,
   capstone,
+  alevelRecursion,
+  alevelOop,
+  alevelAlgorithms,
+  alevelDataStructures,
 ] as unknown as RawTopic[];
 
 export const LESSONS: LessonContent[] = RAW.flatMap((t) =>

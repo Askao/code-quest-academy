@@ -9,7 +9,7 @@ type Task = { slug: string; title: string; brief: string; hints: string[]; tests
 const contentDir = new URL("../content/", import.meta.url);
 const topics = fs
   .readdirSync(contentDir)
-  .filter((f) => /^gcse-.*\.json$/.test(f))
+  .filter((f) => /^(gcse|alevel)-.*\.json$/.test(f))
   .map((f) => ({ file: f, data: JSON.parse(fs.readFileSync(new URL(f, contentDir), "utf8")) as { topic: string; practiceTasks?: Task[] } }));
 
 const migrations = fs

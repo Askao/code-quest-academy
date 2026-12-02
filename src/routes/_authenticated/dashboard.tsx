@@ -194,8 +194,11 @@ function Dashboard() {
 
   const xp = data?.stats?.xp ?? 0;
   const { level, intoLevel, needed } = levelFromXp(xp);
-  const tracks = new Set((data?.classes ?? []).map((c) => c!.track as "gcse" | "alevel"));
-  if (tracks.size === 0) tracks.add("gcse");
+  // GCSE content is open to everyone, including students in an A level class
+  // (their teacher can set them GCSE lessons and homework), so GCSE is always
+  // shown. A level appears only for students who are in an A level class.
+  const tracks = new Set<"gcse" | "alevel">(["gcse"]);
+  for (const c of data?.classes ?? []) tracks.add(c!.track as "gcse" | "alevel");
   // If any of a student's GCSE classes is AQA, show AQA's content (the
   // extra Databases topic included) - matches how `tracks` above already
   // collapses multiple classes down to one row per track rather than

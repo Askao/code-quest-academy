@@ -4,6 +4,11 @@
 //   npm i --no-save pyodide@0.26.4
 //   node scripts/practice/build-from-solutions.mjs <topic> <authoring.mjs> [--write]
 //
+// A level: TRACK=alevel (topic keys such as "recursion" or "data structures"; the
+// file is src/content/alevel-<topic>.json, created if it does not exist).
+// Homework pool instead of practice: KIND=homework (slugs ...-hw-NN, rows are
+// homework_only). Both default to GCSE practice.
+//
 // An authoring file exports `tasks`: { key, tier, difficulty, xp, title, brief,
 // hints: [a, b], inputs: [stdin, ...], solution, stretch?, starter? }. Without
 // --write it only prints every input -> output pair so they can be read through
@@ -16,6 +21,11 @@ import { pathToFileURL } from "node:url";
 
 const repo = new URL("../../", import.meta.url).href.replace("file:///", "");
 const [topic, file] = process.argv.slice(2);
+const TRACK = process.env.TRACK ?? "gcse";
+const KIND = process.env.KIND ?? "practice";
+const fileTopic = topic.replace(/\s+/g, "-");
+const slugKind = KIND === "homework" ? "hw" : "p";
+const poolKey = KIND === "homework" ? "homeworkTasks" : "practiceTasks";
 const write = process.argv.includes("--write");
 const { tasks } = await import(pathToFileURL(path.resolve(file)).href);
 
@@ -57,15 +67,17 @@ async function run(code, stdin) {
   }
 }
 
-const contentPath = `${repo}src/content/gcse-${topic}.json`;
-const data = JSON.parse(fs.readFileSync(contentPath, "utf8"));
-const pool = new Map((data.practiceTasks ?? []).map((t) => [t.slug, t]));
+const contentPath = `${repo}src/content/${TRACK}-${fileTopic}.json`;
+const data = fs.existsSync(contentPath)
+  ? JSON.parse(fs.readFileSync(contentPath, "utf8"))
+  : { track: TRACK, topic, lessons: [], quiz: [], tasks: [], homeworkTasks: [], projectTasks: [], practiceTasks: [] };
+const pool = new Map((data[poolKey] ?? []).map((t) => [t.slug, t]));
 const rows = [];
 let bad = 0;
 const q = (s) => "'" + String(s).replaceAll("'", "''") + "'";
 
 for (const t of tasks) {
-  const slug = `gcse-${topic}-p-${t.key}`;
+  const slug = `${TRACK}-${fileTopic}-${slugKind}-${t.key}`;
   console.log(`\n=== ${slug}  ${t.title}  (d${t.difficulty}${t.stretch ? ", stretch" : ""})`);
   const tests = [];
   for (const stdin of t.inputs) {
@@ -86,21 +98,21 @@ for (const t of tasks) {
     if (fails === 0) { bad++; console.log("  THE STARTER ALREADY PASSES"); }
   }
   pool.set(slug, {
-    slug, tier: t.tier, difficulty: t.difficulty, xp: t.xp, ...(t.stretch ? { stretch: true } : {}),
+    slug, ...(KIND === "homework" ? { lesson: 1 } : {}), tier: t.tier, difficulty: t.difficulty, xp: t.xp, ...(t.stretch ? { stretch: true } : {}),
     title: t.title, brief: t.brief, starter: t.starter ?? "", hints: t.hints, tests,
   });
-  rows.push(`(${q(slug)}, 'gcse', ${q(topic)}, ${q(t.title)}, 'See lesson content.', ${t.difficulty}, ${t.xp}, true)`);
+  rows.push(`(${q(slug)}, ${q(TRACK)}, ${q(topic)}, ${q(t.title)}, 'See lesson content.', ${t.difficulty}, ${t.xp}, true)`);
 }
 
 console.log(`\n${tasks.length} tasks, ${bad} problem(s)`);
 if (write && !bad) {
-  data.practiceTasks = [...pool.values()].sort((a, b) => a.slug.localeCompare(b.slug, "en", { numeric: true }));
+  data[poolKey] = [...pool.values()].sort((a, b) => a.slug.localeCompare(b.slug, "en", { numeric: true }));
   fs.writeFileSync(contentPath, JSON.stringify(data, null, 2) + "\n");
   const name = process.env.MIGRATION;
   if (name) {
     fs.writeFileSync(
       `${repo}supabase/migrations/${name}`,
-      `-- More practice tasks for ${topic}: rows so attempts, XP and skill tracking have something to point at.\n-- Wording, hints and tests are in src/content/gcse-${topic}.json; every task's reference solution was run\n-- against its exact test cases in Pyodide 0.26.4. Idempotent.\ninsert into public.challenges (slug, track, topic, title, brief, difficulty, xp, practice_only) values\n${rows.join(",\n")}\non conflict (slug) do nothing;\n`,
+      `-- ${KIND === "homework" ? "Homework" : "Practice"} tasks for ${TRACK} ${topic}: rows so attempts, XP and skill tracking have something to point at.\n-- Wording, hints and tests are in src/content/${TRACK}-${fileTopic}.json; every task's reference solution was run\n-- against its exact test cases in Pyodide 0.26.4. Idempotent.\ninsert into public.challenges (slug, track, topic, title, brief, difficulty, xp, ${KIND === "homework" ? "homework_only" : "practice_only"}) values\n${rows.join(",\n")}\non conflict (slug) do nothing;\n`,
     );
     console.log("wrote migration", name);
   }

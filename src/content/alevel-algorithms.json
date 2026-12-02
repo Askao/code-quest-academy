@@ -1,0 +1,1060 @@
+{
+  "track": "alevel",
+  "topic": "algorithms",
+  "lessons": [],
+  "quiz": [],
+  "tasks": [],
+  "homeworkTasks": [
+    {
+      "slug": "alevel-algorithms-hw-01",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Smallest number and where it is",
+      "brief": "Input some whole numbers on one line, separated by spaces. Find the smallest number by looking at each one in turn (do not use `min()`).\n\nPrint the smallest number, then its position (index, counting from 0). If the smallest number appears more than once, give the position of the first one.\n\nPrint them on one line as `<number> at <position>`.\n\nExample: `7 3 9 3` prints `3 at 1`.",
+      "starter": "",
+      "hints": [
+        "Start with `smallest_index = 0`. Loop over the list and update it whenever `numbers[i] < numbers[smallest_index]`.",
+        "Using `<` (not `<=`) keeps the first one when there is a tie."
+      ],
+      "tests": [
+        {
+          "stdin": "7 3 9 3",
+          "expect": "3 at 1"
+        },
+        {
+          "stdin": "5",
+          "expect": "5 at 0"
+        },
+        {
+          "stdin": "4 3 2 1",
+          "expect": "1 at 3"
+        },
+        {
+          "stdin": "1 2 3 4",
+          "expect": "1 at 0"
+        },
+        {
+          "stdin": "8 8 8",
+          "expect": "8 at 0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-02",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "How many times?",
+      "brief": "Input some whole numbers on one line, separated by spaces. Then input a target number.\n\nGo through the list one item at a time. Print how many items are equal to the target.\n\nExample: `4 7 4 1 4` and a target of `4` prints `3`.",
+      "starter": "",
+      "hints": [
+        "Start with `count = 0`. Add 1 each time `numbers[i] == target`.",
+        "Print `count` after the loop. It is 0 if the target never appears."
+      ],
+      "tests": [
+        {
+          "stdin": "4 7 4 1 4\n4",
+          "expect": "3"
+        },
+        {
+          "stdin": "1 2 3\n5",
+          "expect": "0"
+        },
+        {
+          "stdin": "9\n9",
+          "expect": "1"
+        },
+        {
+          "stdin": "2 2 2 2\n2",
+          "expect": "4"
+        },
+        {
+          "stdin": "5 6 7 5\n6",
+          "expect": "1"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-03",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Is the list in order?",
+      "brief": "Input some whole numbers on one line, separated by spaces.\n\nCheck whether the list is sorted from smallest to largest. Equal neighbours are allowed (`2 2 5` is in order). Print `Sorted` if it is in order, or `Not sorted` if it is not.\n\nExample: `1 3 3 8` prints `Sorted`. `1 5 4` prints `Not sorted`.",
+      "starter": "",
+      "hints": [
+        "Compare each item with the one after it: `numbers[i]` and `numbers[i + 1]`.",
+        "If you find any `numbers[i] > numbers[i + 1]`, the list is not in order."
+      ],
+      "tests": [
+        {
+          "stdin": "1 3 3 8",
+          "expect": "Sorted"
+        },
+        {
+          "stdin": "1 5 4",
+          "expect": "Not sorted"
+        },
+        {
+          "stdin": "7",
+          "expect": "Sorted"
+        },
+        {
+          "stdin": "9 8",
+          "expect": "Not sorted"
+        },
+        {
+          "stdin": "2 2 2",
+          "expect": "Sorted"
+        },
+        {
+          "stdin": "1 2 3 2",
+          "expect": "Not sorted"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-04",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "One pass of a bubble sort",
+      "brief": "In one pass of a bubble sort, you compare each pair of neighbouring items from the left, and swap them if the left one is bigger.\n\nInput some whole numbers on one line, separated by spaces. Do exactly one pass (do not repeat it, and do not use `sort()`).\n\nPrint the list after that one pass, on one line, separated by spaces.\n\nExample: `5 1 4 2 8` prints `1 4 2 5 8`.",
+      "starter": "",
+      "hints": [
+        "Use `for i in range(len(numbers) - 1)`. Compare `numbers[i]` with `numbers[i + 1]`.",
+        "Swap with `numbers[i], numbers[i + 1] = numbers[i + 1], numbers[i]`."
+      ],
+      "tests": [
+        {
+          "stdin": "5 1 4 2 8",
+          "expect": "1 4 2 5 8"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "3 2 1",
+          "expect": "2 1 3"
+        },
+        {
+          "stdin": "4",
+          "expect": "4"
+        },
+        {
+          "stdin": "2 2 1",
+          "expect": "2 1 2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-05",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Where does it go?",
+      "brief": "Input some whole numbers on one line, already sorted from smallest to largest. Then input a new number.\n\nFind the position (index, counting from 0) where the new number should be inserted so the list stays in order. If the list already holds equal numbers, insert it before them. Use a loop, not the `bisect` module.\n\nPrint the position.\n\nExample: `10 20 30 40` and a new number `25` prints `2`.",
+      "starter": "",
+      "hints": [
+        "Go through the list from the start. The position is the first `i` where `numbers[i] >= new_number`.",
+        "If there is no such item, the new number goes at the end, so the position is `len(numbers)`."
+      ],
+      "tests": [
+        {
+          "stdin": "10 20 30 40\n25",
+          "expect": "2"
+        },
+        {
+          "stdin": "10 20 30 40\n5",
+          "expect": "0"
+        },
+        {
+          "stdin": "10 20 30 40\n99",
+          "expect": "4"
+        },
+        {
+          "stdin": "5 5 5\n5",
+          "expect": "0"
+        },
+        {
+          "stdin": "7\n7",
+          "expect": "0"
+        },
+        {
+          "stdin": "1 3 5\n3",
+          "expect": "1"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-06",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Following a binary search",
+      "brief": "Input some whole numbers on one line, already sorted from smallest to largest, with no repeats. Then input a target number.\n\nDo a binary search with a loop. Each time you look at the middle item (`mid = (low + high) // 2`), print that item on its own line. Stop when you find the target, or when there is nothing left to search.\n\nExample: `1 3 5 7 9 11 13` and a target of `3` prints:\n`7`\n`3`",
+      "starter": "",
+      "hints": [
+        "Use `low = 0`, `high = len(numbers) - 1` and loop while `low <= high`.",
+        "Print `numbers[mid]` each time round. If it is too small move `low` up (`mid + 1`), if too big move `high` down (`mid - 1`)."
+      ],
+      "tests": [
+        {
+          "stdin": "1 3 5 7 9 11 13\n3",
+          "expect": "7\n3"
+        },
+        {
+          "stdin": "1 3 5 7 9 11 13\n13",
+          "expect": "7\n11\n13"
+        },
+        {
+          "stdin": "1 3 5 7 9 11 13\n8",
+          "expect": "7\n11\n9"
+        },
+        {
+          "stdin": "4\n4",
+          "expect": "4"
+        },
+        {
+          "stdin": "2 4 6 8\n7",
+          "expect": "4\n6\n8"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-07",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "First step of a selection sort",
+      "brief": "The first step of a selection sort finds the smallest item in the whole list and swaps it with the item at the front.\n\nInput some whole numbers on one line, separated by spaces. Do that first step only (do not use `sort()`). If the smallest number appears more than once, use the first one.\n\nPrint the list after the step, on one line, separated by spaces.\n\nExample: `64 25 12 22 11` prints `11 25 12 22 64`.",
+      "starter": "",
+      "hints": [
+        "Find the position of the smallest item with a loop, as in the \"Smallest number and where it is\" task.",
+        "Then swap: `numbers[0], numbers[smallest] = numbers[smallest], numbers[0]`."
+      ],
+      "tests": [
+        {
+          "stdin": "64 25 12 22 11",
+          "expect": "11 25 12 22 64"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "3 2 1",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "5",
+          "expect": "5"
+        },
+        {
+          "stdin": "4 1 1 9",
+          "expect": "1 4 1 9"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-08",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Splitting a list in half",
+      "brief": "A merge sort starts by splitting a list in half. If the list has an odd number of items, the left half gets the extra item.\n\nInput some whole numbers on one line, separated by spaces. Print the left half on the first line and the right half on the second line, each with the numbers separated by spaces. If the right half is empty, print an empty second line.\n\nThe middle position is `mid = (len(numbers) + 1) // 2`. The left half is everything before `mid`.\n\nExample: `4 8 15 16 23` prints:\n`4 8 15`\n`16 23`",
+      "starter": "",
+      "hints": [
+        "`left = numbers[:mid]` and `right = numbers[mid:]`.",
+        "Print each half with `\" \".join(str(x) for x in half)`."
+      ],
+      "tests": [
+        {
+          "stdin": "4 8 15 16 23",
+          "expect": "4 8 15\n16 23"
+        },
+        {
+          "stdin": "1 2 3 4",
+          "expect": "1 2\n3 4"
+        },
+        {
+          "stdin": "9",
+          "expect": "9"
+        },
+        {
+          "stdin": "5 6",
+          "expect": "5\n6"
+        },
+        {
+          "stdin": "7 7 7",
+          "expect": "7 7\n7"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-09",
+      "lesson": 1,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "How many items did the search check?",
+      "brief": "A linear search checks the items one at a time from the start, and stops as soon as it finds the target. If the target is not there, it checks every item.\n\nInput some whole numbers on one line, separated by spaces. Then input a target number.\n\nPrint how many items the linear search checks. Count the item that matches too.\n\nExample: `5 8 2 9` and a target of `2` prints `3`. A target of `7` prints `4`.",
+      "starter": "",
+      "hints": [
+        "Add 1 to a counter for each item you look at, before you test whether it matches.",
+        "Stop the loop (`break`) as soon as an item matches the target."
+      ],
+      "tests": [
+        {
+          "stdin": "5 8 2 9\n2",
+          "expect": "3"
+        },
+        {
+          "stdin": "5 8 2 9\n7",
+          "expect": "4"
+        },
+        {
+          "stdin": "4\n4",
+          "expect": "1"
+        },
+        {
+          "stdin": "1 2 3 4 5\n1",
+          "expect": "1"
+        },
+        {
+          "stdin": "1 2 3 4 5\n5",
+          "expect": "5"
+        },
+        {
+          "stdin": "6 6 6\n6",
+          "expect": "1"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-hw-10",
+      "lesson": 1,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Remove the repeats",
+      "brief": "Input some whole numbers on one line, already sorted from smallest to largest. Some numbers may appear more than once, and repeats are always next to each other.\n\nPrint the list with each repeated number kept only once, on one line, separated by spaces. Do it in a single pass: compare each item with the one just before it.\n\nExample: `1 1 2 3 3 3 5` prints `1 2 3 5`.",
+      "starter": "",
+      "hints": [
+        "Always keep the first item. After that, keep an item only if it is different from the one just before it.",
+        "Build the answer in a new list: `result = [numbers[0]]`, then `result.append(numbers[i])` when `numbers[i] != numbers[i - 1]`."
+      ],
+      "tests": [
+        {
+          "stdin": "1 1 2 3 3 3 5",
+          "expect": "1 2 3 5"
+        },
+        {
+          "stdin": "4",
+          "expect": "4"
+        },
+        {
+          "stdin": "2 2 2",
+          "expect": "2"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "5 5 6 7 7",
+          "expect": "5 6 7"
+        }
+      ]
+    }
+  ],
+  "projectTasks": [],
+  "practiceTasks": [
+    {
+      "slug": "alevel-algorithms-p-01",
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Linear search",
+      "brief": "A linear search checks each item in turn, from the first, until it finds the one it wants.\n\nInput some whole numbers on one line, separated by spaces. Then input a target number.\n\nPrint the position (index, counting from 0) of the first item equal to the target. If the target is not in the list, print `-1`.\n\nExample: `4 8 15 16` and a target of `15` prints `2`.",
+      "starter": "",
+      "hints": [
+        "Make the list with `numbers = [int(x) for x in input().split()]`.",
+        "Loop with `for i in range(len(numbers))`. Print `i` and stop as soon as `numbers[i] == target`. If the loop ends, print `-1`."
+      ],
+      "tests": [
+        {
+          "stdin": "4 8 15 16\n15",
+          "expect": "2"
+        },
+        {
+          "stdin": "4 8 15 16\n23",
+          "expect": "-1"
+        },
+        {
+          "stdin": "7 7 7\n7",
+          "expect": "0"
+        },
+        {
+          "stdin": "9\n9",
+          "expect": "0"
+        },
+        {
+          "stdin": "5 3 8 1\n5",
+          "expect": "0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-02",
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Binary search",
+      "brief": "A binary search only works on a list that is already sorted. It looks at the middle item and throws away the half that cannot contain the target. It repeats this until the target is found or nothing is left.\n\nInput some whole numbers on one line, already sorted from smallest to largest, with no repeats. Then input a target number.\n\nUse a binary search with a loop. Print the position (index, counting from 0) of the target, or `-1` if it is not there.\n\nExample: `2 5 8 12 16 23` and a target of `12` prints `3`.",
+      "starter": "",
+      "hints": [
+        "Keep two positions, `low = 0` and `high = len(numbers) - 1`. Loop while `low <= high`.",
+        "Each time, find `mid = (low + high) // 2`. If the middle item is too small, set `low = mid + 1`. If it is too big, set `high = mid - 1`."
+      ],
+      "tests": [
+        {
+          "stdin": "2 5 8 12 16 23\n12",
+          "expect": "3"
+        },
+        {
+          "stdin": "2 5 8 12 16 23\n3",
+          "expect": "-1"
+        },
+        {
+          "stdin": "1\n1",
+          "expect": "0"
+        },
+        {
+          "stdin": "1 3 5 7\n7",
+          "expect": "3"
+        },
+        {
+          "stdin": "10 20 30 40 50\n10",
+          "expect": "0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-03",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Bubble sort",
+      "brief": "A bubble sort goes through a list again and again. Each time it compares neighbouring items and swaps them if they are in the wrong order. It stops when a whole pass makes no swaps.\n\nWrite a bubble sort yourself. Do not use `sort()` or `sorted()`.\n\nInput some whole numbers on one line, separated by spaces. Print them sorted from smallest to largest, on one line, separated by spaces.\n\nExample: `5 1 4 2 8` prints `1 2 4 5 8`.",
+      "starter": "",
+      "hints": [
+        "Use a `while` loop that repeats while a flag such as `swapped` is `True`. Set it to `False` at the start of each pass.",
+        "In each pass, compare `numbers[i]` with `numbers[i + 1]`. If the first is bigger, swap them with `numbers[i], numbers[i + 1] = numbers[i + 1], numbers[i]` and set `swapped = True`."
+      ],
+      "tests": [
+        {
+          "stdin": "5 1 4 2 8",
+          "expect": "1 2 4 5 8"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "3 2 1",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "7",
+          "expect": "7"
+        },
+        {
+          "stdin": "4 4 1 4",
+          "expect": "1 4 4 4"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-04",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Count the swaps",
+      "brief": "Write a bubble sort (do not use `sort()` or `sorted()`) and count how many swaps it makes in total. A swap is one exchange of two neighbouring items.\n\nInput some whole numbers on one line, separated by spaces. Print the total number of swaps.\n\nExample: `3 2 1` prints `3`.",
+      "starter": "",
+      "hints": [
+        "Add a counter `swaps = 0` before the sort. Add 1 to it every time you swap two items.",
+        "Repeat passes with a `while swapped:` loop until a pass makes no swaps. Print `swaps` at the end."
+      ],
+      "tests": [
+        {
+          "stdin": "3 2 1",
+          "expect": "3"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "0"
+        },
+        {
+          "stdin": "5 1 4 2 8",
+          "expect": "4"
+        },
+        {
+          "stdin": "2 1",
+          "expect": "1"
+        },
+        {
+          "stdin": "4 3 2 1",
+          "expect": "6"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-05",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Insertion sort",
+      "brief": "An insertion sort builds a sorted part at the front of the list. It takes the next item and slides it back into the right place in the sorted part, shifting bigger items one place to the right.\n\nWrite an insertion sort yourself. Do not use `sort()` or `sorted()`.\n\nInput some whole numbers on one line, separated by spaces. Print them sorted from smallest to largest, on one line, separated by spaces.\n\nExample: `9 4 7 1` prints `1 4 7 9`.",
+      "starter": "",
+      "hints": [
+        "Loop `for i in range(1, len(numbers))`. Keep `current = numbers[i]` and set `j = i - 1`.",
+        "While `j >= 0` and `numbers[j] > current`, copy `numbers[j]` into `numbers[j + 1]` and reduce `j` by 1. Then put `current` into `numbers[j + 1]`."
+      ],
+      "tests": [
+        {
+          "stdin": "9 4 7 1",
+          "expect": "1 4 7 9"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "3 2 1",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "5",
+          "expect": "5"
+        },
+        {
+          "stdin": "2 2 1 1",
+          "expect": "1 1 2 2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-06",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Selection sort",
+      "brief": "A selection sort finds the smallest item in the unsorted part of the list and swaps it into the next place at the front. It repeats this for each place.\n\nWrite a selection sort yourself. Do not use `sort()` or `sorted()`.\n\nInput some whole numbers on one line, separated by spaces. Print them sorted from smallest to largest, on one line, separated by spaces.\n\nExample: `64 25 12 22 11` prints `11 12 22 25 64`.",
+      "starter": "",
+      "hints": [
+        "For each position `i`, set `smallest = i`. Then check every later position `j` and update `smallest` when `numbers[j] < numbers[smallest]`.",
+        "After the inner loop, swap `numbers[i]` with `numbers[smallest]`."
+      ],
+      "tests": [
+        {
+          "stdin": "64 25 12 22 11",
+          "expect": "11 12 22 25 64"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "3 2 1",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "8",
+          "expect": "8"
+        },
+        {
+          "stdin": "5 5 2 9 2",
+          "expect": "2 2 5 5 9"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-07",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Tracing a bubble sort",
+      "brief": "Write a bubble sort that prints the list after every pass.\n\nA pass goes through the list once, swapping neighbouring items that are in the wrong order. Keep doing passes until a pass makes no swaps. Print the list after every pass, including the last pass that made no swaps.\n\nInput some whole numbers on one line, separated by spaces. After each pass, print the list on one line, separated by spaces.\n\nExample: `3 1 2` prints:\n`1 2 3`\n`1 2 3`\n(The first pass sorts it. The second pass makes no swaps, so the sort stops.)",
+      "starter": "",
+      "hints": [
+        "Do not use `sort()`. Write a `while` loop with a `swapped` flag, and a `for` loop inside for one pass.",
+        "Print the list at the end of each pass, after the `for` loop, before you test `swapped`."
+      ],
+      "tests": [
+        {
+          "stdin": "3 1 2",
+          "expect": "1 2 3\n1 2 3"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "5 4 3 2 1",
+          "expect": "4 3 2 1 5\n3 2 1 4 5\n2 1 3 4 5\n1 2 3 4 5\n1 2 3 4 5"
+        },
+        {
+          "stdin": "2 1",
+          "expect": "1 2\n1 2"
+        },
+        {
+          "stdin": "4 1 3 2",
+          "expect": "1 3 2 4\n1 2 3 4\n1 2 3 4"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-08",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Merging two sorted lists",
+      "brief": "The merge step of a merge sort joins two lists that are already sorted into one sorted list. It looks at the front item of each list, takes the smaller one, and repeats.\n\nInput the first sorted list on one line and the second sorted list on the next line (whole numbers separated by spaces, smallest first). Write the merge yourself. Do not use `sort()` or `sorted()`.\n\nPrint the merged list on one line, separated by spaces.\n\nExample: `1 4 9` and `2 3 10` prints `1 2 3 4 9 10`.",
+      "starter": "",
+      "hints": [
+        "Keep a position in each list, `i = 0` and `j = 0`. While both are still inside their lists, add the smaller of `a[i]` and `b[j]` to the result and move that position on.",
+        "When one list runs out, add everything left in the other list: `result.extend(a[i:])` and `result.extend(b[j:])`."
+      ],
+      "tests": [
+        {
+          "stdin": "1 4 9\n2 3 10",
+          "expect": "1 2 3 4 9 10"
+        },
+        {
+          "stdin": "5\n1",
+          "expect": "1 5"
+        },
+        {
+          "stdin": "1 2\n3 4",
+          "expect": "1 2 3 4"
+        },
+        {
+          "stdin": "2 2 6\n2 5",
+          "expect": "2 2 2 5 6"
+        },
+        {
+          "stdin": "7 8 9\n1",
+          "expect": "1 7 8 9"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-09",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Merge sort",
+      "brief": "A merge sort splits a list in half, sorts each half the same way, then merges the two sorted halves.\n\nWrite a recursive function `merge_sort(numbers)` that returns a new sorted list:\n- A list of 0 or 1 items is already sorted, so return it.\n- Otherwise, split the list at the middle, sort each half with `merge_sort`, and merge the two sorted halves.\n\nDo not use `sort()` or `sorted()`.\n\nInput some whole numbers on one line, separated by spaces. Print them sorted from smallest to largest, on one line, separated by spaces.\n\nExample: `38 27 43 3 9 82 10` prints `3 9 10 27 38 43 82`.",
+      "starter": "",
+      "hints": [
+        "The middle is `mid = len(numbers) // 2`. The halves are `numbers[:mid]` and `numbers[mid:]`.",
+        "Write a helper `merge(a, b)` that takes the smaller front item each time, then adds whatever is left over."
+      ],
+      "tests": [
+        {
+          "stdin": "38 27 43 3 9 82 10",
+          "expect": "3 9 10 27 38 43 82"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "1 2 3"
+        },
+        {
+          "stdin": "9 8 7 6",
+          "expect": "6 7 8 9"
+        },
+        {
+          "stdin": "5",
+          "expect": "5"
+        },
+        {
+          "stdin": "3 3 1 2 1",
+          "expect": "1 1 2 3 3"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-10",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Quick sort",
+      "brief": "A quick sort picks a pivot, then splits the other items into those smaller than or equal to the pivot and those bigger than it. It sorts each group the same way, then joins them with the pivot in the middle.\n\nWrite a recursive function `quick_sort(numbers)` that returns a new sorted list:\n- A list of 0 or 1 items is already sorted, so return it.\n- Otherwise, use the first item as the pivot. Put the other items that are `<=` the pivot in one list and the items that are `>` the pivot in another. Return the sorted smaller list, then the pivot, then the sorted bigger list.\n\nDo not use `sort()` or `sorted()`.\n\nInput some whole numbers on one line, separated by spaces. Print them sorted, on one line, separated by spaces.\n\nExample: `10 7 8 9 1 5` prints `1 5 7 8 9 10`.",
+      "starter": "",
+      "hints": [
+        "`pivot = numbers[0]`. Make the two groups with list comprehensions over `numbers[1:]`.",
+        "Return `quick_sort(smaller) + [pivot] + quick_sort(bigger)`."
+      ],
+      "tests": [
+        {
+          "stdin": "10 7 8 9 1 5",
+          "expect": "1 5 7 8 9 10"
+        },
+        {
+          "stdin": "1 2 3 4",
+          "expect": "1 2 3 4"
+        },
+        {
+          "stdin": "4 3 2 1",
+          "expect": "1 2 3 4"
+        },
+        {
+          "stdin": "6",
+          "expect": "6"
+        },
+        {
+          "stdin": "5 5 5 1 1",
+          "expect": "1 1 5 5 5"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-11",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "How many looks does a binary search take?",
+      "brief": "Write a binary search with a loop (as in the earlier binary search task) and count how many times it looks at a middle item. Each time you work out `mid` and look at `numbers[mid]`, that is 1 look.\n\nInput some whole numbers on one line, already sorted from smallest to largest, with no repeats. Then input a target number.\n\nPrint the number of looks the search made. The search stops as soon as it finds the target, or when nothing is left to search.\n\nExample: `1 3 5 7 9 11 13` and a target of `13` prints `3`.",
+      "starter": "",
+      "hints": [
+        "Start with `looks = 0` and add 1 to it each time round the loop, just after you find `mid`.",
+        "Use `low = 0`, `high = len(numbers) - 1` and loop while `low <= high`. If the target is not in the list, the loop ends by itself."
+      ],
+      "tests": [
+        {
+          "stdin": "1 3 5 7 9 11 13\n13",
+          "expect": "3"
+        },
+        {
+          "stdin": "1 3 5 7 9 11 13\n7",
+          "expect": "1"
+        },
+        {
+          "stdin": "1 3 5 7 9 11 13\n4",
+          "expect": "3"
+        },
+        {
+          "stdin": "5\n5",
+          "expect": "1"
+        },
+        {
+          "stdin": "2 4 6 8\n1",
+          "expect": "2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-12",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Two numbers that add up",
+      "brief": "Input some whole numbers on one line, separated by spaces. Then input a target number.\n\nFind two different positions `i` and `j` (with `i` smaller than `j`) where `numbers[i] + numbers[j]` equals the target. Check the pairs in this order: `i` = 0 with each `j` from 1 upwards, then `i` = 1 with each `j` from 2 upwards, and so on. Stop at the first pair you find.\n\nPrint `i` and `j` separated by a space. If no pair adds up to the target, print `No pair`.\n\nExample: `2 7 11 15` and a target of `9` prints `0 1`.",
+      "starter": "",
+      "hints": [
+        "Use one loop inside another: `for i in range(len(numbers))` and `for j in range(i + 1, len(numbers))`.",
+        "When `numbers[i] + numbers[j] == target`, print the positions and stop all the looping (for example, put the loops in a function and `return`)."
+      ],
+      "tests": [
+        {
+          "stdin": "2 7 11 15\n9",
+          "expect": "0 1"
+        },
+        {
+          "stdin": "3 2 4\n6",
+          "expect": "1 2"
+        },
+        {
+          "stdin": "1 2 3\n10",
+          "expect": "No pair"
+        },
+        {
+          "stdin": "5 5\n10",
+          "expect": "0 1"
+        },
+        {
+          "stdin": "1 4 5 6\n10",
+          "expect": "1 3"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-13",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Dijkstra's shortest path",
+      "brief": "Dijkstra's algorithm finds the shortest distance from a start node to every other node in a graph whose edges have positive weights.\n\nInput `N M` on the first line: the number of nodes (numbered 0 to N - 1) and the number of edges. Then input M lines, each `a b w`: an edge between node `a` and node `b` with weight `w` (it can be used in both directions). Then input the start node, then the end node.\n\nPrint the length of the shortest route from the start to the end. If the end cannot be reached, print `-1`.\n\nExample: for 4 nodes and the edges `0 1 4`, `0 2 1`, `2 1 2`, `1 3 5`, a route from 0 to 3 prints `8` (0 to 2 to 1 to 3).",
+      "starter": "",
+      "hints": [
+        "Keep a list `dist` with `float(\"inf\")` for every node, and 0 for the start. Repeatedly take the unvisited node with the smallest `dist`.",
+        "For each neighbour of that node, check whether going through it is shorter: `dist[node] + weight < dist[neighbour]`. If so, update it. A priority queue (`heapq`) makes it quicker, but is not needed."
+      ],
+      "tests": [
+        {
+          "stdin": "4 4\n0 1 4\n0 2 1\n2 1 2\n1 3 5\n0\n3",
+          "expect": "8"
+        },
+        {
+          "stdin": "3 1\n0 1 7\n0\n2",
+          "expect": "-1"
+        },
+        {
+          "stdin": "2 1\n0 1 3\n1\n0",
+          "expect": "3"
+        },
+        {
+          "stdin": "5 6\n0 1 2\n1 2 2\n0 2 5\n2 3 1\n3 4 1\n1 4 9\n0\n4",
+          "expect": "6"
+        },
+        {
+          "stdin": "1 0\n0\n0",
+          "expect": "0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-14",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Breadth-first search",
+      "brief": "A breadth-first search visits a graph in rings: first the start node, then every node one step away, then every node two steps away, and so on. It uses a queue. In a graph where every edge counts as one step, it finds the route with the fewest steps.\n\nInput `N M` on the first line: the number of nodes (numbered 0 to N - 1) and the number of edges. Then input M lines, each `a b`: an edge between node `a` and node `b` (it can be used in both directions). Then input the start node, then the end node.\n\nPrint the smallest number of edges needed to get from the start to the end. If the end cannot be reached, print `-1`.\n\nExample: for 5 nodes and the edges `0 1`, `1 2`, `0 3`, `3 2`, `2 4`, a route from 0 to 4 prints `3`.",
+      "starter": "",
+      "hints": [
+        "Use a list `steps` that holds `-1` for every node that has not been reached, and `0` for the start. Use a queue: take a node from the front, and add each unreached neighbour to the back.",
+        "When you add a neighbour, set `steps[neighbour] = steps[node] + 1`. At the end, print `steps[end]`."
+      ],
+      "tests": [
+        {
+          "stdin": "5 5\n0 1\n1 2\n0 3\n3 2\n2 4\n0\n4",
+          "expect": "3"
+        },
+        {
+          "stdin": "3 1\n0 1\n0\n2",
+          "expect": "-1"
+        },
+        {
+          "stdin": "4 3\n0 1\n1 2\n2 3\n3\n0",
+          "expect": "3"
+        },
+        {
+          "stdin": "1 0\n0\n0",
+          "expect": "0"
+        },
+        {
+          "stdin": "6 6\n0 1\n0 2\n1 3\n2 3\n3 4\n4 5\n0\n5",
+          "expect": "4"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-15",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Depth-first search order",
+      "brief": "A depth-first search goes as far along one path as it can before it backs up and tries another. It can be written with recursion, or with a stack.\n\nInput `N M` on the first line: the number of nodes (numbered 0 to N - 1) and the number of edges. Then input M lines, each `a b`: an edge between node `a` and node `b` (it can be used in both directions). Then input the start node.\n\nVisit the nodes by depth-first search. At each node, go to its neighbours in ascending order of node number, skipping nodes already visited. Print the nodes in the order they are first visited, on one line, separated by spaces.\n\nExample: for 5 nodes and the edges `0 1`, `0 2`, `1 3`, `1 4`, starting at 0, it prints `0 1 3 4 2`.",
+      "starter": "",
+      "hints": [
+        "Keep a `visited` list. Write a recursive function `visit(node)` that marks the node, prints (or records) it, then calls itself on each unvisited neighbour.",
+        "Sort each neighbour list (`graph[node].sort()`) so the neighbours are tried in ascending order."
+      ],
+      "tests": [
+        {
+          "stdin": "5 4\n0 1\n0 2\n1 3\n1 4\n0",
+          "expect": "0 1 3 4 2"
+        },
+        {
+          "stdin": "4 3\n0 1\n1 2\n2 3\n2",
+          "expect": "2 1 0 3"
+        },
+        {
+          "stdin": "3 3\n0 1\n1 2\n0 2\n0",
+          "expect": "0 1 2"
+        },
+        {
+          "stdin": "1 0\n0\n0",
+          "expect": "0"
+        },
+        {
+          "stdin": "6 5\n0 5\n0 3\n3 4\n5 1\n1 2\n0",
+          "expect": "0 3 4 5 1 2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-16",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Sieve of Eratosthenes",
+      "brief": "The sieve of Eratosthenes finds all the prime numbers up to N. It writes down the numbers from 2 to N, then takes the smallest number that is not crossed out, keeps it as a prime, and crosses out all of its multiples. It repeats until no numbers are left.\n\nInput a whole number N (at least 2). Print every prime number up to and including N, on one line, separated by spaces. Use the sieve method, not a check of each number one by one.\n\nExample: N = 20 prints `2 3 5 7 11 13 17 19`.",
+      "starter": "",
+      "hints": [
+        "Make a list `is_prime` of `True` for positions 0 to N. Then set positions 0 and 1 to `False`.",
+        "For each number `p` from 2 while `p * p <= n`, if `is_prime[p]` is `True`, cross out `p * p`, `p * p + p`, `p * p + 2 * p` ... up to `n`."
+      ],
+      "tests": [
+        {
+          "stdin": "20",
+          "expect": "2 3 5 7 11 13 17 19"
+        },
+        {
+          "stdin": "2",
+          "expect": "2"
+        },
+        {
+          "stdin": "30",
+          "expect": "2 3 5 7 11 13 17 19 23 29"
+        },
+        {
+          "stdin": "3",
+          "expect": "2 3"
+        },
+        {
+          "stdin": "50",
+          "expect": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-s1",
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "Counting inversions with merge sort",
+      "brief": "An inversion is a pair of positions `i < j` where `numbers[i] > numbers[j]`. A sorted list has 0 inversions. The more out of order a list is, the more it has.\n\nInput some whole numbers on one line, separated by spaces. Print how many inversions the list has.\n\nChecking every pair works, but it is slow for long lists. A merge sort can count inversions as it sorts: when you merge two sorted halves and take an item from the right half, it is smaller than every item still waiting in the left half, so add that many inversions.\n\nExample: `2 4 1 3 5` prints `3` (the pairs are 2 and 1, 4 and 1, 4 and 3).",
+      "starter": "",
+      "hints": [
+        "Write `sort_count(numbers)` that returns the sorted list and the number of inversions. For one item (or none), return the list and 0.",
+        "While merging, when you take `right[j]` before `left[i]`, add `len(left) - i` to the count. Add the counts from both halves too."
+      ],
+      "tests": [
+        {
+          "stdin": "2 4 1 3 5",
+          "expect": "3"
+        },
+        {
+          "stdin": "1 2 3 4",
+          "expect": "0"
+        },
+        {
+          "stdin": "4 3 2 1",
+          "expect": "6"
+        },
+        {
+          "stdin": "7",
+          "expect": "0"
+        },
+        {
+          "stdin": "3 1 2 3 1",
+          "expect": "5"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-s2",
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "Shortest way through a maze",
+      "brief": "A maze is drawn on a grid. A `.` is an open square and a `#` is a wall. You start in the top-left square and want to reach the bottom-right square. You can move one square up, down, left or right (not diagonally), and not through walls.\n\nInput two whole numbers `R C` on the first line (the number of rows and columns). Then input R lines of C characters, each `.` or `#`. The top-left and bottom-right squares are always `.`.\n\nPrint the smallest number of moves needed. If there is no way through, print `-1`.\n\nExample: a 3 by 3 maze with the rows `...`, `.#.`, `...` prints `4`.",
+      "starter": "",
+      "hints": [
+        "Use a breadth-first search on the squares. A square is a pair `(row, column)`. Use a queue, and a table `steps` that starts at `-1` for every square.",
+        "From each square, try the four neighbours: `(row - 1, col)`, `(row + 1, col)`, `(row, col - 1)` and `(row, col + 1)`. Skip any that are outside the grid, are walls, or have been reached already."
+      ],
+      "tests": [
+        {
+          "stdin": "3 3\n...\n.#.\n...",
+          "expect": "4"
+        },
+        {
+          "stdin": "2 2\n.#\n#.",
+          "expect": "-1"
+        },
+        {
+          "stdin": "1 1\n.",
+          "expect": "0"
+        },
+        {
+          "stdin": "3 4\n....\n.##.\n....",
+          "expect": "5"
+        },
+        {
+          "stdin": "3 3\n.#.\n.#.\n...",
+          "expect": "4"
+        },
+        {
+          "stdin": "4 4\n..#.\n#.#.\n#...\n###.",
+          "expect": "6"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-p-s3",
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "The k-th smallest number",
+      "brief": "Quick select finds the k-th smallest number in a list without sorting all of it. It works like quick sort, but only follows the side of the pivot that holds the answer.\n\nInput some whole numbers on one line, separated by spaces. Then input `k` (counting from 1, so `k` = 1 is the smallest). The list may have repeated numbers, and each copy counts separately. `k` is never bigger than the length of the list.\n\nPrint the k-th smallest number.\n\nExample: `7 10 4 3 20 15` and `k` = 3 prints `7` (the sorted list is 3 4 7 10 15 20).",
+      "starter": "",
+      "hints": [
+        "Use the first item as the pivot. Split the rest into `smaller` (those `<` the pivot), `equal` (those `==` the pivot, including the pivot) and `bigger` (those `>` the pivot).",
+        "If `k <= len(smaller)`, the answer is in `smaller`. Else if `k <= len(smaller) + len(equal)`, the answer is the pivot. Otherwise look in `bigger` for the `(k - len(smaller) - len(equal))`-th smallest."
+      ],
+      "tests": [
+        {
+          "stdin": "7 10 4 3 20 15\n3",
+          "expect": "7"
+        },
+        {
+          "stdin": "5\n1",
+          "expect": "5"
+        },
+        {
+          "stdin": "2 2 2 9\n3",
+          "expect": "2"
+        },
+        {
+          "stdin": "9 8 7 6 5\n5",
+          "expect": "9"
+        },
+        {
+          "stdin": "4 1 3 2\n1",
+          "expect": "1"
+        },
+        {
+          "stdin": "1 5 1 5 3\n4",
+          "expect": "5"
+        }
+      ]
+    }
+  ]
+}
