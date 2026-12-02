@@ -1141,6 +1141,34 @@
           "expect": "9.00\n9.0"
         }
       ]
+    },
+    {
+      "slug": "gcse-fundamentals-t2-03",
+      "lesson": 2,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 20,
+      "title": "Boolean check",
+      "brief": "A library keeps track of its books. Input a book title.\n\nMake two variables:\n- `available`, with the Boolean value `True`\n- `on_loan`, with the Boolean value `False`\n\nPrint two lines, using the title you were given:\n`<title> available: <available>`\n`<title> on loan: <on_loan>`\n\nExample: if the title is Dune, print:\n`Dune available: True`\n`Dune on loan: False`",
+      "starter": "",
+      "hints": [
+        "A Boolean is `True` or `False`, with a capital first letter and no quotes: `available = True`.",
+        "An f-string puts the title and the Boolean into one line: `print(f\"{title} available: {available}\")`."
+      ],
+      "tests": [
+        {
+          "stdin": "Dune",
+          "expect": "Dune available: True\nDune on loan: False"
+        },
+        {
+          "stdin": "Matilda",
+          "expect": "Matilda available: True\nMatilda on loan: False"
+        },
+        {
+          "stdin": "The Hobbit",
+          "expect": "The Hobbit available: True\nThe Hobbit on loan: False"
+        }
+      ]
     }
   ],
   "projectTasks": [
