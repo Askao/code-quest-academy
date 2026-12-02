@@ -1,8 +1,10 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { sb } from "@/lib/assessments-db";
+import { isCourse } from "@/lib/courses";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -68,7 +70,7 @@ function Practice() {
     enabled: !!user,
     queryFn: async () => {
       const uid = user!.id;
-      const [skills, memberships, attempts, passedRes, quizRes] = await Promise.all([
+      const [skills, memberships, attempts, passedRes, quizRes, courseRes] = await Promise.all([
         supabase.from("skills").select("*").eq("user_id", uid),
         supabase.from("class_members").select("classes(track)").eq("student_id", uid),
         supabase
@@ -84,6 +86,8 @@ function Practice() {
           .eq("user_id", uid)
           .eq("passed", true),
         supabase.from("quiz_attempts").select("lesson_slug").eq("user_id", uid).eq("passed", true),
+        // On its own so Practise still works if this column is ever missing.
+        sb.from("profiles").select("course").eq("id", uid).maybeSingle(),
       ]);
       const passedSlugs = new Set(
         ((passedRes.data ?? []) as unknown as { challenges: { slug: string } }[]).map(
@@ -94,12 +98,22 @@ function Practice() {
       return {
         skills: skills.data ?? [],
         allowAlevel: (memberships.data ?? []).some((m) => m.classes?.track === "alevel"),
+        course: isCourse(courseRes.data?.course) ? courseRes.data.course : null,
         recent: (attempts.data ?? []).map((a) => a.challenge_id),
         passedSlugs,
         quizPassed,
       };
     },
   });
+
+  // Open on A level straight away for a student who chose "A level" on their
+  // account page. Only done once, so it never fights a button press.
+  const startedTrack = useRef(false);
+  useEffect(() => {
+    if (!data || startedTrack.current) return;
+    startedTrack.current = true;
+    if (data.course === "alevel") setTrack("alevel");
+  }, [data]);
 
   const { data: recap } = useQuery({
     queryKey: ["recap", user?.id, data?.passedSlugs, data?.quizPassed, isTeacher],
@@ -503,8 +517,10 @@ function Practice() {
 
       {alevelLocked ? (
         <div className="panel border-alevel/40 p-5 text-sm text-muted-foreground">
-          A level content is a separate track. You can explore it, but your GCSE progress and
-          homework stay completely separate — nothing here appears in your GCSE skill levels.
+          Practise A level as much as you like. Your A level progress is kept separate from your
+          GCSE progress. You are not in an A level class yet, so a teacher cannot see this work or
+          set you A level homework. To join, use the class link from your teacher, or add the class
+          code on your dashboard.
         </div>
       ) : null}
 

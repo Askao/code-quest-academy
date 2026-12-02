@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ResetProgressControl } from "@/components/ResetProgressControl";
 import { CosmeticAvatar } from "@/components/CosmeticAvatar";
+import { isCourse, tracksToShow } from "@/lib/courses";
 import { corePracticeTasksForTopic, lessonsForTopic, projectGroupsForTopic } from "@/lib/content";
 import {
   BADGES,
@@ -57,7 +58,7 @@ function Dashboard() {
     queryFn: async () => {
       const uid = user!.id;
       const todayStart = new Date().toISOString().slice(0, 10) + "T00:00:00.000Z";
-      const [stats, skills, badges, memberships, recapToday, passedRes, cosmetics] =
+      const [stats, skills, badges, memberships, recapToday, passedRes, cosmetics, courseRes] =
         await Promise.all([
           supabase.from("stats").select("*").eq("user_id", uid).maybeSingle(),
           supabase.from("skills").select("*").eq("user_id", uid),
@@ -84,6 +85,9 @@ function Dashboard() {
             .select("selected_avatar, selected_banner")
             .eq("id", uid)
             .maybeSingle(),
+          // Selected on its own so the dashboard still works if this column is
+          // ever missing (an error here just means "no choice made").
+          sb.from("profiles").select("course").eq("id", uid).maybeSingle(),
         ]);
       const classIds = (memberships.data ?? []).map((m) => m.class_id);
       const homeworkRes = classIds.length
@@ -149,6 +153,7 @@ function Dashboard() {
         recapDoneToday: (recapToday.count ?? 0) > 0,
         passedSlugs,
         totalPassed,
+        course: isCourse(courseRes.data?.course) ? courseRes.data.course : null,
         selectedAvatar: cosmetics.data?.selected_avatar ?? null,
         selectedBanner: cosmetics.data?.selected_banner ?? null,
       };
@@ -195,10 +200,16 @@ function Dashboard() {
   const xp = data?.stats?.xp ?? 0;
   const { level, intoLevel, needed } = levelFromXp(xp);
   // GCSE content is open to everyone, including students in an A level class
-  // (their teacher can set them GCSE lessons and homework), so GCSE is always
-  // shown. A level appears only for students who are in an A level class.
-  const tracks = new Set<"gcse" | "alevel">(["gcse"]);
-  for (const c of data?.classes ?? []) tracks.add(c!.track as "gcse" | "alevel");
+  // (their teacher can set them GCSE lessons and homework). A level appears
+  // for students in an A level class, who chose it on their account page, or
+  // who have done A level tasks - see tracksToShow in lib/courses.ts.
+  const tracks = new Set<"gcse" | "alevel">(
+    tracksToShow({
+      course: data?.course ?? null,
+      classTracks: (data?.classes ?? []).map((c) => c!.track as "gcse" | "alevel"),
+      skillTracks: (data?.skills ?? []).map((s) => s.track as "gcse" | "alevel"),
+    }),
+  );
   // If any of a student's GCSE classes is AQA, show AQA's content (the
   // extra Databases topic included) - matches how `tracks` above already
   // collapses multiple classes down to one row per track rather than
