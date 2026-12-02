@@ -1849,7 +1849,7 @@
       "difficulty": 3,
       "xp": 25,
       "title": "Strong or weak?",
-      "brief": "A password is **strong** if it is at least 8 characters long AND has at least one capital letter AND at least one lower case letter AND at least one digit.\n\nInput a password. Print `Strong` or `Weak`.",
+      "brief": "Input a password. Print `Strong` or `Weak`.\n\nA password is **strong** only if it has all four of these:\n- at least 8 characters\n- at least one capital letter\n- at least one lower case letter\n- at least one digit (0 to 9)\n\nIf any one of them is missing, the password is weak.",
       "starter": "",
       "hints": [
         "Loop through the characters and use three True/False variables: one for capitals, one for lower case, one for digits.",

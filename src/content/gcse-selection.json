@@ -2164,7 +2164,7 @@
       "difficulty": 3,
       "xp": 20,
       "title": "Leap year",
-      "brief": "A year is a leap year if it is divisible by 4, EXCEPT that a year divisible by 100 is not a leap year, UNLESS it is also divisible by 400.\n\nInput a year (a whole number). Print `Leap year` or `Not a leap year`.\n\nFor example, 2024 and 2000 are leap years; 1900 and 2023 are not.",
+      "brief": "Input a year (a whole number). Print `Leap year` or `Not a leap year`.\n\nUse these rules in this order:\n- If the year divides exactly by 400, it is a leap year.\n- Otherwise, if it divides exactly by 100, it is not a leap year.\n- Otherwise, if it divides exactly by 4, it is a leap year.\n- Otherwise, it is not a leap year.\n\n\"Divides exactly\" means there is no remainder.\n\nExamples: 2000 and 2024 are leap years. 1900 and 2023 are not.",
       "starter": "",
       "hints": [
         "Work out the rule in words first: divisible by 400 is always a leap year; otherwise divisible by 100 is never one; otherwise divisible by 4 is.",

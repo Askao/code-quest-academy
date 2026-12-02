@@ -1864,7 +1864,7 @@
       "difficulty": 5,
       "xp": 30,
       "title": "FizzBuzz range",
-      "brief": "Input a start number, then an end number (inclusive). For every whole number in that range, print `FizzBuzz` if it divides evenly by both 3 and 5, `Fizz` if just by 3, `Buzz` if just by 5, or the number itself if none of those apply.",
+      "brief": "Input a start number, then an end number. Go through every whole number from the start to the end, including both of them.\n\nFor each number, print:\n- `FizzBuzz` if it divides exactly by 3 and by 5\n- `Fizz` if it divides exactly by 3 only\n- `Buzz` if it divides exactly by 5 only\n- the number itself if it divides exactly by neither\n\n\"Divides exactly\" means there is no remainder. Print one answer on each line.",
       "starter": "",
       "hints": [
         "Check divisibility by 15 first (both 3 and 5 at once), then 3, then 5, then fall back to the number.",

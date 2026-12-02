@@ -432,7 +432,7 @@
       "xp": 35,
       "stretch": true,
       "title": "🌟 IT department, A to Z",
-      "brief": "Using the `staff` table, write a query that selects the `name` and `salary` of everyone in the IT department, in alphabetical order by name.",
+      "brief": "Use the `staff` table. Write a query that shows the `name` and `salary` of everyone who works in the IT department.\n\nPut the names in alphabetical order (A to Z).",
       "starter": "-- Sample database: a school office staff table\nCREATE TABLE staff (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO staff VALUES\n  (1, 'Priya Shah', 'IT', 34000),\n  (2, 'Tom Reid', 'Admin', 24000),\n  (3, 'Freya Marsh', 'IT', 41000),\n  (4, 'Jayden Price', 'Admin', 26000),\n  (5, 'Noor Ahmed', 'Science', 38000),\n  (6, 'Lily Byrne', 'IT', 29000);\n\n-- Write your query below this line:\n",
       "hints": [
         "Filter to the department first with `WHERE`, then sort by name - `ORDER BY` sorts text alphabetically the same way it sorts numbers.",
@@ -451,7 +451,7 @@
       "xp": 35,
       "stretch": true,
       "title": "🌟 Recent bargains",
-      "brief": "Using the `books` table, write a query that selects the `title` and `price` of every book published after the year 2000 AND costing less than £10, with the most expensive of those first.",
+      "brief": "Use the `books` table. Write one query that shows the `title` and `price` of every book that follows both of these rules:\n- it was published after 2000\n- it costs less than £10\n\nShow the most expensive book first.",
       "starter": "-- Sample database: a library's books table (price in pounds)\nCREATE TABLE books (id INTEGER, title TEXT, author TEXT, year_published INTEGER, price INTEGER);\nINSERT INTO books VALUES\n  (1, 'The Hobbit', 'J.R.R. Tolkien', 1937, 8),\n  (2, 'Charlotte''s Web', 'E.B. White', 1952, 4),\n  (3, 'Matilda', 'Roald Dahl', 1988, 7),\n  (4, 'Holes', 'Louis Sachar', 1998, 6),\n  (5, 'The Giver', 'Lois Lowry', 1993, 3),\n  (6, 'Wonder', 'R.J. Palacio', 2012, 9),\n  (7, 'Percy Jackson and the Lightning Thief', 'Rick Riordan', 2005, 5),\n  (8, 'Diary of a Wimpy Kid', 'Jeff Kinney', 2007, 11);\n\n-- Write your query below this line:\n",
       "hints": [
         "Two conditions joined with `AND`, then an `ORDER BY` with `DESC` to put the priciest first - `ORDER BY` still comes last.",
