@@ -79,10 +79,46 @@ const MAP = {
   },
 };
 
+// A level: the same idea. Each A level lesson gets the practice tasks that need its technique; stretch tasks
+// (s1, s2, ...) are listed too but are not counted towards a lesson's set.
+const ALEVEL_MAP = {
+  recursion: {
+    1: ["01", "02", "03", "04", "06"],
+    2: ["07", "08", "09", "10", "11", "12"],
+    3: ["05", "13", "14", "15", "16", "s1", "s2", "s3"],
+    rest: 3,
+  },
+  oop: {
+    1: ["01", "02", "03", "05", "07", "16"],
+    2: ["04", "06", "11", "12", "s3"],
+    3: ["08", "10", "15"],
+    4: ["09", "13", "14", "s1", "s2"],
+    rest: 4,
+  },
+  algorithms: {
+    1: ["04", "12", "16"],
+    2: ["01", "02", "11"],
+    3: ["03", "05", "06", "07", "08", "09", "10", "s1", "s3"],
+    4: ["13", "14", "15", "s2"],
+    rest: 3,
+  },
+  "data-structures": {
+    1: ["01", "02", "04", "05", "06", "16", "s1"],
+    2: ["03", "07", "08", "11"],
+    3: ["09", "10", "17", "s2"],
+    4: ["12", "13", "14", "15", "s3"],
+    rest: 4,
+  },
+};
+
 const write = process.argv.includes("--write");
 let problems = 0;
-for (const [topic, map] of Object.entries(MAP)) {
-  const file = `${repo}src/content/gcse-${topic}.json`;
+const jobs = [
+  ...Object.entries(MAP).map(([topic, map]) => ({ track: "gcse", topic, map })),
+  ...Object.entries(ALEVEL_MAP).map(([topic, map]) => ({ track: "alevel", topic, map })),
+];
+for (const { track, topic, map } of jobs) {
+  const file = `${repo}src/content/${track}-${topic}.json`;
   const raw = fs.readFileSync(file, "utf8");
   const crlf = raw.includes("\r\n");
   const data = JSON.parse(raw);
@@ -97,7 +133,7 @@ for (const [topic, map] of Object.entries(MAP)) {
   const counts = {};
   const known = new Set();
   data.practiceTasks = data.practiceTasks.map((t) => {
-    const key = t.slug.replace(`gcse-${topic}-p-`, "");
+    const key = t.slug.replace(`${track}-${topic}-p-`, "");
     known.add(key);
     const lesson = lessonOf.get(key) ?? map.rest;
     if (!t.stretch) counts[lesson] = (counts[lesson] ?? 0) + 1;
@@ -107,7 +143,7 @@ for (const [topic, map] of Object.entries(MAP)) {
   for (const k of lessonOf.keys()) if (!known.has(k)) { problems++; console.log(`  ${topic}: no task ${k}`); }
   const lessons = data.lessons.length;
   const line = Array.from({ length: lessons }, (_, i) => `L${i + 1}:${counts[i + 1] ?? 0}`).join("  ");
-  console.log(`${topic.padEnd(22)} ${line}`);
+  console.log(`${track.padEnd(7)}${topic.padEnd(22)} ${line}`);
   if (write) {
     const text = JSON.stringify(data, null, 2) + "\n";
     fs.writeFileSync(file, crlf ? text.replace(/\n/g, "\r\n") : text);

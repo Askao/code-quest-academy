@@ -157,7 +157,8 @@ export const LESSONS: LessonContent[] = RAW.flatMap((t) =>
 export const TASKS: TaskContent[] = RAW.flatMap((t) =>
   t.tasks.map((task) => ({
     ...task,
-    lessonSlug: `${t.track}-${t.topic}-${task.lesson}`,
+    // Topic keys can contain a space ("data structures"); lesson slugs use a hyphen.
+    lessonSlug: `${t.track}-${t.topic.replace(/\s+/g, "-")}-${task.lesson}`,
     track: t.track as TrackKey,
     topic: t.topic,
   })),

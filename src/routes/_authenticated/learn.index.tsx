@@ -3,7 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { topicLabel, type Board } from "@/lib/game";
+import { topicLabel, type Board, type TrackKey } from "@/lib/game";
+import { sb } from "@/lib/assessments-db";
+import { isCourse, tracksToShow } from "@/lib/courses";
 import {
   LESSONS,
   isLessonAssigned,
@@ -40,6 +42,31 @@ function LearnIndex() {
   // teachers in particular have no class-membership row of their own to
   // auto-detect a board from, so they need a manual way in to preview it.
   const [board, setBoard] = useState<Board>("ocr");
+  // GCSE or A level. A level only appears for students who can see it (an A
+  // level class, or they chose it on their account page, or have done A level
+  // work); teachers can always switch.
+  const [chosenTrack, setChosenTrack] = useState<TrackKey | null>(null);
+
+  const { data: visibility } = useQuery({
+    queryKey: ["lesson-tracks", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const uid = user!.id;
+      const [memberships, skills, courseRes] = await Promise.all([
+        supabase.from("class_members").select("classes(track)").eq("student_id", uid),
+        supabase.from("skills").select("track").eq("user_id", uid),
+        sb.from("profiles").select("course").eq("id", uid).maybeSingle(),
+      ]);
+      return tracksToShow({
+        course: isCourse(courseRes.data?.course) ? courseRes.data.course : null,
+        classTracks: (memberships.data ?? []).map((m) => m.classes?.track as TrackKey),
+        skillTracks: (skills.data ?? []).map((s) => s.track as TrackKey),
+      });
+    },
+  });
+  const availableTracks: TrackKey[] = isTeacher ? ["gcse", "alevel"] : (visibility ?? ["gcse"]);
+  const track: TrackKey =
+    chosenTrack && availableTracks.includes(chosenTrack) ? chosenTrack : availableTracks[0]!;
 
   const { data: passed = new Set<string>() } = useQuery({
     queryKey: ["passed-slugs", user?.id],
@@ -97,18 +124,20 @@ function LearnIndex() {
     },
   });
 
-  const topics = topicsWithLessons("gcse", board);
+  const topics = topicsWithLessons(track, board);
   const roadmap: RoadmapTopic[] = topics.map((topic, i) => {
-    const complete = isTopicComplete("gcse", topic, passed, quizPassed);
+    const complete = isTopicComplete(track, topic, passed, quizPassed);
     // Enrolled students are gated per-lesson by teacher assignment instead
     // of topic order (see isLessonAssigned's doc comment) - a topic section
     // is never shown as locked to them, so an assigned lesson in it is
     // reachable regardless of what's come before.
+    // A level topics are independent of each other, so none is locked by another.
     const prevComplete =
       isTeacher ||
       enrolled ||
+      track === "alevel" ||
       i === 0 ||
-      isTopicComplete("gcse", topics[i - 1]!, passed, quizPassed);
+      isTopicComplete(track, topics[i - 1]!, passed, quizPassed);
     return {
       key: topic,
       label: topicLabel(topic),
@@ -120,25 +149,51 @@ function LearnIndex() {
     <div className="space-y-8">
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            GCSE ·
-          </p>
-          <div className="flex overflow-hidden rounded-md border border-border">
-            {(["ocr", "aqa"] as const).map((b) => (
-              <button
-                key={b}
-                type="button"
-                onClick={() => setBoard(b)}
-                className={`px-2.5 py-1 font-mono text-xs ${
-                  board === b
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-card text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {b.toUpperCase()}
-              </button>
-            ))}
-          </div>
+          {availableTracks.length > 1 ? (
+            <div
+              className="flex overflow-hidden rounded-md border border-border"
+              role="group"
+              aria-label="Course"
+            >
+              {availableTracks.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setChosenTrack(t)}
+                  aria-pressed={track === t}
+                  className={`px-3 py-1 text-sm font-medium ${
+                    track === t
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t === "gcse" ? "GCSE" : "A level"}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
+              GCSE ·
+            </p>
+          )}
+          {track === "gcse" ? (
+            <div className="flex overflow-hidden rounded-md border border-border">
+              {(["ocr", "aqa"] as const).map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => setBoard(b)}
+                  className={`px-2.5 py-1 font-mono text-xs ${
+                    board === b
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {b.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
         <h1 className="mt-2 text-3xl font-semibold">Lesson paths</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -163,7 +218,7 @@ function LearnIndex() {
 
       <div className="space-y-6">
         {topics.map((topic, topicIndex) => {
-          const lessons = LESSONS.filter((l) => l.track === "gcse" && l.topic === topic);
+          const lessons = LESSONS.filter((l) => l.track === track && l.topic === topic);
           const all = lessons.flatMap((l) => tasksForLesson(l.slug));
           const done = all.filter((t) => passed.has(t.slug)).length;
           const topicLocked = !enrolled && roadmap[topicIndex]!.state === "locked";
