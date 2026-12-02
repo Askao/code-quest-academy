@@ -17,6 +17,7 @@ import {
 } from "@/lib/python-runner";
 import { getSqlJs, runSqlOnce, runSqlTests, type SqlRunOutcome } from "@/lib/sql-runner";
 import { highlightErrorLine, pythonEditorExtensions } from "@/lib/python-lint";
+import { useEditorColorScheme } from "@/lib/editor-theme";
 import { sqlEditorExtensions } from "@/lib/sql-lang";
 import { pickChallenge, recordAttempt, type Challenge } from "@/lib/progress";
 import { shouldRestoreSolution } from "@/lib/saved-solution";
@@ -84,6 +85,7 @@ function readBoss(): BossState | null {
 }
 
 function Play() {
+  const editorColorScheme = useEditorColorScheme();
   const { slug } = Route.useParams();
   const search = Route.useSearch();
   const { user } = useAuth();
@@ -373,7 +375,7 @@ function Play() {
             : `Passed! +${summary.xpAwarded} XP`,
         );
         summary.newBadges.forEach((b) =>
-          toast(`${BADGES[b]?.icon ?? "🏅"} Badge unlocked: ${BADGES[b]?.name ?? b}`),
+          toast(`${BADGES[b]?.icon ?? "Badge"} Badge unlocked: ${BADGES[b]?.name ?? b}`),
         );
 
         if (search.mode === "boss") {
@@ -551,7 +553,7 @@ function Play() {
   if (priorPart && partLocked) {
     return (
       <div className="panel p-6">
-        <p className="text-lg font-semibold">🔒 Complete Part {priorPart.part} first</p>
+        <p className="text-lg font-semibold">Complete Part {priorPart.part} first</p>
         <p className="mt-2 text-muted-foreground">
           This part builds directly on the code you write for Part {priorPart.part} — finish that
           one first, then come back here.
@@ -595,7 +597,7 @@ function Play() {
         ) : null}
         {isStretchTask ? (
           <span className="rounded-full bg-primary/15 px-3 py-1 font-mono text-xs text-primary">
-            ⭐ Extra challenge
+            Extra challenge
           </span>
         ) : taskPosition >= 0 ? (
           <span className="rounded-full bg-secondary px-3 py-1 font-mono text-xs text-foreground">
@@ -609,7 +611,7 @@ function Play() {
         ) : null}
         {search.mode === "duel" ? (
           <span className="ml-auto rounded-full bg-destructive/15 px-3 py-1 font-mono text-sm text-destructive">
-            ⚔ Duel — fastest correct answer wins
+            Duel: fastest correct answer wins
           </span>
         ) : null}
         {search.mode === "recap" ? (
@@ -619,7 +621,7 @@ function Play() {
         ) : null}
         {search.mode === "project" ? (
           <span className="ml-auto rounded-full bg-accent/15 px-3 py-1 font-mono text-sm text-accent">
-            🏗 Project
+            Project
           </span>
         ) : null}
       </div>
@@ -637,8 +639,8 @@ function Play() {
             </p>
             {priorPart ? (
               <p className="mt-3 rounded-md bg-secondary px-3 py-2 text-xs text-muted-foreground">
-                🧩 The editor below starts from your own Part {priorPart.part} code — add to it,
-                don't replace it.
+                The editor below starts from your own Part {priorPart.part} code — add to it, don't
+                replace it.
               </p>
             ) : null}
           </div>
@@ -657,7 +659,7 @@ function Play() {
             </div>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               {challenge.hints.slice(0, hintsShown).map((h, i) => (
-                <li key={i}>💡 {inline(h)}</li>
+                <li key={i}>{inline(h)}</li>
               ))}
               {hintsShown === 0 ? (
                 <li>Have a go first — hints reduce your first-try bonus.</li>
@@ -669,7 +671,7 @@ function Play() {
             <div className="panel p-5">
               <h2 className="text-lg font-semibold">
                 {outcome.passed
-                  ? `🎉 All ${outcome.total} tests passed!`
+                  ? `All ${outcome.total} tests passed!`
                   : `${outcome.passedCount} out of ${outcome.total} correct so far`}
               </h2>
               <ul className="mt-4 space-y-3 text-sm">
@@ -703,7 +705,7 @@ function Play() {
                         {r.stdin ? (
                           <div>
                             <p className="text-xs font-medium text-muted-foreground">
-                              🔤 We typed this in:
+                              We typed this in:
                             </p>
                             <div className="mt-1 rounded-md bg-secondary/50 p-2 font-mono text-xs">
                               {r.stdin.split("\n").map((line, i) => (
@@ -756,7 +758,7 @@ function Play() {
                               </div>
                               <div>
                                 <p className="text-xs font-medium text-muted-foreground">
-                                  📝 {isSql ? "Your query returned:" : "Your code printed:"}
+                                  {isSql ? "Your query returned:" : "Your code printed:"}
                                 </p>
                                 <p className="mt-1 rounded-md bg-secondary/50 p-2 font-mono text-xs">
                                   {r.actual ? (
@@ -781,7 +783,7 @@ function Play() {
                               </div>
                               {r.actual && r.expected !== r.actual ? (
                                 <p className="text-xs text-muted-foreground">
-                                  🔎 The highlighted bit is different — check spelling, capital
+                                  The highlighted bit is different — check spelling, capital
                                   letters, and spaces (shown as a dot ·).
                                 </p>
                               ) : null}
@@ -791,7 +793,7 @@ function Play() {
                         {r.error ? (
                           <div>
                             <p className="text-xs font-medium text-muted-foreground">
-                              ⚠️ Your code had a problem:
+                              Your code had a problem:
                             </p>
                             <p className="mt-1 rounded-md bg-destructive/10 p-2 font-mono text-xs text-destructive">
                               {r.error}
@@ -812,7 +814,7 @@ function Play() {
             <CodeMirror
               value={code}
               height="100%"
-              theme="dark"
+              theme={editorColorScheme}
               extensions={isSql ? sqlEditorExtensions : pythonEditorExtensions}
               onChange={(value) => {
                 setCode(value);
@@ -863,7 +865,7 @@ function Play() {
                 ? `Starting ${isSql ? "SQL" : "Python"}…`
                 : running
                   ? "Testing…"
-                  : "✅ Test"}
+                  : "Test"}
             </Button>
             <Button
               variant="secondary"

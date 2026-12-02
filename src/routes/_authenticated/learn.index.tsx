@@ -175,7 +175,8 @@ function LearnIndex() {
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-xl font-semibold">
-                  {topicLocked ? "🔒" : null} {topicLabel(topic)}
+                  {topicLabel(topic)}
+                  {topicLocked ? " (locked)" : ""}
                 </h2>
                 <span className="font-mono text-xs text-muted-foreground">
                   {done}/{all.length} tasks passed
@@ -210,7 +211,7 @@ function LearnIndex() {
                         {lessonLocked ? (
                           <div className="block h-full rounded-xl border border-border p-4 opacity-50">
                             <span className="font-mono text-xs text-muted-foreground">
-                              🔒 Lesson {lesson.order}
+                              Lesson {lesson.order}
                             </span>
                             <h3 className="mt-1 font-medium">{lesson.title}</h3>
                             <p className="mt-1 text-xs text-muted-foreground">

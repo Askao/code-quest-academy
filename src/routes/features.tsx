@@ -257,13 +257,10 @@ function Features() {
   const { user, loading } = useAuth();
   return (
     <div className="min-h-screen overflow-x-clip">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4">
-          <Link to="/" className="flex items-center gap-2 font-mono text-lg font-bold text-primary">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15">
-              &gt;_
-            </span>
-            <span className="hidden min-[420px]:inline">H-Code Academy</span>
+          <Link to="/" className="text-lg font-bold text-foreground">
+            <span className="text-primary">H-Code</span> Academy
           </Link>
           <div className="flex items-center gap-2">
             <ThemeToggle />

@@ -76,7 +76,7 @@ export function TopicRoadmap({ topics }: { topics: RoadmapTopic[] }) {
                 className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground opacity-60"
                 title={`${t.label} — locked`}
               >
-                🔒 {t.label}
+                {t.label} (locked)
               </span>
             ) : (
               <Link

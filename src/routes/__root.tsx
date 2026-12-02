@@ -126,7 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
@@ -143,12 +143,12 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        {/* Applies a saved light-theme preference before first paint, so
-            there's no flash of the dark default while React hydrates. */}
+        {/* Applies the saved theme before first paint, so there's no flash of
+            the default light theme while React hydrates. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('hcode-theme')==='light')document.documentElement.classList.add('light')}catch(e){}",
+              "try{var t=localStorage.getItem('hcode-theme');if(t==='dark'||t==='paper'||t==='contrast')document.documentElement.setAttribute('data-theme',t)}catch(e){}",
           }}
         />
       </head>

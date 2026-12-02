@@ -57,25 +57,34 @@ function Dashboard() {
     queryFn: async () => {
       const uid = user!.id;
       const todayStart = new Date().toISOString().slice(0, 10) + "T00:00:00.000Z";
-      const [stats, skills, badges, memberships, recapToday, passedRes, cosmetics] = await Promise.all([
-        supabase.from("stats").select("*").eq("user_id", uid).maybeSingle(),
-        supabase.from("skills").select("*").eq("user_id", uid),
-        supabase.from("badges").select("*").eq("user_id", uid),
-        supabase.from("class_members").select("class_id, classes(*)").eq("student_id", uid),
-        supabase
-          .from("attempts")
-          .select("id", { count: "exact", head: true })
-          .eq("user_id", uid)
-          .eq("mode", "recap")
-          .eq("passed", true)
-          .gte("created_at", todayStart),
-        // Whole-course passed slugs, for the long-term "your journey"
-        // section below (topics mastered, projects finished) - a
-        // three-year span needs a sense of overall shape, not just today's
-        // streak and level.
-        supabase.from("attempts").select("passed, challenges!inner(slug)").eq("user_id", uid).eq("passed", true),
-        sb.from("profiles").select("selected_avatar, selected_banner").eq("id", uid).maybeSingle(),
-      ]);
+      const [stats, skills, badges, memberships, recapToday, passedRes, cosmetics] =
+        await Promise.all([
+          supabase.from("stats").select("*").eq("user_id", uid).maybeSingle(),
+          supabase.from("skills").select("*").eq("user_id", uid),
+          supabase.from("badges").select("*").eq("user_id", uid),
+          supabase.from("class_members").select("class_id, classes(*)").eq("student_id", uid),
+          supabase
+            .from("attempts")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", uid)
+            .eq("mode", "recap")
+            .eq("passed", true)
+            .gte("created_at", todayStart),
+          // Whole-course passed slugs, for the long-term "your journey"
+          // section below (topics mastered, projects finished) - a
+          // three-year span needs a sense of overall shape, not just today's
+          // streak and level.
+          supabase
+            .from("attempts")
+            .select("passed, challenges!inner(slug)")
+            .eq("user_id", uid)
+            .eq("passed", true),
+          sb
+            .from("profiles")
+            .select("selected_avatar, selected_banner")
+            .eq("id", uid)
+            .maybeSingle(),
+        ]);
       const classIds = (memberships.data ?? []).map((m) => m.class_id);
       const homeworkRes = classIds.length
         ? await supabase
@@ -253,7 +262,7 @@ function Dashboard() {
     return (
       <div className="space-y-8">
         <div>
-          <h1 className="text-3xl font-bold">Hi {fullName || "there"} 👋</h1>
+          <h1 className="text-3xl font-bold">Hi {fullName || "there"}</h1>
           <p className="mt-1 text-muted-foreground">Here's where your classes are at right now.</p>
         </div>
 
@@ -337,17 +346,19 @@ function Dashboard() {
         className="relative overflow-hidden rounded-xl"
         style={selectedBannerGradient ? { background: selectedBannerGradient } : undefined}
       >
-        <div
-          className={`flex flex-wrap items-center gap-4 ${selectedBannerGradient ? "p-5" : ""}`}
-        >
+        <div className={`flex flex-wrap items-center gap-4 ${selectedBannerGradient ? "p-5" : ""}`}>
           {selectedBannerGradient ? (
-            <CosmeticAvatar avatarKey={data?.selectedAvatar} size="lg" className="ring-2 ring-background" />
+            <CosmeticAvatar
+              avatarKey={data?.selectedAvatar}
+              size="lg"
+              className="ring-2 ring-background"
+            />
           ) : null}
           <div className="min-w-0 flex-1">
             <h1
               className={`text-3xl font-bold ${selectedBannerGradient ? "text-white drop-shadow" : ""}`}
             >
-              Hi {fullName || "there"} 👋
+              Hi {fullName || "there"}
             </h1>
             <p
               className={`mt-1 ${selectedBannerGradient ? "text-white/85 drop-shadow" : "text-muted-foreground"}`}
@@ -382,7 +393,9 @@ function Dashboard() {
         </div>
         <div className="panel p-5">
           <p className="font-mono text-xs text-muted-foreground">STREAK</p>
-          <p className="mt-1 text-3xl font-bold text-warning">{data?.stats?.streak_days ?? 0} 🔥</p>
+          <p className="mt-1 text-3xl font-bold text-warning">
+            {data?.stats?.streak_days ?? 0} {data?.stats?.streak_days === 1 ? "day" : "days"}
+          </p>
           <p className="mt-2 text-xs text-muted-foreground">
             Best: {data?.stats?.best_streak ?? 0} days
           </p>
@@ -416,7 +429,9 @@ function Dashboard() {
           <div className="panel p-5">
             <p className="font-mono text-xs text-muted-foreground">CHALLENGES PASSED</p>
             <p className="mt-1 text-3xl font-bold text-primary">{data?.totalPassed ?? 0}</p>
-            <p className="mt-2 text-xs text-muted-foreground">Every task, ever — the whole course.</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Every task, ever — the whole course.
+            </p>
           </div>
           <div className="panel p-5">
             <p className="font-mono text-xs text-muted-foreground">TOPICS MASTERED</p>
@@ -507,7 +522,9 @@ function Dashboard() {
                           slug: l.slug,
                           title: l.title,
                         }))}
-                        onDone={() => void qc.invalidateQueries({ queryKey: ["dashboard", user?.id] })}
+                        onDone={() =>
+                          void qc.invalidateQueries({ queryKey: ["dashboard", user?.id] })
+                        }
                       />
                     </div>
                   );

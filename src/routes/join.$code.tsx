@@ -88,8 +88,8 @@ function JoinPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="panel w-full max-w-md p-8">
-        <Link to="/" className="font-mono text-sm text-primary">
-          &gt;_ H-Code
+        <Link to="/" className="text-base font-bold text-primary">
+          H-Code Academy
         </Link>
 
         {isLoading ? (
