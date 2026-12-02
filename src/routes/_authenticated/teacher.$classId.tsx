@@ -220,7 +220,9 @@ function ClassDetail() {
             last_attempt: string | null;
           }[]
         ).find((a) => a.user_id === p.id);
-        const accuracy = summary?.attempts ? Math.round((summary.passed / summary.attempts) * 100) : 0;
+        const accuracy = summary?.attempts
+          ? Math.round((summary.passed / summary.attempts) * 100)
+          : 0;
         // stats.last_active only moves on a passed daily recap (see
         // progress.ts's own comment on why) - it's the right source for the
         // streak, but reused here it made "Last active" look wrong for any
@@ -247,26 +249,33 @@ function ClassDetail() {
         const passedSlugs = passedTaskSlugsByUser.get(p.id) ?? new Set<string>();
         const practiceByTopic: Record<string, { done: number; total: number }> = {};
         const projectsByTopic: Record<string, { done: number; total: number }> = {};
-        for (const t of topicsFor(trackLocal, boardLocal)) {
-          const pool = corePracticeTasksForTopic(trackLocal, t.key);
-          practiceByTopic[t.key] = {
-            done: pool.filter((task) => passedSlugs.has(task.slug)).length,
-            total: pool.length,
-          };
-          const groups = projectGroupsForTopic(trackLocal, t.key);
-          projectsByTopic[t.key] = {
-            done: groups.filter((g) => g.slugs.every((slug) => passedSlugs.has(slug))).length,
-            total: groups.length,
-          };
+        // Both tracks are filled in, so the page can flip between GCSE and
+        // A level (topic keys never overlap between the two). The totals and
+        // "ready for more" below stay about the class's own track only.
+        for (const tr of ["gcse", "alevel"] as const) {
+          for (const t of topicsFor(tr, boardLocal)) {
+            const pool = corePracticeTasksForTopic(tr, t.key);
+            practiceByTopic[t.key] = {
+              done: pool.filter((task) => passedSlugs.has(task.slug)).length,
+              total: pool.length,
+            };
+            const groups = projectGroupsForTopic(tr, t.key);
+            projectsByTopic[t.key] = {
+              done: groups.filter((g) => g.slugs.every((slug) => passedSlugs.has(slug))).length,
+              total: groups.length,
+            };
+          }
         }
-        const practiceTotals = Object.values(practiceByTopic).reduce(
-          (acc, v) => ({ done: acc.done + v.done, total: acc.total + v.total }),
-          { done: 0, total: 0 },
-        );
-        const projectTotals = Object.values(projectsByTopic).reduce(
-          (acc, v) => ({ done: acc.done + v.done, total: acc.total + v.total }),
-          { done: 0, total: 0 },
-        );
+        const classTopicKeys = new Set<string>(topicsFor(trackLocal, boardLocal).map((t) => t.key));
+        const sumOwnTrack = (byTopic: Record<string, { done: number; total: number }>) =>
+          Object.entries(byTopic)
+            .filter(([key]) => classTopicKeys.has(key))
+            .reduce((acc, [, v]) => ({ done: acc.done + v.done, total: acc.total + v.total }), {
+              done: 0,
+              total: 0,
+            });
+        const practiceTotals = sumOwnTrack(practiceByTopic);
+        const projectTotals = sumOwnTrack(projectsByTopic);
 
         // The mirror case to "struggling": a student who's cleared every
         // practice task in every topic (same bar the student-facing Reset
@@ -274,7 +283,8 @@ function ClassDetail() {
         // them - worth surfacing to a teacher just as much as one who's
         // stuck, since in a multi-year course "ready for more" is a signal
         // to act on, not a quiet success to overlook.
-        const readyForMore = practiceTotals.total > 0 && practiceTotals.done === practiceTotals.total;
+        const readyForMore =
+          practiceTotals.total > 0 && practiceTotals.done === practiceTotals.total;
 
         return {
           id: p.id,
@@ -433,7 +443,13 @@ function ClassDetail() {
     },
   });
 
-  const track = (data?.cls?.track ?? "gcse") as TrackKey;
+  // The class's own track says which content it is built around, but a
+  // teacher can flip to the other track to set work from it (an A level class
+  // can still be given GCSE homework and lessons, and the reverse). Students
+  // in the class can open both tracks' content either way.
+  const classTrack = (data?.cls?.track ?? "gcse") as TrackKey;
+  const [trackView, setTrackView] = useState<TrackKey | null>(null);
+  const track = trackView ?? classTrack;
   const board = (data?.cls?.board ?? "ocr") as Board;
 
   // A student-by-student skill breakdown already exists below, but it only
@@ -549,7 +565,9 @@ function ClassDetail() {
         assignedHomeworkTaskIds({ classId }),
       ]);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not check what students have already done");
+      toast.error(
+        e instanceof Error ? e.message : "Could not check what students have already done",
+      );
       return;
     }
     const none = new Set<string>();
@@ -973,9 +991,36 @@ function ClassDetail() {
           </div>
         )}
         <p className="mt-1 font-mono text-sm text-muted-foreground">
-          {track === "gcse" ? `GCSE · ${board.toUpperCase()}` : "A LEVEL"} · code{" "}
+          {classTrack === "gcse" ? `GCSE · ${board.toUpperCase()}` : "A LEVEL"} · code{" "}
           <span className="text-primary">{data?.cls?.join_code}</span>
         </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground">Content shown below:</span>
+          <div
+            className="flex overflow-hidden rounded-md border border-border"
+            role="group"
+            aria-label="Content track"
+          >
+            {(["gcse", "alevel"] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTrackView(t)}
+                aria-pressed={track === t}
+                className={`px-3 py-1.5 text-sm font-medium ${
+                  track === t
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {t === "gcse" ? "GCSE" : "A level"}
+              </button>
+            ))}
+          </div>
+          <span className="text-xs text-muted-foreground">
+            Set homework and lessons from either. Students in this class can open both.
+          </span>
+        </div>
         {joinLink ? (
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className="rounded-md border border-border bg-secondary/40 px-2 py-1 font-mono text-xs text-muted-foreground">
@@ -1167,7 +1212,8 @@ function ClassDetail() {
                                   <Progress value={skillPercent(lvl)} className="mt-1.5" />
                                   <div className="mt-2 flex items-center justify-between font-mono text-xs text-muted-foreground">
                                     <span>
-                                      Practice: {practice ? `${practice.done}/${practice.total}` : "0/0"}
+                                      Practice:{" "}
+                                      {practice ? `${practice.done}/${practice.total}` : "0/0"}
                                     </span>
                                     {projects && projects.total > 0 ? (
                                       <span>
@@ -1207,7 +1253,6 @@ function ClassDetail() {
             ) : null}
           </div>
           <RevisionSummaryPanel classId={classId} students={data?.students ?? []} />
-
 
           <ClassReport
             classId={classId}
@@ -1433,23 +1478,23 @@ function ClassDetail() {
               </Label>
               <div className="flex flex-wrap gap-2">
                 <label
-                      className={`flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm font-medium transition-colors ${
-                        selectedTopics.length === 0
-                          ? "border-primary/60 bg-primary/10 text-foreground"
-                          : "border-border text-muted-foreground hover:bg-secondary/30"
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        className="accent-primary"
-                        checked={selectedTopics.length === 0}
-                        onChange={() => {
-                          setSelectedTopics([]);
-                          setHomeworkMaxLesson("");
-                        }}
-                      />
-                      All topics
-                    </label>
+                  className={`flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                    selectedTopics.length === 0
+                      ? "border-primary/60 bg-primary/10 text-foreground"
+                      : "border-border text-muted-foreground hover:bg-secondary/30"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    className="accent-primary"
+                    checked={selectedTopics.length === 0}
+                    onChange={() => {
+                      setSelectedTopics([]);
+                      setHomeworkMaxLesson("");
+                    }}
+                  />
+                  All topics
+                </label>
                 {topicsFor(track, board).map((t) => {
                   const checked = selectedTopics.includes(t.key);
                   return (
@@ -1551,9 +1596,15 @@ function ClassDetail() {
                         <span className="font-mono text-xs text-muted-foreground">
                           {doneCount}/{sorted.length} students done · {perStudentCount} challenges
                           each
-                          {h.due_at ? ` · due ${new Date(h.due_at).toLocaleDateString("en-GB")}` : ""}
+                          {h.due_at
+                            ? ` · due ${new Date(h.due_at).toLocaleDateString("en-GB")}`
+                            : ""}
                         </span>
-                        <Button size="sm" variant="secondary" onClick={() => setExpandedHomework(h.id)}>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => setExpandedHomework(h.id)}
+                        >
                           Message
                         </Button>
                         <Button size="sm" variant="secondary" onClick={() => exportHomework(h)}>
@@ -1602,7 +1653,9 @@ function ClassDetail() {
                           <HomeworkMessageBox
                             homeworkId={h.id}
                             everyone={sorted.length}
-                            unfinished={sorted.filter((c) => !(c.total > 0 && c.done === c.total)).length}
+                            unfinished={
+                              sorted.filter((c) => !(c.total > 0 && c.done === c.total)).length
+                            }
                           />
                         </div>
                       ) : null}

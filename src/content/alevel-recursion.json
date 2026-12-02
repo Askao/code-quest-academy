@@ -1,0 +1,1008 @@
+{
+  "track": "alevel",
+  "topic": "recursion",
+  "lessons": [],
+  "quiz": [],
+  "tasks": [],
+  "homeworkTasks": [
+    {
+      "slug": "alevel-recursion-hw-01",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Count up",
+      "brief": "Write a recursive function `count_up(n)` that prints the numbers from 1 up to `n`, one per line.\n\nTo get the order right, the function must call itself first, and print `n` after the call comes back. When `n` is 0, do nothing.\n\nInput a whole number N (at least 1) and call `count_up(N)`.\n\nExample: N = 3 prints:\n`1`\n`2`\n`3`",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 0`: return without printing.",
+        "Call `count_up(n - 1)` first. Then `print(n)`."
+      ],
+      "tests": [
+        {
+          "stdin": "3",
+          "expect": "1\n2\n3"
+        },
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "6",
+          "expect": "1\n2\n3\n4\n5\n6"
+        },
+        {
+          "stdin": "10",
+          "expect": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-02",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Repeat a word",
+      "brief": "Write a recursive function `repeat(word, times)` that prints `word` on its own line, `times` times. Do not use a loop.\n\nInput a word, then a whole number (at least 1), one per line. Call `repeat` with them.\n\nExample: `hi` and `3` prints `hi` three times, one per line.",
+      "starter": "",
+      "hints": [
+        "The base case is `times == 0`: do nothing.",
+        "Print the word once, then call `repeat(word, times - 1)`."
+      ],
+      "tests": [
+        {
+          "stdin": "hi\n3",
+          "expect": "hi\nhi\nhi"
+        },
+        {
+          "stdin": "go\n1",
+          "expect": "go"
+        },
+        {
+          "stdin": "abc\n5",
+          "expect": "abc\nabc\nabc\nabc\nabc"
+        },
+        {
+          "stdin": "z\n2",
+          "expect": "z\nz"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-03",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Length of a string",
+      "brief": "Write a recursive function `length(text)` that returns how many characters are in `text`. Do not use `len()`.\n\nAn empty string has length 0. Otherwise, the length is 1 plus the length of the text without its first character.\n\nInput a word. Print `length(word)`.\n\nExample: `hello` prints `5`.",
+      "starter": "",
+      "hints": [
+        "The base case is `text == \"\"`, which returns 0.",
+        "Otherwise return `1 + length(text[1:])`."
+      ],
+      "tests": [
+        {
+          "stdin": "hello",
+          "expect": "5"
+        },
+        {
+          "stdin": "a",
+          "expect": "1"
+        },
+        {
+          "stdin": "recursion",
+          "expect": "9"
+        },
+        {
+          "stdin": "ab",
+          "expect": "2"
+        },
+        {
+          "stdin": "python",
+          "expect": "6"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-04",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Largest in a list",
+      "brief": "Write a recursive function `largest(numbers)` that returns the biggest number in a list. Do not use `max()` or a loop. The list always has at least one number.\n\n- A list with one number: that number is the biggest.\n- Otherwise: the biggest is the larger of the first number and the biggest of the rest.\n\nInput the numbers on one line, separated by spaces. Print the biggest.\n\nExample: `3 9 4` prints `9`.",
+      "starter": "",
+      "hints": [
+        "The base case is `len(numbers) == 1`, which returns `numbers[0]`.",
+        "Compare `numbers[0]` with `largest(numbers[1:])` and return the bigger one."
+      ],
+      "tests": [
+        {
+          "stdin": "3 9 4",
+          "expect": "9"
+        },
+        {
+          "stdin": "5",
+          "expect": "5"
+        },
+        {
+          "stdin": "-4 -2 -9",
+          "expect": "-2"
+        },
+        {
+          "stdin": "1 2 3 4 5",
+          "expect": "5"
+        },
+        {
+          "stdin": "7 7 7",
+          "expect": "7"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-05",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Sum of squares",
+      "brief": "Write a recursive function `sum_squares(n)` that returns 1 squared + 2 squared + ... + `n` squared. When `n` is 0 the answer is 0.\n\nInput a whole number N (0 or more). Print `sum_squares(N)`.\n\nExample: N = 3 prints `14`, because 1 + 4 + 9 = 14.",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 0`, which returns 0.",
+        "Otherwise return `n * n + sum_squares(n - 1)`."
+      ],
+      "tests": [
+        {
+          "stdin": "3",
+          "expect": "14"
+        },
+        {
+          "stdin": "0",
+          "expect": "0"
+        },
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "10",
+          "expect": "385"
+        },
+        {
+          "stdin": "20",
+          "expect": "2870"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-06",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Is it a power of two?",
+      "brief": "The powers of two are 1, 2, 4, 8, 16 and so on.\n\nWrite a recursive function `is_power_of_two(n)` for a whole number `n` that is at least 1:\n- If `n` is 1, return `True`.\n- If `n` is odd (and not 1), return `False`.\n- Otherwise, return `is_power_of_two(n // 2)`.\n\nInput a whole number N (at least 1). Print `Yes` or `No`.\n\nExample: `16` prints `Yes` and `12` prints `No`.",
+      "starter": "",
+      "hints": [
+        "Check `n == 1` first. Then check `n % 2 == 1` for an odd number.",
+        "For an even number, halve it and ask again: `is_power_of_two(n // 2)`."
+      ],
+      "tests": [
+        {
+          "stdin": "16",
+          "expect": "Yes"
+        },
+        {
+          "stdin": "12",
+          "expect": "No"
+        },
+        {
+          "stdin": "1",
+          "expect": "Yes"
+        },
+        {
+          "stdin": "3",
+          "expect": "No"
+        },
+        {
+          "stdin": "1024",
+          "expect": "Yes"
+        },
+        {
+          "stdin": "96",
+          "expect": "No"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-07",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "One letter at a time",
+      "brief": "Write a recursive function `spell(word)` that prints each letter of `word` on its own line, from the first letter to the last. Do not use a loop.\n\nWhen the word is empty, do nothing. Otherwise print the first letter, then call `spell` on the rest of the word.\n\nInput a word and call `spell` with it.\n\nExample: `cat` prints:\n`c`\n`a`\n`t`",
+      "starter": "",
+      "hints": [
+        "The base case is `word == \"\"`: return.",
+        "Print `word[0]`, then call `spell(word[1:])`."
+      ],
+      "tests": [
+        {
+          "stdin": "cat",
+          "expect": "c\na\nt"
+        },
+        {
+          "stdin": "a",
+          "expect": "a"
+        },
+        {
+          "stdin": "python",
+          "expect": "p\ny\nt\nh\no\nn"
+        },
+        {
+          "stdin": "go",
+          "expect": "g\no"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-08",
+      "lesson": 1,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Biggest digit",
+      "brief": "Write a recursive function `biggest_digit(n)` that returns the biggest digit in a whole number `n` (0 or more).\n\n- If `n` is less than 10, it has one digit, so return `n`.\n- Otherwise, compare the last digit (`n % 10`) with the biggest digit of the rest of the number (`n // 10`), and return the bigger.\n\nInput a whole number N. Print `biggest_digit(N)`.\n\nExample: `4172` prints `7`.",
+      "starter": "",
+      "hints": [
+        "The base case is `n < 10`, which returns `n`.",
+        "`return max(n % 10, biggest_digit(n // 10))`."
+      ],
+      "tests": [
+        {
+          "stdin": "4172",
+          "expect": "7"
+        },
+        {
+          "stdin": "9",
+          "expect": "9"
+        },
+        {
+          "stdin": "1000",
+          "expect": "1"
+        },
+        {
+          "stdin": "55555",
+          "expect": "5"
+        },
+        {
+          "stdin": "123456789",
+          "expect": "9"
+        },
+        {
+          "stdin": "0",
+          "expect": "0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-09",
+      "lesson": 1,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Counting the calls",
+      "brief": "The recursive Fibonacci function `fib(n)` calls itself twice each time. That makes it slow for big numbers, because it repeats the same work many times.\n\nWrite a recursive function `calls(n)` that returns how many calls are made in total (counting the first call) when `fib(n)` is worked out:\n- `calls(0)` is 1 and `calls(1)` is 1.\n- For bigger `n`, it is 1 (this call) plus `calls(n - 1)` plus `calls(n - 2)`.\n\nInput a whole number N (from 0 to 20). Print `calls(N)`.\n\nExample: N = 2 prints `3`.",
+      "starter": "",
+      "hints": [
+        "There are two base cases: `n == 0` and `n == 1`. Both return 1.",
+        "Otherwise return `1 + calls(n - 1) + calls(n - 2)`."
+      ],
+      "tests": [
+        {
+          "stdin": "0",
+          "expect": "1"
+        },
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "2",
+          "expect": "3"
+        },
+        {
+          "stdin": "5",
+          "expect": "15"
+        },
+        {
+          "stdin": "10",
+          "expect": "177"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-hw-10",
+      "lesson": 1,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Steps to reach 1",
+      "brief": "Start with any whole number bigger than 0. If it is even, halve it. If it is odd, multiply it by 3 and add 1. Keep going. The numbers always reach 1 in the end (nobody has found one that does not).\n\nWrite a recursive function `steps(n)` that returns how many steps it takes to reach 1:\n- If `n` is 1, it takes 0 steps.\n- Otherwise, it is 1 step plus the steps from the next number.\n\nInput a whole number N (at least 1). Print `steps(N)`.\n\nExample: N = 6 prints `8`, because 6, 3, 10, 5, 16, 8, 4, 2, 1 is 8 steps.",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 1`, which returns 0.",
+        "Work out the next number with `n // 2` if `n` is even, or `3 * n + 1` if it is odd. Return `1 + steps(next_number)`."
+      ],
+      "tests": [
+        {
+          "stdin": "6",
+          "expect": "8"
+        },
+        {
+          "stdin": "1",
+          "expect": "0"
+        },
+        {
+          "stdin": "7",
+          "expect": "16"
+        },
+        {
+          "stdin": "27",
+          "expect": "111"
+        },
+        {
+          "stdin": "12",
+          "expect": "9"
+        }
+      ]
+    }
+  ],
+  "projectTasks": [],
+  "practiceTasks": [
+    {
+      "slug": "alevel-recursion-p-01",
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Count down",
+      "brief": "A recursive function is a function that calls itself.\n\nWrite a recursive function `countdown(n)` that prints the numbers from `n` down to 1, one per line.\n\nInput a whole number N (at least 1) and call `countdown(N)`.\n\nExample: N = 3 prints:\n`3`\n`2`\n`1`",
+      "starter": "",
+      "hints": [
+        "Print `n` first, then call `countdown(n - 1)`.",
+        "A recursive function needs a base case that stops it. Here, stop when `n` is 0 and do nothing."
+      ],
+      "tests": [
+        {
+          "stdin": "3",
+          "expect": "3\n2\n1"
+        },
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "5",
+          "expect": "5\n4\n3\n2\n1"
+        },
+        {
+          "stdin": "8",
+          "expect": "8\n7\n6\n5\n4\n3\n2\n1"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-02",
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Factorial",
+      "brief": "The factorial of a number n (written n!) is n × (n - 1) × (n - 2) × ... × 1. By definition, 0! is 1.\n\nWrite a recursive function `factorial(n)` that returns n!.\n\nInput a whole number N (0 or more). Print `factorial(N)`.\n\nExample: N = 5 prints `120`, because 5 × 4 × 3 × 2 × 1 = 120.",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 0`, which returns 1.",
+        "Otherwise return `n * factorial(n - 1)`."
+      ],
+      "tests": [
+        {
+          "stdin": "5",
+          "expect": "120"
+        },
+        {
+          "stdin": "0",
+          "expect": "1"
+        },
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "10",
+          "expect": "3628800"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-03",
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Sum to n",
+      "brief": "Write a recursive function `sum_to(n)` that returns 1 + 2 + 3 + ... + n. When `n` is 0 the answer is 0.\n\nInput a whole number N (0 or more). Print `sum_to(N)`.\n\nExample: N = 4 prints `10`, because 1 + 2 + 3 + 4 = 10.",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 0`, which returns 0.",
+        "Otherwise the answer is `n + sum_to(n - 1)`."
+      ],
+      "tests": [
+        {
+          "stdin": "4",
+          "expect": "10"
+        },
+        {
+          "stdin": "0",
+          "expect": "0"
+        },
+        {
+          "stdin": "10",
+          "expect": "55"
+        },
+        {
+          "stdin": "100",
+          "expect": "5050"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-04",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Power without **",
+      "brief": "Write a recursive function `power(base, exponent)` that returns `base` raised to the power `exponent`. Do not use `**` or `pow()`.\n\nAnything to the power 0 is 1. Otherwise, `base` to the power `exponent` is `base` multiplied by `base` to the power `exponent - 1`.\n\nInput the base, then the exponent (a whole number, 0 or more), one per line. Print the result.\n\nExample: base 2 and exponent 5 prints `32`.",
+      "starter": "",
+      "hints": [
+        "The base case is `exponent == 0`, which returns 1.",
+        "Otherwise return `base * power(base, exponent - 1)`."
+      ],
+      "tests": [
+        {
+          "stdin": "2\n5",
+          "expect": "32"
+        },
+        {
+          "stdin": "7\n0",
+          "expect": "1"
+        },
+        {
+          "stdin": "3\n4",
+          "expect": "81"
+        },
+        {
+          "stdin": "10\n3",
+          "expect": "1000"
+        },
+        {
+          "stdin": "1\n9",
+          "expect": "1"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-05",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Fibonacci",
+      "brief": "The Fibonacci sequence starts 0, 1, 1, 2, 3, 5, 8 ... Each number is the sum of the two before it.\n\nWrite a recursive function `fib(n)` where `fib(0)` is 0, `fib(1)` is 1, and `fib(n)` is `fib(n - 1) + fib(n - 2)`.\n\nInput a whole number N (from 0 to 20). Print `fib(N)`.\n\nExample: N = 6 prints `8`.",
+      "starter": "",
+      "hints": [
+        "There are two base cases: `n == 0` returns 0 and `n == 1` returns 1.",
+        "For any larger `n`, return `fib(n - 1) + fib(n - 2)`."
+      ],
+      "tests": [
+        {
+          "stdin": "0",
+          "expect": "0"
+        },
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "2",
+          "expect": "1"
+        },
+        {
+          "stdin": "10",
+          "expect": "55"
+        },
+        {
+          "stdin": "15",
+          "expect": "610"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-06",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Sum of the digits",
+      "brief": "Write a recursive function `digit_sum(n)` that returns the sum of the digits of a whole number.\n\nThe last digit of `n` is `n % 10`. The rest of the number is `n // 10`. A number with no digits left (0) has a digit sum of 0.\n\nInput a whole number N (0 or more). Print `digit_sum(N)`.\n\nExample: N = 123 prints `6`, because 1 + 2 + 3 = 6.",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 0`, which returns 0.",
+        "Otherwise return `n % 10 + digit_sum(n // 10)`."
+      ],
+      "tests": [
+        {
+          "stdin": "123",
+          "expect": "6"
+        },
+        {
+          "stdin": "7",
+          "expect": "7"
+        },
+        {
+          "stdin": "9045",
+          "expect": "18"
+        },
+        {
+          "stdin": "1000",
+          "expect": "1"
+        },
+        {
+          "stdin": "99999",
+          "expect": "45"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-07",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Reverse a word",
+      "brief": "Write a recursive function `reverse(text)` that returns the text with its letters in reverse order. Do not use slicing with a step such as `[::-1]`.\n\nThe reverse of an empty string is an empty string. Otherwise, the reverse is the reverse of everything after the first letter, followed by the first letter.\n\nInput a word. Print the reversed word.\n\nExample: `python` prints `nohtyp`.",
+      "starter": "",
+      "hints": [
+        "The base case is an empty string (`text == \"\"`), which returns `\"\"`.",
+        "Otherwise return `reverse(text[1:]) + text[0]`."
+      ],
+      "tests": [
+        {
+          "stdin": "python",
+          "expect": "nohtyp"
+        },
+        {
+          "stdin": "a",
+          "expect": "a"
+        },
+        {
+          "stdin": "abc",
+          "expect": "cba"
+        },
+        {
+          "stdin": "racecar",
+          "expect": "racecar"
+        },
+        {
+          "stdin": "ab",
+          "expect": "ba"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-08",
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Palindrome check",
+      "brief": "A palindrome reads the same forwards and backwards.\n\nWrite a recursive function `is_palindrome(text)` that returns `True` or `False`:\n- A word with 0 or 1 letters is a palindrome.\n- Otherwise, if the first and last letters are different, it is not a palindrome.\n- Otherwise, check the letters in the middle (everything except the first and last letter).\n\nInput a word in lower case. Print `Palindrome` or `Not a palindrome`.",
+      "starter": "",
+      "hints": [
+        "The base case: `len(text) <= 1` returns `True`.",
+        "Compare `text[0]` with `text[-1]`, then call `is_palindrome(text[1:-1])`."
+      ],
+      "tests": [
+        {
+          "stdin": "racecar",
+          "expect": "Palindrome"
+        },
+        {
+          "stdin": "hello",
+          "expect": "Not a palindrome"
+        },
+        {
+          "stdin": "a",
+          "expect": "Palindrome"
+        },
+        {
+          "stdin": "abba",
+          "expect": "Palindrome"
+        },
+        {
+          "stdin": "abca",
+          "expect": "Not a palindrome"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-09",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Greatest common divisor",
+      "brief": "Euclid's algorithm finds the greatest common divisor (GCD) of two whole numbers a and b:\n- If `b` is 0, the answer is `a`.\n- Otherwise, the answer is the GCD of `b` and `a % b`.\n\nWrite a recursive function `gcd(a, b)` that follows these rules.\n\nInput `a`, then `b`, one per line. Print `gcd(a, b)`.\n\nExample: 48 and 18 prints `6`.",
+      "starter": "",
+      "hints": [
+        "The base case is `b == 0`, which returns `a`.",
+        "The recursive call is `gcd(b, a % b)`."
+      ],
+      "tests": [
+        {
+          "stdin": "48\n18",
+          "expect": "6"
+        },
+        {
+          "stdin": "17\n5",
+          "expect": "1"
+        },
+        {
+          "stdin": "100\n75",
+          "expect": "25"
+        },
+        {
+          "stdin": "9\n0",
+          "expect": "9"
+        },
+        {
+          "stdin": "0\n5",
+          "expect": "5"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-10",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Denary to binary",
+      "brief": "Write a recursive function `to_binary(n)` that returns the binary form of a whole number as a string.\n\n- If `n` is 0 or 1, the answer is `str(n)`.\n- Otherwise, the answer is `to_binary(n // 2)` followed by the digit `n % 2`.\n\nInput a whole number N (0 or more). Print `to_binary(N)`.\n\nExample: N = 10 prints `1010`.",
+      "starter": "",
+      "hints": [
+        "The base case is `n < 2`, which returns `str(n)`.",
+        "Otherwise return `to_binary(n // 2) + str(n % 2)`."
+      ],
+      "tests": [
+        {
+          "stdin": "10",
+          "expect": "1010"
+        },
+        {
+          "stdin": "0",
+          "expect": "0"
+        },
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "255",
+          "expect": "11111111"
+        },
+        {
+          "stdin": "64",
+          "expect": "1000000"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-11",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Count a character",
+      "brief": "Write a recursive function `count_char(text, letter)` that returns how many times `letter` appears in `text`. The match is exact, so `A` and `a` are different.\n\nThe empty string contains 0 of anything. Otherwise, look at the first character, then count in the rest of the text.\n\nInput a line of text (it may contain spaces), then one character. Print the count.\n\nExample: `banana` and `a` prints `3`.",
+      "starter": "",
+      "hints": [
+        "The base case is `text == \"\"`, which returns 0.",
+        "Add 1 if `text[0] == letter` (otherwise add 0), plus `count_char(text[1:], letter)`."
+      ],
+      "tests": [
+        {
+          "stdin": "banana\na",
+          "expect": "3"
+        },
+        {
+          "stdin": "hello world\no",
+          "expect": "2"
+        },
+        {
+          "stdin": "mississippi\ns",
+          "expect": "4"
+        },
+        {
+          "stdin": "abc\nz",
+          "expect": "0"
+        },
+        {
+          "stdin": "aaaa\na",
+          "expect": "4"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-12",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Sum of a list",
+      "brief": "Write a recursive function `total(numbers)` that returns the sum of a list of whole numbers. Do not use `sum()` or a loop.\n\nThe total of an empty list is 0. Otherwise, it is the first number plus the total of the rest of the list.\n\nInput the numbers on one line, separated by spaces. Print the total.\n\nExample: `1 2 3 4` prints `10`.",
+      "starter": "",
+      "hints": [
+        "Turn the line into a list: `numbers = [int(x) for x in input().split()]`.",
+        "The base case is an empty list. Otherwise return `numbers[0] + total(numbers[1:])`."
+      ],
+      "tests": [
+        {
+          "stdin": "1 2 3 4",
+          "expect": "10"
+        },
+        {
+          "stdin": "10",
+          "expect": "10"
+        },
+        {
+          "stdin": "5 -5 5",
+          "expect": "5"
+        },
+        {
+          "stdin": "100 200 300 400 500",
+          "expect": "1500"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-13",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Tower of Hanoi: how many moves?",
+      "brief": "In the Tower of Hanoi puzzle, `n` discs must be moved from one peg to another. The smallest number of moves, `moves(n)`, follows these rules:\n- `moves(0)` is 0.\n- `moves(n)` is `moves(n - 1)`, plus 1 move for the biggest disc, plus `moves(n - 1)` again.\n\nWrite a recursive function `moves(n)`.\n\nInput a whole number N (from 0 to 20). Print `moves(N)`.\n\nExample: N = 3 prints `7`.",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 0`, which returns 0.",
+        "Return `2 * moves(n - 1) + 1`."
+      ],
+      "tests": [
+        {
+          "stdin": "1",
+          "expect": "1"
+        },
+        {
+          "stdin": "3",
+          "expect": "7"
+        },
+        {
+          "stdin": "5",
+          "expect": "31"
+        },
+        {
+          "stdin": "10",
+          "expect": "1023"
+        },
+        {
+          "stdin": "0",
+          "expect": "0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-14",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Tower of Hanoi: list the moves",
+      "brief": "Write a recursive function `hanoi(n, source, target, spare)` that prints the moves needed to move `n` discs from the `source` peg to the `target` peg, using the `spare` peg.\n\nTo move `n` discs:\n1. Move `n - 1` discs from `source` to `spare` (using `target` as the spare).\n2. Print the move for disc `n`.\n3. Move `n - 1` discs from `spare` to `target` (using `source` as the spare).\n\nPrint each move as `Move disc <d> from <x> to <y>`. Disc 1 is the smallest.\n\nInput a whole number N (from 1 to 4). Call `hanoi(N, \"A\", \"C\", \"B\")`.\n\nExample: N = 2 prints:\n`Move disc 1 from A to B`\n`Move disc 2 from A to C`\n`Move disc 1 from B to C`",
+      "starter": "",
+      "hints": [
+        "The base case is `n == 0`: do nothing.",
+        "Call `hanoi(n - 1, source, spare, target)`, then print the move, then call `hanoi(n - 1, spare, target, source)`."
+      ],
+      "tests": [
+        {
+          "stdin": "1",
+          "expect": "Move disc 1 from A to C"
+        },
+        {
+          "stdin": "2",
+          "expect": "Move disc 1 from A to B\nMove disc 2 from A to C\nMove disc 1 from B to C"
+        },
+        {
+          "stdin": "3",
+          "expect": "Move disc 1 from A to C\nMove disc 2 from A to B\nMove disc 1 from C to B\nMove disc 3 from A to C\nMove disc 1 from B to A\nMove disc 2 from B to C\nMove disc 1 from A to C"
+        },
+        {
+          "stdin": "4",
+          "expect": "Move disc 1 from A to B\nMove disc 2 from A to C\nMove disc 1 from B to C\nMove disc 3 from A to B\nMove disc 1 from C to A\nMove disc 2 from C to B\nMove disc 1 from A to B\nMove disc 4 from A to C\nMove disc 1 from B to C\nMove disc 2 from B to A\nMove disc 1 from C to A\nMove disc 3 from B to C\nMove disc 1 from A to B\nMove disc 2 from A to C\nMove disc 1 from B to C"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-15",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Recursive binary search",
+      "brief": "Write a recursive function `binary_search(numbers, target, low, high)` that searches a sorted list.\n\n- If `low > high`, the target is not there: return -1.\n- Find `mid = (low + high) // 2`.\n- If `numbers[mid]` equals the target, return `mid`.\n- If the target is smaller, search the left half. Otherwise, search the right half.\n\nInput the numbers on one line (already sorted, smallest first, no repeats), then the target on the next line. Print the position (index) of the target, counting from 0, or `-1` if it is not in the list.\n\nExample: `1 3 5 7 9 11` and a target of `7` prints `3`.",
+      "starter": "",
+      "hints": [
+        "Start with `binary_search(numbers, target, 0, len(numbers) - 1)`.",
+        "If `target < numbers[mid]` search `low` to `mid - 1`. Otherwise search `mid + 1` to `high`."
+      ],
+      "tests": [
+        {
+          "stdin": "1 3 5 7 9 11\n7",
+          "expect": "3"
+        },
+        {
+          "stdin": "1 3 5 7 9 11\n4",
+          "expect": "-1"
+        },
+        {
+          "stdin": "2\n2",
+          "expect": "0"
+        },
+        {
+          "stdin": "2 4 6 8\n8",
+          "expect": "3"
+        },
+        {
+          "stdin": "10 20 30\n10",
+          "expect": "0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-16",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Paths through a grid",
+      "brief": "A robot stands in the top-left square of a grid with `rows` rows and `cols` columns. It can only move one square right or one square down. It wants to reach the bottom-right square.\n\nWrite a recursive function `paths(rows, cols)` that returns how many different routes there are:\n- If `rows` is 1 or `cols` is 1, there is only 1 route.\n- Otherwise, the routes are `paths(rows - 1, cols)` plus `paths(rows, cols - 1)`.\n\nInput `rows`, then `cols` (each from 1 to 8), one per line. Print the number of routes.\n\nExample: 3 rows and 3 columns prints `6`.",
+      "starter": "",
+      "hints": [
+        "The base case: `rows == 1 or cols == 1` returns 1.",
+        "Add the routes that go down first to the routes that go right first."
+      ],
+      "tests": [
+        {
+          "stdin": "2\n2",
+          "expect": "2"
+        },
+        {
+          "stdin": "3\n3",
+          "expect": "6"
+        },
+        {
+          "stdin": "1\n5",
+          "expect": "1"
+        },
+        {
+          "stdin": "4\n6",
+          "expect": "56"
+        },
+        {
+          "stdin": "7\n7",
+          "expect": "924"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-s1",
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "All the arrangements",
+      "brief": "Write a recursive function that prints every arrangement (permutation) of the letters of a word.\n\nInput a word of 1 to 4 different letters. Print every arrangement, one per line, in alphabetical order.\n\nExample: `abc` prints:\n`abc`\n`acb`\n`bac`\n`bca`\n`cab`\n`cba`",
+      "starter": "",
+      "hints": [
+        "Sort the letters first. Then try each letter in turn as the first letter of an arrangement.",
+        "For each choice, call the function again on the letters that are left, adding the chosen letter to the front of what you have built so far."
+      ],
+      "tests": [
+        {
+          "stdin": "abc",
+          "expect": "abc\nacb\nbac\nbca\ncab\ncba"
+        },
+        {
+          "stdin": "a",
+          "expect": "a"
+        },
+        {
+          "stdin": "ba",
+          "expect": "ab\nba"
+        },
+        {
+          "stdin": "dbca",
+          "expect": "abcd\nabdc\nacbd\nacdb\nadbc\nadcb\nbacd\nbadc\nbcad\nbcda\nbdac\nbdca\ncabd\ncadb\ncbad\ncbda\ncdab\ncdba\ndabc\ndacb\ndbac\ndbca\ndcab\ndcba"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-s2",
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "Subsets that add up",
+      "brief": "Input some positive whole numbers on one line, separated by spaces (at most 12 numbers). Then input a target number.\n\nPrint how many different groups of the numbers add up to the target. A group can use any of the numbers, each at most once. Two equal numbers in different positions count as different numbers.\n\nWrite a recursive function that, for each number, tries both options: use it, or leave it out.\n\nExample: `1 2 3 4` with a target of `5` prints `2`, because 1 + 4 and 2 + 3 both make 5.",
+      "starter": "",
+      "hints": [
+        "Write `count(position, remaining)`. If `remaining` is 0, that is one valid group (return 1).",
+        "If you run out of numbers, return 0. Otherwise add `count(position + 1, remaining)` (leave it out) to `count(position + 1, remaining - number)` (use it, only if it still fits)."
+      ],
+      "tests": [
+        {
+          "stdin": "1 2 3 4\n5",
+          "expect": "2"
+        },
+        {
+          "stdin": "3 3 3\n6",
+          "expect": "3"
+        },
+        {
+          "stdin": "5 10\n7",
+          "expect": "0"
+        },
+        {
+          "stdin": "1 1 1 1\n2",
+          "expect": "6"
+        },
+        {
+          "stdin": "2 4 6 8\n10",
+          "expect": "2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-recursion-p-s3",
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "Matching brackets",
+      "brief": "Input a whole number N (from 1 to 4). Print every way to write N pairs of matching round brackets, one per line, in alphabetical order. In alphabetical order, `(` comes before `)`.\n\nA way is valid when every `(` is closed by a later `)` and no `)` comes before its `(`.\n\nExample: N = 2 prints:\n`(())`\n`()()`",
+      "starter": "",
+      "hints": [
+        "Build the text one bracket at a time. Keep count of how many `(` and `)` you have used so far.",
+        "You may add `(` if fewer than N have been used. You may add `)` only if fewer `)` than `(` have been used so far."
+      ],
+      "tests": [
+        {
+          "stdin": "1",
+          "expect": "()"
+        },
+        {
+          "stdin": "2",
+          "expect": "(())\n()()"
+        },
+        {
+          "stdin": "3",
+          "expect": "((()))\n(()())\n(())()\n()(())\n()()()"
+        },
+        {
+          "stdin": "4",
+          "expect": "(((())))\n((()()))\n((())())\n((()))()\n(()(()))\n(()()())\n(()())()\n(())(())\n(())()()\n()((()))\n()(()())\n()(())()\n()()(())\n()()()()"
+        }
+      ]
+    }
+  ]
+}

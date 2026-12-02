@@ -16,3 +16,18 @@ re-checked (or extended) without guessing.
 
 Needs `npm i --no-save pyodide@0.26.4` (the version the site runs). Solutions are
 for checking only and are never shipped to students.
+
+## A level
+
+The A level tasks (Recursion, Object-oriented, Algorithms, Data structures) are built the same way.
+Each topic has a practice file and a homework file, for example `alevel-recursion.mjs` and
+`alevel-recursion-hw.mjs`:
+
+```
+TRACK=alevel node scripts/practice/build-from-solutions.mjs recursion scripts/practice/alevel-recursion.mjs --write
+TRACK=alevel KIND=homework node scripts/practice/build-from-solutions.mjs recursion scripts/practice/alevel-recursion-hw.mjs --write
+```
+
+Without `--write` it only prints every input and the output the reference solution gives, so the answers can be
+read through against the brief before anything is saved. Content goes to `src/content/alevel-<topic>.json`. Set
+`MIGRATION=<file>.sql` to also write the migration that adds the database rows.
