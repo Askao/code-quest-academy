@@ -100,7 +100,10 @@ export type ProjectTaskContent = Omit<TaskContent, "lesson" | "lessonSlug">;
  * practice tasks yet transparently fall back to the ordinary task pool,
  * so this is safe to roll out one topic at a time.
  */
-export type PracticeTaskContent = Omit<TaskContent, "lesson" | "lessonSlug">;
+export type PracticeTaskContent = Omit<TaskContent, "lesson" | "lessonSlug"> & {
+  /** The lesson this task practises (1 = the topic's first lesson). Untagged tasks only show in Practise. */
+  lesson?: number;
+};
 
 export type QuizQuestion = {
   lessonSlug: string;
@@ -244,6 +247,13 @@ export function practiceSlugsForCompletedTopics(
     for (const p of practiceTasksForTopic(track, topic)) result.add(p.slug);
   }
   return result;
+}
+
+/** The practice tasks for one lesson, easiest first (stretch tasks last). */
+export function practiceTasksForLesson(track: TrackKey, topic: string, lessonOrder: number) {
+  return practiceTasksForTopic(track, topic)
+    .filter((p) => p.lesson === lessonOrder)
+    .sort((a, b) => Number(!!a.stretch) - Number(!!b.stretch) || a.difficulty - b.difficulty);
 }
 
 export function quizForLesson(lessonSlug: string) {

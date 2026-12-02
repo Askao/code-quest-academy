@@ -1233,6 +1233,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-sequencing-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1268,6 +1269,7 @@
     },
     {
       "slug": "gcse-sequencing-p-02",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1303,6 +1305,7 @@
     },
     {
       "slug": "gcse-sequencing-p-03",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1342,6 +1345,7 @@
     },
     {
       "slug": "gcse-sequencing-p-04",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1377,6 +1381,7 @@
     },
     {
       "slug": "gcse-sequencing-p-05",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1416,6 +1421,7 @@
     },
     {
       "slug": "gcse-sequencing-p-06",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1455,6 +1461,7 @@
     },
     {
       "slug": "gcse-sequencing-p-07",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1494,6 +1501,7 @@
     },
     {
       "slug": "gcse-sequencing-p-08",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1534,6 +1542,7 @@
     },
     {
       "slug": "gcse-sequencing-p-09",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 3,
       "xp": 25,
@@ -1569,6 +1578,7 @@
     },
     {
       "slug": "gcse-sequencing-p-10",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 5,
       "xp": 40,
@@ -1604,6 +1614,7 @@
     },
     {
       "slug": "gcse-sequencing-p-11",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1639,6 +1650,7 @@
     },
     {
       "slug": "gcse-sequencing-p-12",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1670,6 +1682,7 @@
     },
     {
       "slug": "gcse-sequencing-p-13",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1701,6 +1714,7 @@
     },
     {
       "slug": "gcse-sequencing-p-14",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1732,6 +1746,7 @@
     },
     {
       "slug": "gcse-sequencing-p-15",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1767,6 +1782,7 @@
     },
     {
       "slug": "gcse-sequencing-p-16",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1802,6 +1818,7 @@
     },
     {
       "slug": "gcse-sequencing-p-17",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1837,6 +1854,7 @@
     },
     {
       "slug": "gcse-sequencing-p-18",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1872,6 +1890,7 @@
     },
     {
       "slug": "gcse-sequencing-p-19",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1907,6 +1926,7 @@
     },
     {
       "slug": "gcse-sequencing-p-20",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1942,6 +1962,7 @@
     },
     {
       "slug": "gcse-sequencing-p-s1",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 5,
       "xp": 40,
@@ -1978,6 +1999,7 @@
     },
     {
       "slug": "gcse-sequencing-p-s2",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2014,6 +2036,7 @@
     },
     {
       "slug": "gcse-sequencing-p-s3",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2050,6 +2073,7 @@
     },
     {
       "slug": "gcse-sequencing-p-s4",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,

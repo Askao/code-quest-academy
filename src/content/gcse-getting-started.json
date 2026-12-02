@@ -1150,6 +1150,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-getting-started-p-01",
+      "lesson": 3,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1177,6 +1178,7 @@
     },
     {
       "slug": "gcse-getting-started-p-02",
+      "lesson": 3,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1208,6 +1210,7 @@
     },
     {
       "slug": "gcse-getting-started-p-03",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1239,6 +1242,7 @@
     },
     {
       "slug": "gcse-getting-started-p-04",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1270,6 +1274,7 @@
     },
     {
       "slug": "gcse-getting-started-p-05",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 2,
       "xp": 20,
@@ -1301,6 +1306,7 @@
     },
     {
       "slug": "gcse-getting-started-p-06",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1332,6 +1338,7 @@
     },
     {
       "slug": "gcse-getting-started-p-07",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1363,6 +1370,7 @@
     },
     {
       "slug": "gcse-getting-started-p-08",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1394,6 +1402,7 @@
     },
     {
       "slug": "gcse-getting-started-p-09",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1425,6 +1434,7 @@
     },
     {
       "slug": "gcse-getting-started-p-10",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 30,
@@ -1456,6 +1466,7 @@
     },
     {
       "slug": "gcse-getting-started-p-11",
+      "lesson": 4,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1483,6 +1494,7 @@
     },
     {
       "slug": "gcse-getting-started-p-12",
+      "lesson": 4,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1510,6 +1522,7 @@
     },
     {
       "slug": "gcse-getting-started-p-13",
+      "lesson": 4,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1537,6 +1550,7 @@
     },
     {
       "slug": "gcse-getting-started-p-14",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1564,6 +1578,7 @@
     },
     {
       "slug": "gcse-getting-started-p-15",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1591,6 +1606,7 @@
     },
     {
       "slug": "gcse-getting-started-p-16",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1618,6 +1634,7 @@
     },
     {
       "slug": "gcse-getting-started-p-17",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1645,6 +1662,7 @@
     },
     {
       "slug": "gcse-getting-started-p-18",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1672,6 +1690,7 @@
     },
     {
       "slug": "gcse-getting-started-p-19",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1699,6 +1718,7 @@
     },
     {
       "slug": "gcse-getting-started-p-20",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1725,7 +1745,336 @@
       ]
     },
     {
+      "slug": "gcse-getting-started-p-21",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Say it twice",
+      "brief": "Print the text `Python is fun!` on two lines. Use two `print()` lines, so the same text appears twice, one under the other.",
+      "starter": "",
+      "hints": [
+        "Each `print()` makes one new line of output.",
+        "Text goes inside quotes: `print(\"Python is fun!\")`. Write that line twice."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "Python is fun!\nPython is fun!"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-22",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "About me",
+      "brief": "Print two lines:\n`My name is Sam`\n`I am 15`\n\nUse one `print()` for each line.",
+      "starter": "",
+      "hints": [
+        "Text needs quotes. A number on its own does not, but here the whole line is text, so keep it all inside the quotes.",
+        "`print(\"My name is Sam\")` then `print(\"I am 15\")`."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "My name is Sam\nI am 15"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-23",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "A word and two numbers",
+      "brief": "Print three lines. The first is the word `Level` (as text). The second is the number `3`. The third is the number `250`.\n\nPrint the numbers without quotes.",
+      "starter": "",
+      "hints": [
+        "Numbers do not need quotes: `print(3)`.",
+        "Three lines means three `print()` lines: one for the word, then one for each number."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "Level\n3\n250"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-24",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Three steps of stars",
+      "brief": "Print this shape, using three `print()` lines:\n`*`\n`**`\n`***`",
+      "starter": "",
+      "hints": [
+        "Each line is just text, so it goes inside quotes: `print(\"*\")`.",
+        "The second line has two stars, `\"**\"`, and the third has three."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "*\n**\n***"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-25",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "A short menu",
+      "brief": "Print this menu, one item per line:\n`Menu`\n`Pizza`\n`Chips`\n`Salad`\n\nUse four `print()` lines. Check that every word and capital letter is exactly as shown.",
+      "starter": "",
+      "hints": [
+        "Python is strict about spelling and capital letters, so copy each word carefully.",
+        "Four lines of output means four `print()` lines, each with its text inside quotes."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "Menu\nPizza\nChips\nSalad"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-26",
+      "lesson": 2,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Store a pet's name",
+      "brief": "Make a variable called `pet` and store the text `Rex` in it. Then print `pet`.",
+      "starter": "",
+      "hints": [
+        "Make a variable with `=`: `pet = \"Rex\"`.",
+        "To show what is stored, print the variable name with no quotes: `print(pet)`."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "Rex"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-27",
+      "lesson": 2,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Store the lives",
+      "brief": "Make a variable called `lives` and store the number `3` in it. Then print `lives`.",
+      "starter": "",
+      "hints": [
+        "A number does not need quotes: `lives = 3`.",
+        "`print(lives)` shows the number stored in the variable."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "3"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-28",
+      "lesson": 2,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Move up a level",
+      "brief": "Make a variable called `level` and store the number `1` in it. Then store the number `2` in `level` (this replaces the old value). Print `level`.\n\nThe program should print only the final value.",
+      "starter": "",
+      "hints": [
+        "Storing a new value in a variable replaces the old one: `level = 2`.",
+        "Only one `print(level)` is needed, at the end."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "2"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-29",
+      "lesson": 2,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "A city and a country",
+      "brief": "Make two variables: `city` holding the text `Paris` and `country` holding the text `France`.\n\nPrint `city` on the first line and `country` on the second line.",
+      "starter": "",
+      "hints": [
+        "Two variables means two `=` lines, then two `print()` lines.",
+        "Print the variable names without quotes. With quotes, Python would print the word itself."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "Paris\nFrance"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-30",
+      "lesson": 2,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Copy a variable",
+      "brief": "Make a variable called `first` holding the text `red`. Make a second variable called `second` and store the value of `first` in it (write `second = first`).\n\nPrint `second`.",
+      "starter": "",
+      "hints": [
+        "On the right of `=` you can put another variable's name, without quotes: `second = first`.",
+        "Then `print(second)` shows the same text that was in `first`."
+      ],
+      "tests": [
+        {
+          "stdin": "",
+          "expect": "red"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-31",
+      "lesson": 3,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Ask two questions",
+      "brief": "Input a pet's name. Then input that pet's favourite food. Print the name on the first line, then the food on the second line.\n\nFor example, `Rex` and `bones` prints:\n`Rex`\n`bones`",
+      "starter": "",
+      "hints": [
+        "Store each answer in its own variable: `name = input()` then `food = input()`.",
+        "Then `print(name)` and `print(food)`."
+      ],
+      "tests": [
+        {
+          "stdin": "Rex\nbones",
+          "expect": "Rex\nbones"
+        },
+        {
+          "stdin": "Tom\nfish",
+          "expect": "Tom\nfish"
+        },
+        {
+          "stdin": "Goldie\nflakes",
+          "expect": "Goldie\nflakes"
+        },
+        {
+          "stdin": "Polly\nseeds",
+          "expect": "Polly\nseeds"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-32",
+      "lesson": 3,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Swap the answers",
+      "brief": "Input two words, one per line. Print the second word first, then the first word on the next line.\n\nFor example, `up` then `down` prints:\n`down`\n`up`",
+      "starter": "",
+      "hints": [
+        "Store each word in a variable. You need both before you print.",
+        "Print the second variable first, then the first variable."
+      ],
+      "tests": [
+        {
+          "stdin": "up\ndown",
+          "expect": "down\nup"
+        },
+        {
+          "stdin": "left\nright",
+          "expect": "right\nleft"
+        },
+        {
+          "stdin": "cat\ndog",
+          "expect": "dog\ncat"
+        },
+        {
+          "stdin": "one\ntwo",
+          "expect": "two\none"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-33",
+      "lesson": 3,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Three answers back",
+      "brief": "Input a colour, then an animal, then a fruit, one per line. Print them back on three lines, in the order entered.\n\nFor example, `red`, `fox`, `plum` prints:\n`red`\n`fox`\n`plum`",
+      "starter": "",
+      "hints": [
+        "Make three variables, one per `input()`.",
+        "Print each variable on its own line."
+      ],
+      "tests": [
+        {
+          "stdin": "red\nfox\nplum",
+          "expect": "red\nfox\nplum"
+        },
+        {
+          "stdin": "blue\nwhale\nkiwi",
+          "expect": "blue\nwhale\nkiwi"
+        },
+        {
+          "stdin": "green\nfrog\npear",
+          "expect": "green\nfrog\npear"
+        },
+        {
+          "stdin": "pink\npig\nfig",
+          "expect": "pink\npig\nfig"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-p-34",
+      "lesson": 3,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Ask, then answer",
+      "brief": "Print the question `What is your name?`. Then input a name. Then print the name on the next line.\n\nFor example, if the name entered is `Ada`, the output is:\n`What is your name?`\n`Ada`",
+      "starter": "",
+      "hints": [
+        "First `print(\"What is your name?\")`, then `name = input()`.",
+        "Finish with `print(name)`."
+      ],
+      "tests": [
+        {
+          "stdin": "Ada",
+          "expect": "What is your name?\nAda"
+        },
+        {
+          "stdin": "Sam",
+          "expect": "What is your name?\nSam"
+        },
+        {
+          "stdin": "Priya",
+          "expect": "What is your name?\nPriya"
+        },
+        {
+          "stdin": "Kofi",
+          "expect": "What is your name?\nKofi"
+        }
+      ]
+    },
+    {
       "slug": "gcse-getting-started-p-s1",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 35,
@@ -1754,6 +2103,7 @@
     },
     {
       "slug": "gcse-getting-started-p-s2",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 35,
@@ -1782,6 +2132,7 @@
     },
     {
       "slug": "gcse-getting-started-p-s3",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1810,6 +2161,7 @@
     },
     {
       "slug": "gcse-getting-started-p-s4",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1833,6 +2185,107 @@
         {
           "stdin": "Mia\nKhan\n104\nMill Lane\nLeeds\nLS1 4CD",
           "expect": "Khan, Mia\n104 Mill Lane\nLeeds LS1 4CD"
+        }
+      ]
+    }
+  ],
+  "projectTasks": [
+    {
+      "slug": "gcse-getting-started-proj1a",
+      "tier": 3,
+      "difficulty": 2,
+      "xp": 25,
+      "group": "gcse-getting-started-bigproj1",
+      "part": "A",
+      "title": "Trip card — Part A: the name line",
+      "brief": "A school is printing a card for each pupil going on a trip. The card is built in three parts — each part builds directly on the code you write for the one before it, so keep what you've written rather than starting over.\n\n**Part A.** Input a pupil's name. Print `Trip card for ` followed by the name.\n\nExample: `Sam` prints `Trip card for Sam`.",
+      "starter": "",
+      "hints": [
+        "Read the name with `input()` and store it in a variable.",
+        "Join the text and the name with `+`: `print(\"Trip card for \" + name)`. Notice the space inside the quotes."
+      ],
+      "tests": [
+        {
+          "stdin": "Sam",
+          "expect": "Trip card for Sam"
+        },
+        {
+          "stdin": "Priya",
+          "expect": "Trip card for Priya"
+        },
+        {
+          "stdin": "Kofi Mensah",
+          "expect": "Trip card for Kofi Mensah"
+        },
+        {
+          "stdin": "Ada",
+          "expect": "Trip card for Ada"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-proj1b",
+      "tier": 3,
+      "difficulty": 2,
+      "xp": 30,
+      "group": "gcse-getting-started-bigproj1",
+      "part": "B",
+      "title": "Trip card — Part B: where to",
+      "brief": "**Part B.** Your code carries on from Part A — keep everything you already wrote and add to it. After the name, input the place the trip is going to. After your Part A line, print `Going to: ` followed by the place.\n\nExample: `Sam` then `Paris` prints:\n`Trip card for Sam`\n`Going to: Paris`",
+      "starter": "",
+      "hints": [
+        "Add a second `input()` below the first one, and store it in a new variable.",
+        "Add one more `print()` that joins `\"Going to: \"` and the place."
+      ],
+      "tests": [
+        {
+          "stdin": "Sam\nParis",
+          "expect": "Trip card for Sam\nGoing to: Paris"
+        },
+        {
+          "stdin": "Priya\nthe science museum",
+          "expect": "Trip card for Priya\nGoing to: the science museum"
+        },
+        {
+          "stdin": "Kofi Mensah\nYork",
+          "expect": "Trip card for Kofi Mensah\nGoing to: York"
+        },
+        {
+          "stdin": "Ada\nRome",
+          "expect": "Trip card for Ada\nGoing to: Rome"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-getting-started-proj1c",
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 35,
+      "group": "gcse-getting-started-bigproj1",
+      "part": "C",
+      "title": "Trip card — Part C: days and a send-off",
+      "brief": "**Part C.** Your code carries on from Part B — keep everything you already wrote and add to it. After the place, input the number of days the trip lasts. Type it in as normal and treat it as text, so there is no need to convert it. After the lines you already print, print `Days away: ` followed by the days. Finally print `Have a great trip, ` followed by the name and then `!`.\n\nExample: `Sam`, `Paris` and `3` prints:\n`Trip card for Sam`\n`Going to: Paris`\n`Days away: 3`\n`Have a great trip, Sam!`",
+      "starter": "",
+      "hints": [
+        "A third `input()` gives you the days. Keep it as text: you only need to join it onto other text.",
+        "The last line joins three pieces: `\"Have a great trip, \" + name + \"!\"`."
+      ],
+      "tests": [
+        {
+          "stdin": "Sam\nParis\n3",
+          "expect": "Trip card for Sam\nGoing to: Paris\nDays away: 3\nHave a great trip, Sam!"
+        },
+        {
+          "stdin": "Priya\nthe science museum\n1",
+          "expect": "Trip card for Priya\nGoing to: the science museum\nDays away: 1\nHave a great trip, Priya!"
+        },
+        {
+          "stdin": "Kofi Mensah\nYork\n5",
+          "expect": "Trip card for Kofi Mensah\nGoing to: York\nDays away: 5\nHave a great trip, Kofi Mensah!"
+        },
+        {
+          "stdin": "Ada\nRome\n10",
+          "expect": "Trip card for Ada\nGoing to: Rome\nDays away: 10\nHave a great trip, Ada!"
         }
       ]
     }

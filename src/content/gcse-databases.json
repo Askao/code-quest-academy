@@ -247,6 +247,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-databases-p-01",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -265,6 +266,7 @@
     },
     {
       "slug": "gcse-databases-p-02",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -283,6 +285,7 @@
     },
     {
       "slug": "gcse-databases-p-03",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -301,6 +304,7 @@
     },
     {
       "slug": "gcse-databases-p-04",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -319,6 +323,7 @@
     },
     {
       "slug": "gcse-databases-p-05",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -337,6 +342,7 @@
     },
     {
       "slug": "gcse-databases-p-06",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 2,
       "xp": 20,
@@ -355,6 +361,7 @@
     },
     {
       "slug": "gcse-databases-p-07",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -373,6 +380,7 @@
     },
     {
       "slug": "gcse-databases-p-08",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -391,6 +399,7 @@
     },
     {
       "slug": "gcse-databases-p-09",
+      "lesson": 2,
       "tier": 4,
       "difficulty": 3,
       "xp": 25,
@@ -409,6 +418,7 @@
     },
     {
       "slug": "gcse-databases-p-10",
+      "lesson": 2,
       "tier": 4,
       "difficulty": 4,
       "xp": 25,
@@ -426,7 +436,65 @@
       ]
     },
     {
+      "slug": "gcse-databases-p-11",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "All the staff",
+      "brief": "Below is a table called `staff`. Write a query that selects every column, for every member of staff.",
+      "starter": "-- Sample database: a school office staff table\nCREATE TABLE staff (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO staff VALUES\n  (1, 'Priya Shah', 'IT', 34000),\n  (2, 'Tom Reid', 'Admin', 24000),\n  (3, 'Freya Marsh', 'IT', 41000),\n  (4, 'Jayden Price', 'Admin', 26000),\n  (5, 'Noor Ahmed', 'Science', 38000),\n  (6, 'Lily Byrne', 'IT', 29000);\n\n-- Write your query below this line:\n",
+      "hints": [
+        "`SELECT *` means every column. The star is a short way of writing them all.",
+        "`SELECT * FROM staff;`"
+      ],
+      "tests": [
+        {
+          "expect": "1, Priya Shah, IT, 34000\n2, Tom Reid, Admin, 24000\n3, Freya Marsh, IT, 41000\n4, Jayden Price, Admin, 26000\n5, Noor Ahmed, Science, 38000\n6, Lily Byrne, IT, 29000"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-databases-p-12",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Just the student names",
+      "brief": "Below is a table called `students`. Write a query that selects only the `name` column, for every student.",
+      "starter": "-- Sample database: a students table\nCREATE TABLE students (id INTEGER, name TEXT, year INTEGER, house TEXT);\nINSERT INTO students VALUES\n  (1, 'Ada', 10, 'Turing'),\n  (2, 'Grace', 11, 'Lovelace'),\n  (3, 'Alan', 10, 'Hopper'),\n  (4, 'Margaret', 9, 'Hopper'),\n  (5, 'Tim', 11, 'Lovelace'),\n  (6, 'Rosa', 9, 'Turing'),\n  (7, 'Kwame', 10, 'Turing');\n\n-- Write your query below this line:\n",
+      "hints": [
+        "To choose one column, write its name after `SELECT` instead of `*`.",
+        "`SELECT name FROM students;`"
+      ],
+      "tests": [
+        {
+          "expect": "Ada\nGrace\nAlan\nMargaret\nTim\nRosa\nKwame"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-databases-p-13",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "House, then name",
+      "brief": "Using the `students` table, write a query that selects the `house` column and then the `name` column, for every student. The `house` must come first in the results.",
+      "starter": "-- Sample database: a students table\nCREATE TABLE students (id INTEGER, name TEXT, year INTEGER, house TEXT);\nINSERT INTO students VALUES\n  (1, 'Ada', 10, 'Turing'),\n  (2, 'Grace', 11, 'Lovelace'),\n  (3, 'Alan', 10, 'Hopper'),\n  (4, 'Margaret', 9, 'Hopper'),\n  (5, 'Tim', 11, 'Lovelace'),\n  (6, 'Rosa', 9, 'Turing'),\n  (7, 'Kwame', 10, 'Turing');\n\n-- Write your query below this line:\n",
+      "hints": [
+        "List more than one column by separating the names with commas, such as `SELECT a, b FROM ...`.",
+        "The results show the columns in the order you write them: `SELECT house, name FROM students;`"
+      ],
+      "tests": [
+        {
+          "expect": "Turing, Ada\nLovelace, Grace\nHopper, Alan\nHopper, Margaret\nLovelace, Tim\nTuring, Rosa\nTuring, Kwame"
+        }
+      ]
+    },
+    {
       "slug": "gcse-databases-p-s1",
+      "lesson": 2,
       "tier": 4,
       "difficulty": 5,
       "xp": 35,
@@ -446,6 +514,7 @@
     },
     {
       "slug": "gcse-databases-p-s2",
+      "lesson": 2,
       "tier": 4,
       "difficulty": 5,
       "xp": 35,
@@ -460,6 +529,68 @@
       "tests": [
         {
           "expect": "Wonder, 9\nPercy Jackson and the Lightning Thief, 5"
+        }
+      ]
+    }
+  ],
+  "projectTasks": [
+    {
+      "slug": "gcse-databases-proj1a",
+      "tier": 4,
+      "difficulty": 2,
+      "xp": 30,
+      "group": "gcse-databases-bigproj1",
+      "part": "A",
+      "title": "School office finder — Part A: names and salaries",
+      "brief": "The school office wants to look things up in its `staff` table. This task is built in three parts — each part builds directly on the code you write for the one before it, so keep what you've written rather than starting over.\n\n**Part A.** Write a query that selects the `name` and `salary` of every member of staff.",
+      "starter": "-- Sample database: a school office staff table\nCREATE TABLE staff (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO staff VALUES\n  (1, 'Priya Shah', 'IT', 34000),\n  (2, 'Tom Reid', 'Admin', 24000),\n  (3, 'Freya Marsh', 'IT', 41000),\n  (4, 'Jayden Price', 'Admin', 26000),\n  (5, 'Noor Ahmed', 'Science', 38000),\n  (6, 'Lily Byrne', 'IT', 29000);\n\n-- Write your query below this line:\n",
+      "hints": [
+        "List the two columns after `SELECT`, separated by a comma.",
+        "`SELECT name, salary FROM staff;`"
+      ],
+      "tests": [
+        {
+          "expect": "Priya Shah, 34000\nTom Reid, 24000\nFreya Marsh, 41000\nJayden Price, 26000\nNoor Ahmed, 38000\nLily Byrne, 29000"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-databases-proj1b",
+      "tier": 4,
+      "difficulty": 3,
+      "xp": 35,
+      "group": "gcse-databases-bigproj1",
+      "part": "B",
+      "title": "School office finder — Part B: only the IT department",
+      "brief": "**Part B.** Your query carries on from Part A — keep everything you already wrote and add to it. Change it so that it only shows the staff who work in the `IT` department. It should still show the `name` and `salary` columns.",
+      "starter": "-- Sample database: a school office staff table\nCREATE TABLE staff (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO staff VALUES\n  (1, 'Priya Shah', 'IT', 34000),\n  (2, 'Tom Reid', 'Admin', 24000),\n  (3, 'Freya Marsh', 'IT', 41000),\n  (4, 'Jayden Price', 'Admin', 26000),\n  (5, 'Noor Ahmed', 'Science', 38000),\n  (6, 'Lily Byrne', 'IT', 29000);\n\n-- Write your query below this line:\n",
+      "hints": [
+        "`WHERE` goes after the table name and filters the rows. Text is written in single quotes.",
+        "`SELECT name, salary FROM staff WHERE department = 'IT';`"
+      ],
+      "tests": [
+        {
+          "expect": "Priya Shah, 34000\nFreya Marsh, 41000\nLily Byrne, 29000"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-databases-proj1c",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 40,
+      "group": "gcse-databases-bigproj1",
+      "part": "C",
+      "title": "School office finder — Part C: well paid, highest first",
+      "brief": "**Part C.** Your query carries on from Part B — keep everything you already wrote and add to it. Change it again so that it only shows IT staff who earn more than 30000, with the highest salary first.",
+      "starter": "-- Sample database: a school office staff table\nCREATE TABLE staff (id INTEGER, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO staff VALUES\n  (1, 'Priya Shah', 'IT', 34000),\n  (2, 'Tom Reid', 'Admin', 24000),\n  (3, 'Freya Marsh', 'IT', 41000),\n  (4, 'Jayden Price', 'Admin', 26000),\n  (5, 'Noor Ahmed', 'Science', 38000),\n  (6, 'Lily Byrne', 'IT', 29000);\n\n-- Write your query below this line:\n",
+      "hints": [
+        "Join the two conditions with `AND`: one for the department, one for the salary.",
+        "`ORDER BY salary DESC` goes last and puts the highest salary first."
+      ],
+      "tests": [
+        {
+          "expect": "Freya Marsh, 41000\nPriya Shah, 34000"
         }
       ]
     }

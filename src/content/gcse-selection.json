@@ -1511,6 +1511,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-selection-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1550,6 +1551,7 @@
     },
     {
       "slug": "gcse-selection-p-02",
+      "lesson": 3,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1593,6 +1595,7 @@
     },
     {
       "slug": "gcse-selection-p-03",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1632,6 +1635,7 @@
     },
     {
       "slug": "gcse-selection-p-04",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1691,6 +1695,7 @@
     },
     {
       "slug": "gcse-selection-p-05",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1730,6 +1735,7 @@
     },
     {
       "slug": "gcse-selection-p-06",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 2,
       "xp": 15,
@@ -1769,6 +1775,7 @@
     },
     {
       "slug": "gcse-selection-p-07",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1812,6 +1819,7 @@
     },
     {
       "slug": "gcse-selection-p-08",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1863,6 +1871,7 @@
     },
     {
       "slug": "gcse-selection-p-09",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1910,6 +1919,7 @@
     },
     {
       "slug": "gcse-selection-p-10",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 30,
@@ -1969,6 +1979,7 @@
     },
     {
       "slug": "gcse-selection-p-11",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -2004,6 +2015,7 @@
     },
     {
       "slug": "gcse-selection-p-12",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -2039,6 +2051,7 @@
     },
     {
       "slug": "gcse-selection-p-13",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -2074,6 +2087,7 @@
     },
     {
       "slug": "gcse-selection-p-14",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -2113,6 +2127,7 @@
     },
     {
       "slug": "gcse-selection-p-15",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -2160,6 +2175,7 @@
     },
     {
       "slug": "gcse-selection-p-16",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -2203,6 +2219,7 @@
     },
     {
       "slug": "gcse-selection-p-17",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -2250,6 +2267,7 @@
     },
     {
       "slug": "gcse-selection-p-18",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -2285,6 +2303,7 @@
     },
     {
       "slug": "gcse-selection-p-19",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -2324,6 +2343,7 @@
     },
     {
       "slug": "gcse-selection-p-20",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -2366,7 +2386,240 @@
       ]
     },
     {
+      "slug": "gcse-selection-p-21",
+      "lesson": 2,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Is it hot?",
+      "brief": "Input the temperature in degrees (a whole number). Print `Hot` if it is over 25. Otherwise print `Not hot`.\n\nFor example, `30` prints `Hot`. `25` prints `Not hot`, because 25 is not over 25.",
+      "starter": "",
+      "hints": [
+        "The test is `temperature > 25`. Use `>`, not `>=`.",
+        "`if temperature > 25:` print `Hot`, `else:` print `Not hot`."
+      ],
+      "tests": [
+        {
+          "stdin": "30",
+          "expect": "Hot"
+        },
+        {
+          "stdin": "25",
+          "expect": "Not hot"
+        },
+        {
+          "stdin": "26",
+          "expect": "Hot"
+        },
+        {
+          "stdin": "10",
+          "expect": "Not hot"
+        },
+        {
+          "stdin": "-3",
+          "expect": "Not hot"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-selection-p-22",
+      "lesson": 2,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Tall enough to ride",
+      "brief": "A ride needs you to be at least 120 cm tall. Input a height in cm (a whole number). Print `Can ride` if the height is 120 or more. Otherwise print `Too short`.\n\nFor example, `120` prints `Can ride`. `119` prints `Too short`.",
+      "starter": "",
+      "hints": [
+        "\"At least 120\" means 120 or more, so use `>=`.",
+        "`if height >= 120:` print `Can ride`, `else:` print `Too short`."
+      ],
+      "tests": [
+        {
+          "stdin": "120",
+          "expect": "Can ride"
+        },
+        {
+          "stdin": "119",
+          "expect": "Too short"
+        },
+        {
+          "stdin": "150",
+          "expect": "Can ride"
+        },
+        {
+          "stdin": "90",
+          "expect": "Too short"
+        },
+        {
+          "stdin": "121",
+          "expect": "Can ride"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-selection-p-23",
+      "lesson": 2,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Exact change",
+      "brief": "Input the cost of an item in pence, then the amount paid in pence (both whole numbers), one per line.\n\nPrint `Exact` if the two numbers are equal. Otherwise print `Not exact`.\n\nFor example, `250` and `250` prints `Exact`.",
+      "starter": "",
+      "hints": [
+        "To test whether two values are equal, use `==` (two equals signs).",
+        "`if cost == paid:` print `Exact`, `else:` print `Not exact`."
+      ],
+      "tests": [
+        {
+          "stdin": "250\n250",
+          "expect": "Exact"
+        },
+        {
+          "stdin": "250\n300",
+          "expect": "Not exact"
+        },
+        {
+          "stdin": "99\n100",
+          "expect": "Not exact"
+        },
+        {
+          "stdin": "0\n0",
+          "expect": "Exact"
+        },
+        {
+          "stdin": "500\n499",
+          "expect": "Not exact"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-selection-p-24",
+      "lesson": 4,
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Gym membership fee",
+      "brief": "A gym charges a monthly fee by age:\n- under 18: £10\n- 18 to 64: £30, or £20 if the member is a student\n- 65 or over: £15\n\nInput the age (a whole number), then whether the member is a student (`yes` or `no`), one per line.\n\nPrint `Fee: £` followed by the fee, for example `Fee: £30`.",
+      "starter": "",
+      "hints": [
+        "Work out the age band first. Only the 18 to 64 band depends on the student answer.",
+        "Inside the 18 to 64 branch, use a second `if` on the student answer. The other two bands do not need it."
+      ],
+      "tests": [
+        {
+          "stdin": "12\nno",
+          "expect": "Fee: £10"
+        },
+        {
+          "stdin": "17\nyes",
+          "expect": "Fee: £10"
+        },
+        {
+          "stdin": "18\nno",
+          "expect": "Fee: £30"
+        },
+        {
+          "stdin": "18\nyes",
+          "expect": "Fee: £20"
+        },
+        {
+          "stdin": "64\nyes",
+          "expect": "Fee: £20"
+        },
+        {
+          "stdin": "64\nno",
+          "expect": "Fee: £30"
+        },
+        {
+          "stdin": "65\nno",
+          "expect": "Fee: £15"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-selection-p-25",
+      "lesson": 4,
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Water usage",
+      "brief": "A water company puts each house into a band by the litres used:\n- up to 100 litres (including 100): `Low`\n- 101 to 300 litres: `Medium`\n- over 300 litres: `High`\n\nInput the litres used (a whole number). Print the band.\n\nIf the litres used are over 500, also print `Check for leaks` on a second line.\n\nExample: `600` prints:\n`High`\n`Check for leaks`",
+      "starter": "",
+      "hints": [
+        "Decide the band with `if`, `elif` and `else`. Then use a separate `if` for the leak warning, because it applies on top of the band.",
+        "The leak check is `if litres > 500:`. It is not part of the band chain."
+      ],
+      "tests": [
+        {
+          "stdin": "100",
+          "expect": "Low"
+        },
+        {
+          "stdin": "101",
+          "expect": "Medium"
+        },
+        {
+          "stdin": "300",
+          "expect": "Medium"
+        },
+        {
+          "stdin": "301",
+          "expect": "High"
+        },
+        {
+          "stdin": "500",
+          "expect": "High"
+        },
+        {
+          "stdin": "501",
+          "expect": "High\nCheck for leaks"
+        },
+        {
+          "stdin": "50",
+          "expect": "Low"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-selection-p-26",
+      "lesson": 4,
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Lunch deal",
+      "brief": "A cafe sells lunch items. The price of each item depends on how many are bought:\n- 1 or 2 items: £4 each\n- 3 or more items: £3 each\n\nA voucher takes £2 off the whole total.\n\nInput the number of items (a whole number, at least 1), then whether the customer has a voucher (`yes` or `no`), one per line.\n\nPrint `Total: £` followed by the total, for example `Total: £7`.",
+      "starter": "",
+      "hints": [
+        "Work out the price per item first from the number of items. Then multiply, then take off the voucher.",
+        "Apply the voucher last: `if voucher == \"yes\": total = total - 2`."
+      ],
+      "tests": [
+        {
+          "stdin": "1\nno",
+          "expect": "Total: £4"
+        },
+        {
+          "stdin": "2\nyes",
+          "expect": "Total: £6"
+        },
+        {
+          "stdin": "3\nno",
+          "expect": "Total: £9"
+        },
+        {
+          "stdin": "3\nyes",
+          "expect": "Total: £7"
+        },
+        {
+          "stdin": "5\nno",
+          "expect": "Total: £15"
+        }
+      ]
+    },
+    {
       "slug": "gcse-selection-p-s1",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2411,6 +2664,7 @@
     },
     {
       "slug": "gcse-selection-p-s2",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2459,6 +2713,7 @@
     },
     {
       "slug": "gcse-selection-p-s3",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2511,6 +2766,7 @@
     },
     {
       "slug": "gcse-selection-p-s4",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,

@@ -1246,6 +1246,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-functions-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1273,6 +1274,7 @@
     },
     {
       "slug": "gcse-functions-p-02",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1304,6 +1306,7 @@
     },
     {
       "slug": "gcse-functions-p-03",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1343,6 +1346,7 @@
     },
     {
       "slug": "gcse-functions-p-04",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1378,6 +1382,7 @@
     },
     {
       "slug": "gcse-functions-p-05",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1413,6 +1418,7 @@
     },
     {
       "slug": "gcse-functions-p-06",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 2,
       "xp": 15,
@@ -1448,6 +1454,7 @@
     },
     {
       "slug": "gcse-functions-p-07",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1483,6 +1490,7 @@
     },
     {
       "slug": "gcse-functions-p-08",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1522,6 +1530,7 @@
     },
     {
       "slug": "gcse-functions-p-09",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 25,
@@ -1557,6 +1566,7 @@
     },
     {
       "slug": "gcse-functions-p-10",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 30,
@@ -1604,6 +1614,7 @@
     },
     {
       "slug": "gcse-functions-p-11",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1631,6 +1642,7 @@
     },
     {
       "slug": "gcse-functions-p-12",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1662,6 +1674,7 @@
     },
     {
       "slug": "gcse-functions-p-13",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1697,6 +1710,7 @@
     },
     {
       "slug": "gcse-functions-p-14",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1728,6 +1742,7 @@
     },
     {
       "slug": "gcse-functions-p-15",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1759,6 +1774,7 @@
     },
     {
       "slug": "gcse-functions-p-16",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1806,6 +1822,7 @@
     },
     {
       "slug": "gcse-functions-p-17",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1841,6 +1858,7 @@
     },
     {
       "slug": "gcse-functions-p-18",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -1876,6 +1894,7 @@
     },
     {
       "slug": "gcse-functions-p-19",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1923,6 +1942,7 @@
     },
     {
       "slug": "gcse-functions-p-20",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1958,6 +1978,7 @@
     },
     {
       "slug": "gcse-functions-p-s1",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2002,6 +2023,7 @@
     },
     {
       "slug": "gcse-functions-p-s2",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2050,6 +2072,7 @@
     },
     {
       "slug": "gcse-functions-p-s3",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2098,6 +2121,7 @@
     },
     {
       "slug": "gcse-functions-p-s4",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,

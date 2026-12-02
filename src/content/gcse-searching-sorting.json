@@ -686,6 +686,7 @@
   "practiceTasks": [
     {
       "slug": "gcse-searching-sorting-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -717,6 +718,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-02",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 2,
       "xp": 15,
@@ -752,6 +754,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-03",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -787,6 +790,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-04",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -818,6 +822,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-05",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -849,6 +854,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-06",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -884,6 +890,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-07",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -915,6 +922,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-08",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 4,
       "xp": 30,
@@ -946,6 +954,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-09",
+      "lesson": 3,
       "tier": 1,
       "difficulty": 2,
       "xp": 15,
@@ -977,6 +986,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-10",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1016,6 +1026,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-11",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1055,6 +1066,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-12",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 4,
       "xp": 30,
@@ -1094,6 +1106,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-13",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1133,6 +1146,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-14",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1168,6 +1182,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-15",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1207,6 +1222,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-16",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1246,6 +1262,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-17",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 4,
       "xp": 30,
@@ -1285,6 +1302,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-18",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1320,6 +1338,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-19",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 3,
       "xp": 20,
@@ -1355,6 +1374,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-20",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1394,6 +1414,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-21",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 4,
       "xp": 30,
@@ -1425,6 +1446,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-22",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 4,
       "xp": 30,
@@ -1463,7 +1485,264 @@
       ]
     },
     {
+      "slug": "gcse-searching-sorting-p-23",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "The first even number",
+      "brief": "Input a whole number N. Then input N whole numbers, one per line, to make a list.\n\nUse a linear search to find the first even number in the list. Print its position, counting from 0. If there is no even number, print `-1`.\n\nExample: the list `3`, `7`, `8`, `5` prints `2`, because 8 is at position 2.",
+      "starter": "",
+      "hints": [
+        "A linear search checks the items one at a time from the start. Loop with `for i in range(len(numbers))`.",
+        "A number is even if `numbers[i] % 2 == 0`. Print `i` and stop at the first one you find."
+      ],
+      "tests": [
+        {
+          "stdin": "4\n3\n7\n8\n5",
+          "expect": "2"
+        },
+        {
+          "stdin": "3\n1\n3\n5",
+          "expect": "-1"
+        },
+        {
+          "stdin": "1\n4",
+          "expect": "0"
+        },
+        {
+          "stdin": "5\n2\n4\n6\n8\n10",
+          "expect": "0"
+        },
+        {
+          "stdin": "3\n9\n9\n6",
+          "expect": "2"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-p-24",
+      "lesson": 2,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Which target is quicker to find?",
+      "brief": "A linear search checks the items one at a time from the start, and stops as soon as it finds the target. If the target is not in the list, it checks every item.\n\nInput a whole number N. Then input N whole numbers, one per line, to make a list. Then input a target `A`, then a target `B`.\n\nWork out how many items a linear search checks for each target (count the matching item too). Print `A` if target A needs fewer checks, `B` if target B needs fewer checks, or `Same` if they need the same number.\n\nExample: the list `4`, `8`, `15`, `16`, `23` with targets `8` and `23` prints `A` (2 checks against 5).",
+      "starter": "",
+      "hints": [
+        "Write a small function `checks(numbers, target)` that returns how many items are looked at. Use it once for each target.",
+        "Count 1 for every item you look at. Stop counting when the item matches the target. If it never matches, the answer is `len(numbers)`."
+      ],
+      "tests": [
+        {
+          "stdin": "5\n4\n8\n15\n16\n23\n8\n23",
+          "expect": "A"
+        },
+        {
+          "stdin": "3\n1\n2\n3\n3\n1",
+          "expect": "B"
+        },
+        {
+          "stdin": "2\n5\n6\n9\n9",
+          "expect": "Same"
+        },
+        {
+          "stdin": "4\n7\n7\n7\n7\n7\n8",
+          "expect": "A"
+        },
+        {
+          "stdin": "3\n10\n20\n30\n30\n20",
+          "expect": "B"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-p-25",
+      "lesson": 5,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "How many rounds of splitting?",
+      "brief": "A merge sort starts by splitting the list in half again and again, until every piece has just 1 item. If a list has an odd number of items, the left half gets the extra one.\n\nStart with one list of N items (N is at least 1). In each round, split every piece that has more than 1 item into two halves. Count how many rounds it takes until every piece has exactly 1 item.\n\nInput N. Print the number of rounds.\n\nExample: N = 5 prints `3`. (5 splits into 3 and 2. Then 3 splits into 2 and 1, and 2 splits into 1 and 1. Then the last piece with 2 items splits into 1 and 1.)",
+      "starter": "",
+      "hints": [
+        "Keep the size of the biggest piece. The left half of a piece of size `s` has size `(s + 1) // 2`.",
+        "In each round, the biggest piece becomes `(size + 1) // 2`. Loop until it is 1, counting the rounds."
+      ],
+      "tests": [
+        {
+          "stdin": "5",
+          "expect": "3"
+        },
+        {
+          "stdin": "1",
+          "expect": "0"
+        },
+        {
+          "stdin": "2",
+          "expect": "1"
+        },
+        {
+          "stdin": "8",
+          "expect": "3"
+        },
+        {
+          "stdin": "9",
+          "expect": "4"
+        },
+        {
+          "stdin": "16",
+          "expect": "4"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-p-26",
+      "lesson": 5,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Merge two short lists",
+      "brief": "The merge step of a merge sort joins two sorted lists into one sorted list. It looks at the front item of each list, takes the smaller one, and repeats.\n\nInput a whole number A, then A whole numbers (already sorted from smallest to largest), one per line. Then input a whole number B, then B whole numbers (also sorted), one per line.\n\nMerge the two lists and print the new list on one line, with a space between the numbers. Do not use `sort()` or `sorted()`.\n\nExample: the lists `1 4 9` and `2 3` print `1 2 3 4 9`.",
+      "starter": "",
+      "hints": [
+        "Keep a position in each list (`i` and `j`, both starting at 0). While both are inside their lists, add the smaller front item to the result and move that position on.",
+        "When one list runs out, add everything that is left in the other list."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n1\n4\n9\n2\n2\n3",
+          "expect": "1 2 3 4 9"
+        },
+        {
+          "stdin": "1\n5\n1\n1",
+          "expect": "1 5"
+        },
+        {
+          "stdin": "2\n1\n2\n2\n3\n4",
+          "expect": "1 2 3 4"
+        },
+        {
+          "stdin": "2\n2\n6\n2\n2\n5",
+          "expect": "2 2 5 6"
+        },
+        {
+          "stdin": "1\n7\n3\n1\n8\n9",
+          "expect": "1 7 8 9"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-p-27",
+      "lesson": 5,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Count the comparisons in a merge",
+      "brief": "When two sorted lists are merged, the program compares the front item of each list. Each time it does this, that is 1 comparison. Once one list has run out, nothing more needs comparing, and the rest of the other list is just copied across.\n\nInput a whole number A, then A whole numbers (sorted, smallest first), one per line. Then input a whole number B, then B whole numbers (sorted), one per line.\n\nPrint how many comparisons the merge makes.\n\nExample: the lists `1 4 9` and `2 3` make 3 comparisons: 1 with 2, then 4 with 2, then 4 with 3. After that the second list has run out, so the 9 is just copied across. It prints `3`.",
+      "starter": "",
+      "hints": [
+        "Use the same merge loop as before: `while i < len(a) and j < len(b)`. Add 1 to a counter every time round this loop.",
+        "You do not need to build the merged list. You only need the count."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n1\n4\n9\n2\n2\n3",
+          "expect": "3"
+        },
+        {
+          "stdin": "1\n5\n1\n1",
+          "expect": "1"
+        },
+        {
+          "stdin": "2\n1\n2\n2\n3\n4",
+          "expect": "2"
+        },
+        {
+          "stdin": "2\n2\n6\n2\n2\n5",
+          "expect": "3"
+        },
+        {
+          "stdin": "3\n1\n2\n3\n1\n9",
+          "expect": "3"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-p-28",
+      "lesson": 5,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Sort each half",
+      "brief": "A merge sort splits a list in half and sorts each half. If the list has an odd number of items, the left half gets the extra one.\n\nInput a whole number N (at least 2). Then input N whole numbers, one per line.\n\nSplit the list into a left half (the first `(N + 1) // 2` items) and a right half (the rest). Sort each half from smallest to largest (you may use `sorted()` here). Print the sorted left half on the first line and the sorted right half on the second line, with a space between the numbers.\n\nExample: `5`, `3`, `9`, `1`, `4` prints:\n`3 5 9`\n`1 4`",
+      "starter": "",
+      "hints": [
+        "Find the split point with `mid = (n + 1) // 2`. Then `left = numbers[:mid]` and `right = numbers[mid:]`.",
+        "Print each half with `\" \".join(str(x) for x in sorted(left))`."
+      ],
+      "tests": [
+        {
+          "stdin": "5\n5\n3\n9\n1\n4",
+          "expect": "3 5 9\n1 4"
+        },
+        {
+          "stdin": "2\n9\n1",
+          "expect": "9\n1"
+        },
+        {
+          "stdin": "4\n4\n3\n2\n1",
+          "expect": "3 4\n1 2"
+        },
+        {
+          "stdin": "3\n7\n7\n7",
+          "expect": "7 7\n7"
+        },
+        {
+          "stdin": "6\n6\n5\n4\n3\n2\n1",
+          "expect": "4 5 6\n1 2 3"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-p-29",
+      "lesson": 5,
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Merge sort a list",
+      "brief": "Write a merge sort. A merge sort splits the list in half, sorts each half the same way, and merges the two sorted halves. A list with 0 or 1 items is already sorted.\n\nInput a whole number N (at least 1). Then input N whole numbers, one per line. Sort them with your own merge sort. Do not use `sort()` or `sorted()`.\n\nPrint the sorted numbers on one line, with a space between them.\n\nExample: `38`, `27`, `43`, `3`, `9` prints `3 9 27 38 43`.",
+      "starter": "",
+      "hints": [
+        "Write `merge(a, b)` first (take the smaller front item each time, then copy what is left). Then write `merge_sort(numbers)` which calls itself on each half.",
+        "`merge_sort` returns the list unchanged when `len(numbers) <= 1`. Otherwise it returns `merge(merge_sort(left), merge_sort(right))`."
+      ],
+      "tests": [
+        {
+          "stdin": "5\n38\n27\n43\n3\n9",
+          "expect": "3 9 27 38 43"
+        },
+        {
+          "stdin": "1\n5",
+          "expect": "5"
+        },
+        {
+          "stdin": "4\n4\n3\n2\n1",
+          "expect": "1 2 3 4"
+        },
+        {
+          "stdin": "6\n1\n2\n3\n4\n5\n6",
+          "expect": "1 2 3 4 5 6"
+        },
+        {
+          "stdin": "5\n2\n2\n1\n1\n3",
+          "expect": "1 1 2 2 3"
+        }
+      ]
+    },
+    {
       "slug": "gcse-searching-sorting-p-s1",
+      "lesson": 5,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1500,6 +1779,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-s2",
+      "lesson": 5,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1532,6 +1812,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-s3",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1568,6 +1849,7 @@
     },
     {
       "slug": "gcse-searching-sorting-p-s4",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1595,6 +1877,111 @@
         {
           "stdin": "4\nSam\nSam2\nSad\nSa",
           "expect": "Sa\nSad\nSam\nSam2"
+        }
+      ]
+    }
+  ],
+  "projectTasks": [
+    {
+      "slug": "gcse-searching-sorting-proj1a",
+      "tier": 4,
+      "difficulty": 2,
+      "xp": 30,
+      "group": "gcse-searching-sorting-bigproj1",
+      "part": "A",
+      "title": "Score board — Part A: sort the scores",
+      "brief": "A school quiz shows its scores on a board. The board is built in three parts — each part builds directly on the code you write for the one before it, so keep what you've written rather than starting over.\n\n**Part A.** Input a whole number N (at least 1). Then input N scores (whole numbers), one per line. Sort the scores from highest to lowest using a sorting algorithm you write yourself (such as a bubble sort). Do not use `sort()` or `sorted()`.\n\nPrint each score on its own line as `<rank>. <score>`. The rank starts at 1 and goes up by one for each line, even if two scores are the same.\n\nExample: the scores `70`, `90`, `80` print:\n`1. 90`\n`2. 80`\n`3. 70`",
+      "starter": "",
+      "hints": [
+        "Store the scores in a list. A bubble sort goes through the list again and again, swapping neighbours that are in the wrong order. For highest first, swap when the left one is smaller.",
+        "Print with a loop over the positions: `print(str(i + 1) + \". \" + str(scores[i]))`."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n70\n90\n80",
+          "expect": "1. 90\n2. 80\n3. 70"
+        },
+        {
+          "stdin": "1\n55",
+          "expect": "1. 55"
+        },
+        {
+          "stdin": "5\n40\n90\n90\n10\n60",
+          "expect": "1. 90\n2. 90\n3. 60\n4. 40\n5. 10"
+        },
+        {
+          "stdin": "4\n1\n2\n3\n4",
+          "expect": "1. 4\n2. 3\n3. 2\n4. 1"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-proj1b",
+      "tier": 4,
+      "difficulty": 3,
+      "xp": 35,
+      "group": "gcse-searching-sorting-bigproj1",
+      "part": "B",
+      "title": "Score board — Part B: look up a score",
+      "brief": "**Part B.** Your code carries on from Part A — keep everything you already wrote and add to it. After the N scores, input one more score to look up. After the board, use a linear search on your sorted list to find the first position of that score. Print `Rank ` followed by its rank (the first position is rank 1), or print `Not on the board` if it is not there.\n\nExample: the scores `70`, `90`, `80` and a look-up of `80` ends with `Rank 2`.",
+      "starter": "",
+      "hints": [
+        "The look-up score is the next `input()` after the N scores, so read it after you read the scores.",
+        "Loop through the sorted list with `for i in range(len(scores))`. If `scores[i] == target`, the rank is `i + 1`. Stop at the first match."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n70\n90\n80\n80",
+          "expect": "1. 90\n2. 80\n3. 70\nRank 2"
+        },
+        {
+          "stdin": "3\n70\n90\n80\n75",
+          "expect": "1. 90\n2. 80\n3. 70\nNot on the board"
+        },
+        {
+          "stdin": "5\n40\n90\n90\n10\n60\n90",
+          "expect": "1. 90\n2. 90\n3. 60\n4. 40\n5. 10\nRank 1"
+        },
+        {
+          "stdin": "1\n55\n55",
+          "expect": "1. 55\nRank 1"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-searching-sorting-proj1c",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 40,
+      "group": "gcse-searching-sorting-bigproj1",
+      "part": "C",
+      "title": "Score board — Part C: players beaten",
+      "brief": "**Part C.** Your code carries on from Part B — keep everything you already wrote and add to it. After the rank line, print `Players beaten: ` followed by how many scores on the board are lower than the score that was looked up. Count every lower score, even if the looked-up score is not on the board.\n\nExample: the scores `70`, `90`, `80` and a look-up of `80` ends with `Rank 2` and then `Players beaten: 1`.",
+      "starter": "",
+      "hints": [
+        "Use a counter that starts at 0. Loop through the scores once more and add 1 for each score that is `< target`.",
+        "This works on the sorted list or the original one. Print it after the rank line, whether the rank was found or not."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n70\n90\n80\n80",
+          "expect": "1. 90\n2. 80\n3. 70\nRank 2\nPlayers beaten: 1"
+        },
+        {
+          "stdin": "3\n70\n90\n80\n75",
+          "expect": "1. 90\n2. 80\n3. 70\nNot on the board\nPlayers beaten: 1"
+        },
+        {
+          "stdin": "5\n40\n90\n90\n10\n60\n90",
+          "expect": "1. 90\n2. 90\n3. 60\n4. 40\n5. 10\nRank 1\nPlayers beaten: 3"
+        },
+        {
+          "stdin": "1\n55\n55",
+          "expect": "1. 55\nRank 1\nPlayers beaten: 0"
+        },
+        {
+          "stdin": "4\n20\n30\n40\n50\n100",
+          "expect": "1. 50\n2. 40\n3. 30\n4. 20\nNot on the board\nPlayers beaten: 4"
         }
       ]
     }

@@ -20,6 +20,7 @@ import {
   tasksForLesson,
   topicsWithLessons,
   type QuizQuestion,
+  practiceTasksForLesson,
 } from "@/lib/content";
 
 const TIER_LABEL: Record<number, string> = {
@@ -370,6 +371,7 @@ function LessonPage() {
   const siblings = lessonsForTopic(lesson.track, lesson.topic);
   const next = siblings.find((l) => l.order === lesson.order + 1);
   const done = tasks.filter((t) => passed.has(t.slug)).length;
+  const lessonPractice = practiceTasksForLesson(lesson.track, lesson.topic, lesson.order);
   const lessonQuiz = quizForLesson(lesson.slug);
   const quizGateOpen = lessonQuiz.length === 0 || quizPassed.has(lesson.slug);
   const allRequiredPassed = requiredTasks.every((t) => passed.has(t.slug));
@@ -602,6 +604,61 @@ function LessonPage() {
             </Button>
           ) : null}
         </section>
+
+        {lessonPractice.length > 0 ? (
+          <section className="panel p-6" aria-labelledby="more-practice">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="more-practice" className="text-xl font-semibold">
+                  More practice on this lesson
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Extra tasks on the same skills, easiest first. Do as many as you like, in any
+                  order.
+                </p>
+              </div>
+              <span className="font-mono text-xs text-muted-foreground">
+                {lessonPractice.filter((t) => passed.has(t.slug)).length}/{lessonPractice.length}{" "}
+                passed
+              </span>
+            </div>
+            {!lessonComplete && !isTeacher ? (
+              <p className="mt-4 rounded-lg border border-border p-4 text-sm text-muted-foreground">
+                Finish this lesson's tasks and quick check to unlock the extra practice.
+              </p>
+            ) : (
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {lessonPractice.map((task) => (
+                  <li key={task.slug}>
+                    <Link
+                      to="/play/$slug"
+                      params={{ slug: task.slug }}
+                      search={{
+                        mode: "practice" as const,
+                        track: task.track,
+                        topic: task.topic,
+                      }}
+                      className="flex h-full items-start gap-3 rounded-lg border border-border p-3 transition-colors hover:border-primary/60 hover:bg-secondary/40"
+                    >
+                      <span
+                        className={passed.has(task.slug) ? "text-primary" : "text-muted-foreground"}
+                      >
+                        {passed.has(task.slug) ? "✓" : task.stretch ? "+" : "○"}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-medium">{task.title.replace("🌟 ", "")}</span>
+                        <span className="mt-0.5 block font-mono text-xs text-muted-foreground">
+                          {task.stretch ? "Extra challenge · " : ""}
+                          difficulty {task.difficulty}/5 · {task.xp} XP
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : null}
       </div>
     </div>
   );

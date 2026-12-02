@@ -81,7 +81,7 @@ for (const t of tasks) {
     console.log("  NEEDS TWO HINTS");
   }
   pool.set(slug, {
-    slug, tier: t.tier, difficulty: t.difficulty, xp: t.xp, ...(t.stretch ? { stretch: true } : {}),
+    slug, ...(t.lesson ? { lesson: t.lesson } : {}), tier: t.tier, difficulty: t.difficulty, xp: t.xp, ...(t.stretch ? { stretch: true } : {}),
     title: t.title, brief: t.brief, starter: t.schema, hints: t.hints, tests: [{ expect }],
   });
   rows.push(`(${q(slug)}, 'gcse', ${q(topic)}, ${q(t.title)}, 'See lesson content.', ${t.difficulty}, ${t.xp}, true)`);

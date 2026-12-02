@@ -1145,10 +1145,119 @@
     }
   ],
   "homeworkTasks": [],
-  "projectTasks": [],
+  "projectTasks": [
+    {
+      "slug": "gcse-robust-programs-proj1a",
+      "tier": 4,
+      "difficulty": 2,
+      "xp": 30,
+      "group": "gcse-robust-programs-bigproj1",
+      "part": "A",
+      "title": "Account sign-up checker — Part A: check the username",
+      "brief": "A website checks every new account before it is created. The checker is built in three parts — each part builds directly on the code you write for the one before it, so keep what you've written rather than starting over.\n\n**Part A.** Input a username. A username is valid if it has from 4 to 12 characters (including 4 and 12). Print `Valid username` or `Invalid username`.\n\nExample: `sam` prints `Invalid username`. `samuel` prints `Valid username`.",
+      "starter": "",
+      "hints": [
+        "`len(username)` gives the number of characters. This is a length check.",
+        "`if len(username) >= 4 and len(username) <= 12:` print `Valid username`, `else:` print `Invalid username`."
+      ],
+      "tests": [
+        {
+          "stdin": "samuel",
+          "expect": "Valid username"
+        },
+        {
+          "stdin": "sam",
+          "expect": "Invalid username"
+        },
+        {
+          "stdin": "abcd",
+          "expect": "Valid username"
+        },
+        {
+          "stdin": "abcdefghijkl",
+          "expect": "Valid username"
+        },
+        {
+          "stdin": "abcdefghijklm",
+          "expect": "Invalid username"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-robust-programs-proj1b",
+      "tier": 4,
+      "difficulty": 3,
+      "xp": 35,
+      "group": "gcse-robust-programs-bigproj1",
+      "part": "B",
+      "title": "Account sign-up checker — Part B: check the password",
+      "brief": "**Part B.** Your code carries on from Part A — keep everything you already wrote and add to it. After the username, input a password. A password is valid if it has at least 8 characters and at least one digit (0 to 9). After your username line, print `Valid password` or `Invalid password`.\n\nExample: `samuel` then `password1` prints:\n`Valid username`\n`Valid password`",
+      "starter": "",
+      "hints": [
+        "There are two things to check, so keep two True/False variables: one for the length and one for a digit.",
+        "Loop over the characters and use `char.isdigit()` to look for a digit."
+      ],
+      "tests": [
+        {
+          "stdin": "samuel\npassword1",
+          "expect": "Valid username\nValid password"
+        },
+        {
+          "stdin": "samuel\npassword",
+          "expect": "Valid username\nInvalid password"
+        },
+        {
+          "stdin": "samuel\npass1",
+          "expect": "Valid username\nInvalid password"
+        },
+        {
+          "stdin": "sam\nlongpassword9",
+          "expect": "Invalid username\nValid password"
+        },
+        {
+          "stdin": "abcd\n12345678",
+          "expect": "Valid username\nValid password"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-robust-programs-proj1c",
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 40,
+      "group": "gcse-robust-programs-bigproj1",
+      "part": "C",
+      "title": "Account sign-up checker — Part C: keep asking until it is valid",
+      "brief": "**Part C.** Your code carries on from Part B — keep everything you already wrote and add to it. Make the checker robust: keep asking for the username until a valid one is entered. Each time one is not valid, print `Try again` and input another. When a valid one is entered, print `Valid username`. Do the same for the password: print `Try again` for each invalid one, then `Valid password`. The `Invalid ...` messages are no longer printed.\n\nWhen both are valid, print `Account created for ` followed by the username.\n\nExample: the entries `sam`, `samuel`, `pass`, `password1` print:\n`Try again`\n`Valid username`\n`Try again`\n`Valid password`\n`Account created for samuel`",
+      "starter": "",
+      "hints": [
+        "Write two small functions, `valid_username(name)` and `valid_password(text)`, that return `True` or `False`. Then each loop is short.",
+        "Read the first entry before the loop, then `while not valid_username(username):` print `Try again` and read another."
+      ],
+      "tests": [
+        {
+          "stdin": "samuel\npassword1",
+          "expect": "Valid username\nValid password\nAccount created for samuel"
+        },
+        {
+          "stdin": "sam\nsamuel\npass\npassword1",
+          "expect": "Try again\nValid username\nTry again\nValid password\nAccount created for samuel"
+        },
+        {
+          "stdin": "abcd\n12345678\nabcdefg1\nabcdefgh1",
+          "expect": "Valid username\nValid password\nAccount created for abcd"
+        },
+        {
+          "stdin": "toolongusername1\nbob\nlongername\nxy\nverysecret7",
+          "expect": "Try again\nTry again\nValid username\nTry again\nValid password\nAccount created for longername"
+        }
+      ]
+    }
+  ],
   "practiceTasks": [
     {
       "slug": "gcse-robust-programs-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1184,6 +1293,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-02",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1223,6 +1333,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-03",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1262,6 +1373,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-04",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1305,6 +1417,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-05",
+      "lesson": 1,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1356,6 +1469,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-06",
+      "lesson": 1,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1411,6 +1525,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-07",
+      "lesson": 1,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1446,6 +1561,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-08",
+      "lesson": 1,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1481,6 +1597,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-09",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1524,6 +1641,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-10",
+      "lesson": 1,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1579,6 +1697,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-11",
+      "lesson": 1,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1630,6 +1749,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-12",
+      "lesson": 1,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1677,6 +1797,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-13",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -1716,6 +1837,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-14",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1755,6 +1877,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-15",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1798,6 +1921,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-16",
+      "lesson": 2,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1845,6 +1969,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-17",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1892,6 +2017,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-18",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -1931,6 +2057,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-19",
+      "lesson": 2,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -1970,6 +2097,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-20",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -1997,6 +2125,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-21",
+      "lesson": 4,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -2024,6 +2153,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-22",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -2055,6 +2185,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-23",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -2098,6 +2229,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-24",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -2137,6 +2269,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-25",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -2176,6 +2309,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-26",
+      "lesson": 5,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -2239,6 +2373,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-27",
+      "lesson": 5,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -2274,6 +2409,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-28",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 25,
@@ -2300,7 +2436,228 @@
       ]
     },
     {
+      "slug": "gcse-robust-programs-p-29",
+      "lesson": 3,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "A function with a clear name",
+      "brief": "Good code uses clear names and small subprograms, so it is easy to read and change.\n\nWrite a function `is_adult(age)` that returns `True` if the age is 18 or more, and `False` otherwise.\n\nInput an age (a whole number). Use your function to decide what to print: `Adult` or `Child`.",
+      "starter": "",
+      "hints": [
+        "The function should only work out the answer. It returns `True` or `False` and does not print.",
+        "In the main program: `if is_adult(age):` print `Adult`, `else:` print `Child`."
+      ],
+      "tests": [
+        {
+          "stdin": "18",
+          "expect": "Adult"
+        },
+        {
+          "stdin": "17",
+          "expect": "Child"
+        },
+        {
+          "stdin": "40",
+          "expect": "Adult"
+        },
+        {
+          "stdin": "5",
+          "expect": "Child"
+        },
+        {
+          "stdin": "100",
+          "expect": "Adult"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-robust-programs-p-30",
+      "lesson": 3,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Use a named constant",
+      "brief": "A value that never changes while the program runs should be written once, with a clear name, so it can be changed in one place. A name written in capital letters, such as `VAT_RATE`, is the usual way to show it is a constant.\n\nAt the top of your program write `VAT_RATE = 0.2`. Input a price (it may include pence). Work out the price with VAT added, using `VAT_RATE`, rounded to 2 decimal places.\n\nPrint `Total: £` followed by the total.\n\nExample: `10` prints `Total: £12.0`.",
+      "starter": "",
+      "hints": [
+        "The total is the price plus the VAT: `price * (1 + VAT_RATE)`.",
+        "Round with `round(total, 2)` and join it on with `str(...)`. Do not type 0.2 anywhere except on the `VAT_RATE` line."
+      ],
+      "tests": [
+        {
+          "stdin": "10",
+          "expect": "Total: £12.0"
+        },
+        {
+          "stdin": "19.99",
+          "expect": "Total: £23.99"
+        },
+        {
+          "stdin": "0",
+          "expect": "Total: £0.0"
+        },
+        {
+          "stdin": "5",
+          "expect": "Total: £6.0"
+        },
+        {
+          "stdin": "100",
+          "expect": "Total: £120.0"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-robust-programs-p-31",
+      "lesson": 3,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Reuse the same check",
+      "brief": "A score is valid if it is from 0 to 100 (including 0 and 100).\n\nWrite a function `valid_score(score)` that returns `True` or `False`. Then input a whole number N (at least 1) and N scores, one per line. Call your function once for each score. Do not write the check out again inside the loop.\n\nPrint `<count> valid`, where `<count>` is how many scores were valid.\n\nExample: the scores `50`, `101`, `-1`, `100` prints `2 valid`.",
+      "starter": "",
+      "hints": [
+        "The function body is one line: `return 0 <= score <= 100`.",
+        "In the loop: `if valid_score(score): count = count + 1`."
+      ],
+      "tests": [
+        {
+          "stdin": "4\n50\n101\n-1\n100",
+          "expect": "2 valid"
+        },
+        {
+          "stdin": "1\n0",
+          "expect": "1 valid"
+        },
+        {
+          "stdin": "3\n200\n300\n-5",
+          "expect": "0 valid"
+        },
+        {
+          "stdin": "5\n1\n2\n3\n4\n5",
+          "expect": "5 valid"
+        },
+        {
+          "stdin": "2\n100\n101",
+          "expect": "1 valid"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-robust-programs-p-32",
+      "lesson": 5,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "What should the program do?",
+      "brief": "A test plan has an expected result for each test. Here is the rule for a shop: an order of £50 or more gets 10% off. An order under £50 has no discount.\n\nInput an order total in pounds (a whole number). Print the expected total after any discount, as `Expected: ` followed by the total as a decimal number.\n\nExample: `100` prints `Expected: 90.0`. `49` prints `Expected: 49.0`.",
+      "starter": "",
+      "hints": [
+        "Check the boundary: 50 exactly gets the discount, so the test is `total >= 50`.",
+        "Turn the total into a decimal first with `float(total)`, so that every answer prints with `.0`. A discount of 10% is `* 0.9`."
+      ],
+      "tests": [
+        {
+          "stdin": "100",
+          "expect": "Expected: 90.0"
+        },
+        {
+          "stdin": "49",
+          "expect": "Expected: 49.0"
+        },
+        {
+          "stdin": "50",
+          "expect": "Expected: 45.0"
+        },
+        {
+          "stdin": "0",
+          "expect": "Expected: 0.0"
+        },
+        {
+          "stdin": "200",
+          "expect": "Expected: 180.0"
+        },
+        {
+          "stdin": "51",
+          "expect": "Expected: 45.9"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-robust-programs-p-33",
+      "lesson": 5,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Did the test pass?",
+      "brief": "A program should accept even numbers and reject odd numbers.\n\nA tester tried it. Input the number the tester typed, then what the program said (`Accepted` or `Rejected`), one per line.\n\nPrint `Pass` if the program did the right thing for that number, or `Fail` if it did not.\n\nExample: `7` and `Accepted` prints `Fail`, because 7 is odd and should have been rejected.",
+      "starter": "",
+      "hints": [
+        "Work out what the program should have said: `Accepted` if the number is even, `Rejected` if it is odd.",
+        "Compare that with what the program actually said."
+      ],
+      "tests": [
+        {
+          "stdin": "4\nAccepted",
+          "expect": "Pass"
+        },
+        {
+          "stdin": "7\nAccepted",
+          "expect": "Fail"
+        },
+        {
+          "stdin": "7\nRejected",
+          "expect": "Pass"
+        },
+        {
+          "stdin": "10\nRejected",
+          "expect": "Fail"
+        },
+        {
+          "stdin": "0\nAccepted",
+          "expect": "Pass"
+        }
+      ]
+    },
+    {
+      "slug": "gcse-robust-programs-p-34",
+      "lesson": 5,
+      "tier": 4,
+      "difficulty": 4,
+      "xp": 30,
+      "title": "Is the test plan complete?",
+      "brief": "A program accepts whole numbers from 1 to 10. A good test plan has at least one value of each of these kinds:\n- Normal: from 2 to 9\n- Boundary: exactly 1 or exactly 10\n- Invalid: below 1 or above 10\n\nInput a whole number N (at least 1), then N test values (whole numbers), one per line.\n\nPrint `Complete` if the plan has all three kinds. Otherwise print `Missing: ` followed by the missing kinds, in the order Normal, Boundary, Invalid, separated by a comma and a space.\n\nExample: the values `5`, `6` prints `Missing: Boundary, Invalid`.",
+      "starter": "",
+      "hints": [
+        "Keep three True/False variables, one for each kind, all starting `False`. Set one to `True` when you see a value of that kind.",
+        "At the end, build a list of the names whose variable is still `False`. If the list is empty print `Complete`, otherwise join the names with `\", \".join(...)`."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n5\n1\n0",
+          "expect": "Complete"
+        },
+        {
+          "stdin": "2\n5\n6",
+          "expect": "Missing: Boundary, Invalid"
+        },
+        {
+          "stdin": "3\n1\n10\n11",
+          "expect": "Missing: Normal"
+        },
+        {
+          "stdin": "1\n12",
+          "expect": "Missing: Normal, Boundary"
+        },
+        {
+          "stdin": "4\n5\n10\n-3\n2",
+          "expect": "Complete"
+        }
+      ]
+    },
+    {
       "slug": "gcse-robust-programs-p-s1",
+      "lesson": 1,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2341,6 +2698,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-s2",
+      "lesson": 1,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2385,6 +2743,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-s3",
+      "lesson": 5,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -2421,6 +2780,7 @@
     },
     {
       "slug": "gcse-robust-programs-p-s4",
+      "lesson": 5,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
