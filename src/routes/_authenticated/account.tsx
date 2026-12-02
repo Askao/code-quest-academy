@@ -18,6 +18,9 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { COURSES, isCourse, type Course } from "@/lib/courses";
 import { sb } from "@/lib/assessments-db";
 import { BADGES, levelFromXp, skillLabel, skillPercent, topicLabel } from "@/lib/game";
 
@@ -57,6 +60,32 @@ function Account() {
     }
     qc.setQueryData(["weekly-reports-setting", user?.id], on);
     toast.success(on ? "Weekly emails are on." : "Weekly emails are off.");
+  };
+
+  // Which course the student is on (GCSE, A level or both). Optional, and only
+  // changes what the dashboard and Practise show first.
+  const { data: course } = useQuery({
+    queryKey: ["course-setting", user?.id],
+    enabled: !!user && !isTeacher,
+    queryFn: async (): Promise<Course | null> => {
+      const { data: row } = await sb
+        .from("profiles")
+        .select("course")
+        .eq("id", user!.id)
+        .maybeSingle();
+      return isCourse(row?.course) ? row.course : null;
+    },
+  });
+  const setCourse = async (next: Course) => {
+    const { error } = await sb.from("profiles").update({ course: next }).eq("id", user!.id);
+    if (error) {
+      toast.error("Couldn't save that. Try again in a moment.");
+      return;
+    }
+    qc.setQueryData(["course-setting", user?.id], next);
+    void qc.invalidateQueries({ queryKey: ["dashboard", user?.id] });
+    void qc.invalidateQueries({ queryKey: ["practice-context", user?.id] });
+    toast.success("Saved.");
   };
 
   const { data } = useQuery({
@@ -189,6 +218,39 @@ function Account() {
           </div>
         </div>
       </section>
+
+      {!isTeacher ? (
+        <section className="panel space-y-3 p-5" aria-labelledby="course-heading">
+          <div>
+            <h2 id="course-heading" className="text-lg font-semibold">
+              Your course
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Choose what to see first on your dashboard and Practise page. Nothing is locked either
+              way, and your class teacher can still set you work from either course.
+            </p>
+          </div>
+          <RadioGroup
+            value={course ?? "gcse"}
+            onValueChange={(value) => isCourse(value) && void setCourse(value)}
+            className="grid gap-2 sm:grid-cols-3"
+          >
+            {COURSES.map((c) => (
+              <Label
+                key={c.id}
+                htmlFor={`course-${c.id}`}
+                className="flex cursor-pointer items-start gap-3 rounded-md border border-border p-3 font-normal has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+              >
+                <RadioGroupItem id={`course-${c.id}`} value={c.id} className="mt-0.5" />
+                <span className="flex flex-col">
+                  <span className="font-medium">{c.label}</span>
+                  <span className="text-xs text-muted-foreground">{c.hint}</span>
+                </span>
+              </Label>
+            ))}
+          </RadioGroup>
+        </section>
+      ) : null}
 
       <section className="panel flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="min-w-0 flex-1">
