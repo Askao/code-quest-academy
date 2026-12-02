@@ -1,9 +1,728 @@
 {
   "track": "alevel",
   "topic": "oop",
-  "lessons": [],
-  "quiz": [],
-  "tasks": [],
+  "lessons": [
+    {
+      "slug": "alevel-oop-1",
+      "title": "Classes and objects",
+      "summary": "A class is a blueprint. Objects made from it hold their own data and have methods.",
+      "notes": "In **object-oriented programming** (OOP), a program is built from **objects** that combine **data** and the **code** that works on it.\n\n- a **class** is a blueprint: it says what data an object holds and what it can do\n- an **object** (or **instance**) is one thing made from the class\n- an **attribute** is a piece of data belonging to an object\n- a **method** is a subprogram that belongs to a class\n- the **constructor** is the method that runs when an object is made. In Python it is called `__init__`\n\n```python\nclass Student:\n    def __init__(self, name, mark):\n        self.name = name        # attribute\n        self.mark = mark        # attribute\n\n    def grade(self):            # method\n        if self.mark >= 70:\n            return \"Merit\"\n        return \"Pass\"\n\nada = Student(\"Ada\", 72)        # make an object\nprint(ada.name)                 # Ada\nprint(ada.grade())              # Merit\n```\n\n---\n\n**`self`** means \"the object this method is working on\". Python passes it in automatically, so you write `ada.grade()` but the method is defined with `def grade(self)`.\n\nEvery object has its **own copy** of its attributes. Changing `ada.mark` does not change another student's mark.\n\n---\n\n**Printing an object.** If you `print(ada)` you get an unhelpful memory address. Define a `__str__` method that returns text, and `print` will use it:\n\n```python\ndef __str__(self):\n    return self.name + \": \" + str(self.mark)\n```\n\nIn an exam, name the parts correctly: the class, the object, the attributes, the methods and the constructor.",
+      "worked_example": "class Student:\n    def __init__(self, name, mark):\n        self.name = name\n        self.mark = mark\n\n    def grade(self):\n        if self.mark >= 70:\n            return \"Merit\"\n        return \"Pass\"\n\nname = input()\nmark = int(input())\nstudent = Student(name, mark)\nprint(student.name + \" got \" + str(student.mark))\nprint(\"Grade: \" + student.grade())",
+      "worked_example_note": "`Student(name, mark)` creates an object and runs `__init__`. Then `student.grade()` runs the method on that object, using its own `mark`.",
+      "worked_example_demo_input": [
+        "Ada",
+        "72"
+      ]
+    },
+    {
+      "slug": "alevel-oop-2",
+      "title": "Encapsulation",
+      "summary": "Keeping an object's data private and changing it only through methods.",
+      "notes": "**Encapsulation** means bundling an object's data with the methods that use it, and **hiding** the data so that other code can only reach it through those methods.\n\nIn Python, an attribute whose name starts with two underscores is **private** to its class:\n\n```python\nclass Account:\n    def __init__(self, balance):\n        self.__balance = balance      # private\n\n    def get_balance(self):            # getter\n        return self.__balance\n\n    def deposit(self, amount):\n        if amount > 0:\n            self.__balance = self.__balance + amount\n\n    def withdraw(self, amount):\n        if 0 < amount <= self.__balance:\n            self.__balance = self.__balance - amount\n            return True\n        return False\n```\n\nCode outside the class cannot read or change `__balance` directly. It has to call `deposit` or `withdraw`.\n\n---\n\n**Why do it?**\n\n- the methods can **validate** every change, so the data is never put into an invalid state (no negative deposits, no overdrawing)\n- the class can change how it stores the data without breaking code that uses it\n- it is easier to find where a bug came from, because only the class's own methods can change the data\n\nA method that returns an attribute is a **getter**. A method that changes it is a **setter** (or a mutator). A setter is the right place for validation.\n\n---\n\n**Note.** Python does not make private attributes completely unreachable. It renames them so they are hard to reach by accident. The idea of encapsulation is what matters: other code should use the methods.",
+      "worked_example": "class Account:\n    def __init__(self, balance):\n        self.__balance = balance\n\n    def get_balance(self):\n        return self.__balance\n\n    def deposit(self, amount):\n        if amount > 0:\n            self.__balance = self.__balance + amount\n\n    def withdraw(self, amount):\n        if 0 < amount <= self.__balance:\n            self.__balance = self.__balance - amount\n            return True\n        return False\n\nstart = int(input())\namount = int(input())\naccount = Account(start)\naccount.deposit(amount)\nprint(\"After deposit: \" + str(account.get_balance()))\nif account.withdraw(500):\n    print(\"Withdrew 500\")\nelse:\n    print(\"Not enough money for 500\")\nprint(\"Balance: \" + str(account.get_balance()))",
+      "worked_example_note": "The balance is only changed inside `deposit` and `withdraw`, which check the amount first. The main program never touches `__balance` itself.",
+      "worked_example_demo_input": [
+        "100",
+        "50"
+      ]
+    },
+    {
+      "slug": "alevel-oop-3",
+      "title": "Inheritance",
+      "summary": "A child class reuses a parent class and can change or add to it.",
+      "notes": "**Inheritance** lets a new class (the **child**, or subclass) take on the attributes and methods of an existing class (the **parent**, or superclass). It is an **is-a** relationship: a Dog *is an* Animal.\n\n```python\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):                 # Dog inherits from Animal\n    def speak(self):               # overriding\n        return \"Woof\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow\"\n\nrex = Dog(\"Rex\")\nprint(rex.name)                    # inherited attribute: Rex\nprint(rex.speak())                 # Woof\n```\n\n`Dog` and `Cat` have no `__init__` of their own, so they use `Animal`'s.\n\n---\n\n**Overriding** means a child class gives its own version of a method it inherited. The child's version is used for objects of the child.\n\n**`super()`** lets a child class use its parent's code. This is how a child adds new attributes without repeating the parent's set-up:\n\n```python\nclass Puppy(Dog):\n    def __init__(self, name, age):\n        super().__init__(name)     # the parent sets up name\n        self.age = age             # new attribute only a Puppy has\n```\n\n---\n\n**Why use it?**\n\n- **reuse**: shared code is written once, in the parent\n- **less repetition**, so fewer places for mistakes\n- a change to the parent is passed to every child\n\nA class diagram shows this with an arrow from the child up to the parent.",
+      "worked_example": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow\"\n\nkind = input()\nname = input()\nif kind == \"dog\":\n    pet = Dog(name)\nelif kind == \"cat\":\n    pet = Cat(name)\nelse:\n    pet = Animal(name)\nprint(pet.name + \" says \" + pet.speak())",
+      "worked_example_note": "All three classes share `name` from `Animal`. `speak` is overridden in `Dog` and `Cat`, so the same call gives a different answer for each kind of object.",
+      "worked_example_demo_input": [
+        "dog",
+        "Rex"
+      ]
+    },
+    {
+      "slug": "alevel-oop-4",
+      "title": "Polymorphism and composition",
+      "summary": "Different objects answering the same method call, and objects that contain other objects.",
+      "notes": "**Polymorphism** means \"many forms\": objects of **different classes** can respond to the **same method call**, each in its own way. The code that calls the method does not need to know which class the object is.\n\n```python\nclass Shape:\n    def area(self):\n        raise NotImplementedError      # an abstract method\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * self.side\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n    def area(self):\n        return 3.14159 * self.radius * self.radius\n\nfor shape in [Square(3), Circle(2)]:\n    print(shape.area())                # the right area() runs each time\n```\n\n`Shape.area` raises `NotImplementedError`. It is an **abstract method**: it says every shape must have an `area`, and each child class **must provide its own version**.\n\n---\n\n**Composition** is when an object is made of other objects. It is a **has-a** relationship: a Car *has an* Engine.\n\n```python\nclass Engine:\n    def __init__(self, litres):\n        self.litres = litres\n\nclass Car:\n    def __init__(self, brand, litres):\n        self.brand = brand\n        self.engine = Engine(litres)   # a Car has an Engine\n```\n\n---\n\n**Inheritance or composition?** Ask the question in words:\n\n- \"A dog **is an** animal\": use inheritance\n- \"A car **has an** engine\": use composition\n\nDo not use inheritance just to reuse code. If the \"is-a\" sentence is wrong, use composition.",
+      "worked_example": "class Shape:\n    def area(self):\n        raise NotImplementedError\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side * self.side\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14159 * self.radius * self.radius\n\nshapes = [Square(3), Circle(2), Square(5)]\nfor shape in shapes:\n    print(round(shape.area(), 2))",
+      "worked_example_note": "The loop calls `area()` on each object without checking its class. Each object runs its own version. That is polymorphism."
+    }
+  ],
+  "quiz": [
+    {
+      "lessonSlug": "alevel-oop-1",
+      "question": "What is the difference between a class and an object?",
+      "options": [
+        "A class is a blueprint; an object is one instance made from it",
+        "A class is one instance; an object is the blueprint",
+        "They mean the same thing",
+        "An object is a kind of class attribute"
+      ],
+      "answer": "A class is a blueprint; an object is one instance made from it",
+      "explanation": "You write one class and can make many objects from it. Each object has its own attribute values."
+    },
+    {
+      "lessonSlug": "alevel-oop-1",
+      "question": "What does `self` refer to inside a method?",
+      "options": [
+        "The object the method was called on",
+        "The class itself",
+        "The parent class",
+        "A global variable"
+      ],
+      "answer": "The object the method was called on",
+      "explanation": "For `ada.grade()`, `self` is `ada`, so `self.mark` is Ada's mark."
+    },
+    {
+      "lessonSlug": "alevel-oop-1",
+      "question": "What is the job of the constructor (`__init__`)?",
+      "options": [
+        "It runs when an object is created and sets up its attributes",
+        "It deletes an object",
+        "It prints the object",
+        "It makes the class private"
+      ],
+      "answer": "It runs when an object is created and sets up its attributes",
+      "explanation": "Calling `Student(\"Ada\", 72)` runs `__init__`, which stores the name and the mark."
+    },
+    {
+      "lessonSlug": "alevel-oop-2",
+      "question": "What is encapsulation?",
+      "options": [
+        "Bundling data with the methods that use it, and hiding the data from outside code",
+        "Making one class from another",
+        "Using the same method name in different classes",
+        "Printing an object"
+      ],
+      "answer": "Bundling data with the methods that use it, and hiding the data from outside code",
+      "explanation": "Other code has to go through the class's methods, so the class controls how its data changes."
+    },
+    {
+      "lessonSlug": "alevel-oop-2",
+      "question": "Why use a setter method rather than changing an attribute directly?",
+      "options": [
+        "The setter can check that the new value is valid",
+        "Setters run faster",
+        "Attributes cannot be changed otherwise",
+        "It makes the attribute public"
+      ],
+      "answer": "The setter can check that the new value is valid",
+      "explanation": "Validation in one place stops the object ever holding an invalid value."
+    },
+    {
+      "lessonSlug": "alevel-oop-2",
+      "question": "In Python, which attribute name is treated as private to its class?",
+      "options": [
+        "__balance",
+        "balance",
+        "Balance",
+        "balance_"
+      ],
+      "answer": "__balance",
+      "explanation": "Two leading underscores mark an attribute as private. Python renames it so that outside code cannot reach it by accident."
+    },
+    {
+      "lessonSlug": "alevel-oop-3",
+      "question": "What does a child class inherit from its parent class?",
+      "options": [
+        "Its attributes and methods",
+        "Only its private data",
+        "Nothing",
+        "Only the name of its constructor"
+      ],
+      "answer": "Its attributes and methods",
+      "explanation": "The child can use everything the parent defines, and can add to it or override it."
+    },
+    {
+      "lessonSlug": "alevel-oop-3",
+      "question": "What is method overriding?",
+      "options": [
+        "A child class provides its own version of a method it inherited",
+        "Deleting a method from the parent",
+        "Calling a method twice",
+        "Making a method private"
+      ],
+      "answer": "A child class provides its own version of a method it inherited",
+      "explanation": "When the method is called on an object of the child, the child's version runs."
+    },
+    {
+      "lessonSlug": "alevel-oop-3",
+      "question": "What does `super().__init__(name)` do in a child class constructor?",
+      "options": [
+        "Runs the parent's constructor so its attributes are set up",
+        "Deletes the parent class",
+        "Creates a second child object",
+        "Makes the child private"
+      ],
+      "answer": "Runs the parent's constructor so its attributes are set up",
+      "explanation": "The child does not have to repeat the parent's set-up code. It calls it, then adds its own attributes."
+    },
+    {
+      "lessonSlug": "alevel-oop-4",
+      "question": "What is polymorphism?",
+      "options": [
+        "Objects of different classes responding to the same method call in their own way",
+        "A class with many attributes",
+        "Hiding an object's data",
+        "Making a copy of an object"
+      ],
+      "answer": "Objects of different classes responding to the same method call in their own way",
+      "explanation": "The calling code does not need to know the class. It just calls the method."
+    },
+    {
+      "lessonSlug": "alevel-oop-4",
+      "question": "A Car object that holds an Engine object as one of its attributes is an example of:",
+      "options": [
+        "Composition (a has-a relationship)",
+        "Inheritance (an is-a relationship)",
+        "Overriding",
+        "Encapsulation only"
+      ],
+      "answer": "Composition (a has-a relationship)",
+      "explanation": "A car has an engine. It is not a kind of engine, so inheritance would be wrong."
+    },
+    {
+      "lessonSlug": "alevel-oop-4",
+      "question": "Why might a parent class method raise `NotImplementedError`?",
+      "options": [
+        "To force each child class to provide its own version",
+        "To stop the program running",
+        "To make the method private",
+        "To make the code faster"
+      ],
+      "answer": "To force each child class to provide its own version",
+      "explanation": "It marks the method as abstract. Calling it on an object whose class has not overridden it is an error."
+    }
+  ],
+  "tasks": [
+    {
+      "slug": "alevel-oop-t1-01",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "A Phone class",
+      "brief": "Write a class `Phone`. Its constructor `__init__(self, brand, battery)` stores both values as attributes. It has a method `describe(self)` that returns `<brand> phone, battery <battery>%`.\n\nInput a brand, then a battery level (a whole number), one per line. Create a `Phone` and print its `describe()`.\n\nExample: `Nova` and `80` prints `Nova phone, battery 80%`.",
+      "starter": "",
+      "hints": [
+        "Store the values with `self.brand = brand` and `self.battery = battery`.",
+        "`describe` builds the text from the attributes: `self.brand + \" phone, battery \" + str(self.battery) + \"%\"`."
+      ],
+      "tests": [
+        {
+          "stdin": "Nova\n80",
+          "expect": "Nova phone, battery 80%"
+        },
+        {
+          "stdin": "Zed\n5",
+          "expect": "Zed phone, battery 5%"
+        },
+        {
+          "stdin": "Pixel\n100",
+          "expect": "Pixel phone, battery 100%"
+        },
+        {
+          "stdin": "Orbit\n0",
+          "expect": "Orbit phone, battery 0%"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t1-02",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Charge the phone",
+      "brief": "Use a class `Phone` with attributes `brand` and `battery` (a whole number from 0 to 100). Add a method `charge(self, amount)` that adds `amount` to the battery, but the battery can never go above 100.\n\nInput a brand, the starting battery, and an amount to charge (all whole numbers except the brand), one per line. Create the `Phone`, charge it, and print `Battery: <battery>`.\n\nExample: a battery of `80` charged by `15` prints `Battery: 95`. Charged by `30` it prints `Battery: 100`.",
+      "starter": "",
+      "hints": [
+        "In `charge`, add the amount, then check `if self.battery > 100:` and set it to 100.",
+        "Or use `min`: `self.battery = min(100, self.battery + amount)`."
+      ],
+      "tests": [
+        {
+          "stdin": "Nova\n80\n15",
+          "expect": "Battery: 95"
+        },
+        {
+          "stdin": "Zed\n5\n30",
+          "expect": "Battery: 35"
+        },
+        {
+          "stdin": "Pixel\n100\n1",
+          "expect": "Battery: 100"
+        },
+        {
+          "stdin": "Orbit\n0\n100",
+          "expect": "Battery: 100"
+        },
+        {
+          "stdin": "Nova\n60\n39",
+          "expect": "Battery: 99"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t1-03",
+      "lesson": 1,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "The longest book",
+      "brief": "Write a class `Book` with a constructor `__init__(self, title, pages)`.\n\nInput a whole number N (at least 1). Then input N lines, each `<title> <pages>` (the title is one word, the pages a whole number). Make one `Book` object for each line and keep them in a list.\n\nFind the book with the most pages. If two books have the same number of pages, choose the one entered first. Print `Longest: ` followed by its title.\n\nExample: `Dune 600`, `Emma 400`, `Holes 600` prints `Longest: Dune`.",
+      "starter": "",
+      "hints": [
+        "Split each line with `parts = line.split()`. The pages are `int(parts[1])`.",
+        "Start with `longest = books[0]` and replace it only when a book has strictly more pages."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nDune 600\nEmma 400\nHoles 600",
+          "expect": "Longest: Dune"
+        },
+        {
+          "stdin": "1\nMatilda 240",
+          "expect": "Longest: Matilda"
+        },
+        {
+          "stdin": "4\na 10\nb 20\nc 30\nd 25",
+          "expect": "Longest: c"
+        },
+        {
+          "stdin": "2\nx 5\ny 9",
+          "expect": "Longest: y"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t1-stretch",
+      "lesson": 1,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "Playing cards",
+      "brief": "Write a class `Card` with a constructor `__init__(self, rank, suit)` (both text). Give it:\n- a method `value(self)` that returns the card's points: a rank of `2` to `10` is worth that number, `J`, `Q` and `K` are worth 10, and `A` is worth 11\n- a method `__str__(self)` that returns `<rank> of <suit>`\n\nInput a whole number N (at least 1), then N lines, each `<rank> <suit>`. Make a `Card` for each.\n\nPrint each card using `print(card)`, in the order entered. Then print `Total: ` followed by the total points of all the cards.\n\nExample: `A Hearts` and `7 Spades` prints:\n`A of Hearts`\n`7 of Spades`\n`Total: 18`",
+      "starter": "",
+      "hints": [
+        "In `value`, check the face cards first: `if self.rank in (\"J\", \"Q\", \"K\"): return 10`, then `\"A\"`, then use `int(self.rank)`.",
+        "Keep the cards in a list. Loop to print them, then loop again (or add as you go) for the total."
+      ],
+      "tests": [
+        {
+          "stdin": "2\nA Hearts\n7 Spades",
+          "expect": "A of Hearts\n7 of Spades\nTotal: 18"
+        },
+        {
+          "stdin": "1\nK Clubs",
+          "expect": "K of Clubs\nTotal: 10"
+        },
+        {
+          "stdin": "3\n10 Diamonds\nQ Hearts\n2 Clubs",
+          "expect": "10 of Diamonds\nQ of Hearts\n2 of Clubs\nTotal: 22"
+        },
+        {
+          "stdin": "4\n5 Spades\n5 Hearts\nJ Spades\nA Clubs",
+          "expect": "5 of Spades\n5 of Hearts\nJ of Spades\nA of Clubs\nTotal: 31"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t2-01",
+      "lesson": 2,
+      "tier": 1,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "A private score",
+      "brief": "Write a class `Player` with a private attribute `__score` that starts at 0. It has two methods:\n- `add_points(self, points)` adds `points` to the score, but only if `points` is more than 0. Otherwise it prints `Points must be positive` and changes nothing.\n- `get_score(self)` returns the score.\n\nInput a whole number N (at least 1), then N amounts (whole numbers), one per line. Call `add_points` for each. At the end print `Score: <score>`.\n\nExample: the amounts `5`, `-2`, `10` prints:\n`Points must be positive`\n`Score: 15`",
+      "starter": "",
+      "hints": [
+        "Inside the class, use `self.__score`. In the main program, only use the two methods.",
+        "In `add_points`, check `if points > 0:` and add. Put the `else` branch's `print` inside the method too."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n5\n-2\n10",
+          "expect": "Points must be positive\nScore: 15"
+        },
+        {
+          "stdin": "1\n7",
+          "expect": "Score: 7"
+        },
+        {
+          "stdin": "2\n0\n0",
+          "expect": "Points must be positive\nPoints must be positive\nScore: 0"
+        },
+        {
+          "stdin": "4\n1\n2\n3\n4",
+          "expect": "Score: 10"
+        },
+        {
+          "stdin": "2\n-5\n20",
+          "expect": "Points must be positive\nScore: 20"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t2-02",
+      "lesson": 2,
+      "tier": 2,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "A safe thermostat",
+      "brief": "Write a class `Thermostat` with a private attribute `__target`, which starts at 20. It has two methods:\n- `set_target(self, value)` changes the target only if `value` is from 10 to 30 (including 10 and 30). Otherwise it prints `Target must be 10 to 30` and keeps the old target.\n- `get_target(self)` returns the target.\n\nInput a whole number N (at least 1), then N values (whole numbers), one per line. Call `set_target` for each. At the end print `Target: <target>`.\n\nExample: the values `25`, `5`, `18` prints:\n`Target must be 10 to 30`\n`Target: 18`",
+      "starter": "",
+      "hints": [
+        "The validation goes inside `set_target`, so that nothing outside the class can set an invalid value.",
+        "`if 10 <= value <= 30:` set `self.__target = value`, `else:` print the message."
+      ],
+      "tests": [
+        {
+          "stdin": "3\n25\n5\n18",
+          "expect": "Target must be 10 to 30\nTarget: 18"
+        },
+        {
+          "stdin": "1\n30",
+          "expect": "Target: 30"
+        },
+        {
+          "stdin": "2\n31\n9",
+          "expect": "Target must be 10 to 30\nTarget must be 10 to 30\nTarget: 20"
+        },
+        {
+          "stdin": "4\n10\n11\n12\n13",
+          "expect": "Target: 13"
+        },
+        {
+          "stdin": "2\n0\n100",
+          "expect": "Target must be 10 to 30\nTarget must be 10 to 30\nTarget: 20"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t2-03",
+      "lesson": 2,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "A locker with a code",
+      "brief": "Write a class `Locker`. Its constructor `__init__(self, code)` stores the code in a private attribute `__code`, and sets up a private empty list `__items`. It has two methods:\n- `add(self, code, item)` adds the item only if `code` matches. Otherwise it prints `Wrong code`.\n- `count(self)` returns how many items are inside.\n\nInput the locker's code. Then input a whole number N, then N lines, each `<code> <item>`. Call `add` for each line. At the end print `Items: <count>`.\n\nExample: the code `42` with the lines `42 book`, `7 pen`, `42 lamp` prints:\n`Wrong code`\n`Items: 2`",
+      "starter": "",
+      "hints": [
+        "Split each line with `parts = line.split()`. The code is `parts[0]` and the item is `parts[1]`.",
+        "The code is stored as text, so compare text with text: `if code == self.__code:`."
+      ],
+      "tests": [
+        {
+          "stdin": "42\n3\n42 book\n7 pen\n42 lamp",
+          "expect": "Wrong code\nItems: 2"
+        },
+        {
+          "stdin": "abc\n1\nabc cup",
+          "expect": "Items: 1"
+        },
+        {
+          "stdin": "9\n2\n1 x\n2 y",
+          "expect": "Wrong code\nWrong code\nItems: 0"
+        },
+        {
+          "stdin": "000\n4\n000 a\n000 b\n000 c\n111 d",
+          "expect": "Wrong code\nItems: 3"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t2-stretch",
+      "lesson": 2,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "An account with a history",
+      "brief": "Write a class `Account` with a private balance `__balance` (starting at 0) and a private list `__history`. It has these methods:\n- `deposit(self, amount)` adds to the balance and records the text `deposit <amount>` in the history.\n- `withdraw(self, amount)` takes `amount` off the balance and records `withdraw <amount>`, but only if there is enough money. Otherwise it records `refused <amount>` and changes nothing.\n- `get_balance(self)` returns the balance.\n- `statement(self)` returns a copy of the history list.\n\nInput a whole number N, then N commands, one per line: `deposit <amount>` or `withdraw <amount>`.\n\nAfter the commands, print each history entry on its own line, then `Balance: <balance>`.\n\nExample: `deposit 50`, `withdraw 80`, `withdraw 20` prints:\n`deposit 50`\n`refused 80`\n`withdraw 20`\n`Balance: 30`",
+      "starter": "",
+      "hints": [
+        "Return a copy of the history so outside code cannot change it: `return list(self.__history)`.",
+        "In `withdraw`, decide first: `if amount <= self.__balance:` take the money and record `withdraw`, `else:` record `refused`."
+      ],
+      "tests": [
+        {
+          "stdin": "3\ndeposit 50\nwithdraw 80\nwithdraw 20",
+          "expect": "deposit 50\nrefused 80\nwithdraw 20\nBalance: 30"
+        },
+        {
+          "stdin": "1\ndeposit 10",
+          "expect": "deposit 10\nBalance: 10"
+        },
+        {
+          "stdin": "2\nwithdraw 5\nwithdraw 5",
+          "expect": "refused 5\nrefused 5\nBalance: 0"
+        },
+        {
+          "stdin": "4\ndeposit 100\nwithdraw 30\ndeposit 5\nwithdraw 75",
+          "expect": "deposit 100\nwithdraw 30\ndeposit 5\nwithdraw 75\nBalance: 0"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t3-01",
+      "lesson": 3,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "Vehicles and bikes",
+      "brief": "Write a class `Vehicle` with a constructor `__init__(self, brand)` and a method `describe(self)` that returns `<brand> vehicle`.\n\nWrite a class `Bike`, a child of `Vehicle`, that overrides `describe` so it returns `<brand> bike`.\n\nInput a whole number N (at least 1). Then input N lines, each `vehicle <brand>` or `bike <brand>`. Make the right object for each, and print its `describe()`.\n\nExample: `vehicle Ford` and `bike Trek` prints:\n`Ford vehicle`\n`Trek bike`",
+      "starter": "",
+      "hints": [
+        "`class Bike(Vehicle):` gives `Bike` the constructor for free. You only need to write `describe` again.",
+        "Make the objects with an `if`, then call `.describe()` on each. The right version runs for each class."
+      ],
+      "tests": [
+        {
+          "stdin": "2\nvehicle Ford\nbike Trek",
+          "expect": "Ford vehicle\nTrek bike"
+        },
+        {
+          "stdin": "1\nbike Giant",
+          "expect": "Giant bike"
+        },
+        {
+          "stdin": "3\nvehicle A\nvehicle B\nbike C",
+          "expect": "A vehicle\nB vehicle\nC bike"
+        },
+        {
+          "stdin": "2\nbike X\nvehicle Y",
+          "expect": "X bike\nY vehicle"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t3-02",
+      "lesson": 3,
+      "tier": 2,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Staff and teachers",
+      "brief": "Write a class `Staff` with a constructor `__init__(self, name, salary)` and a method `pay(self)` that returns the salary.\n\nWrite a class `Teacher`, a child of `Staff`. It adds an attribute `allowance` (set by its constructor, which calls the parent's) and overrides `pay` so it returns the salary plus the allowance.\n\nInput a whole number N (at least 1). Then input N lines, each `staff <name> <salary>` or `teacher <name> <salary> <allowance>`. Print `<name>: <pay>` for each person.\n\nExample: `staff Ann 2000` and `teacher Bo 3000 500` prints:\n`Ann: 2000`\n`Bo: 3500`",
+      "starter": "",
+      "hints": [
+        "In `Teacher.__init__`, call `super().__init__(name, salary)` first, then set `self.allowance = allowance`.",
+        "`Teacher.pay` can reuse the parent: `return super().pay() + self.allowance`."
+      ],
+      "tests": [
+        {
+          "stdin": "2\nstaff Ann 2000\nteacher Bo 3000 500",
+          "expect": "Ann: 2000\nBo: 3500"
+        },
+        {
+          "stdin": "1\nteacher Cy 100 0",
+          "expect": "Cy: 100"
+        },
+        {
+          "stdin": "3\nstaff A 1\nstaff B 2\nteacher C 3 4",
+          "expect": "A: 1\nB: 2\nC: 7"
+        },
+        {
+          "stdin": "2\nteacher D 2500 250\nstaff E 1800",
+          "expect": "D: 2750\nE: 1800"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t3-03",
+      "lesson": 3,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Rectangles and squares",
+      "brief": "Write a class `Rectangle` with a constructor `__init__(self, width, height)` and a method `perimeter(self)` that returns `2 * (width + height)`.\n\nWrite a class `Square`, a child of `Rectangle`. Its constructor takes only `side`, and calls the parent constructor with `side` as both the width and the height.\n\nInput a whole number N (at least 1). Then input N lines, each `rectangle <width> <height>` or `square <side>`. Print the perimeter of each shape, one per line.\n\nExample: `rectangle 3 4` and `square 5` prints:\n`14`\n`20`",
+      "starter": "",
+      "hints": [
+        "`class Square(Rectangle):` then `def __init__(self, side): super().__init__(side, side)`.",
+        "`Square` does not need its own `perimeter`. It inherits the parent's."
+      ],
+      "tests": [
+        {
+          "stdin": "2\nrectangle 3 4\nsquare 5",
+          "expect": "14\n20"
+        },
+        {
+          "stdin": "1\nsquare 1",
+          "expect": "4"
+        },
+        {
+          "stdin": "3\nrectangle 1 1\nrectangle 10 20\nsquare 3",
+          "expect": "4\n60\n12"
+        },
+        {
+          "stdin": "2\nsquare 7\nrectangle 2 9",
+          "expect": "28\n22"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t3-stretch",
+      "lesson": 3,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "Three levels of inheritance",
+      "brief": "Write three classes in a chain:\n- `Person`, with a constructor `__init__(self, name)` and a method `describe(self)` that returns `<name>`.\n- `Employee`, a child of `Person`, with a constructor `__init__(self, name, job)`. Its `describe` returns the parent's text followed by `, <job>`.\n- `Manager`, a child of `Employee`, with a constructor `__init__(self, name, job, team)`. Its `describe` returns the parent's text followed by `, manages <team> people`.\n\nEach class must use `super()` to reuse its parent's code.\n\nInput a whole number N (at least 1). Then input N lines. The first word says the kind: `person <name>`, `employee <name> <job>` or `manager <name> <job> <team>` (team is a whole number). Print each object's `describe()`.\n\nExample: `manager Cy head 6` prints `Cy, head, manages 6 people`.",
+      "starter": "",
+      "hints": [
+        "Each `__init__` calls its parent's: `Employee` calls `super().__init__(name)`, and `Manager` calls `super().__init__(name, job)`.",
+        "Each `describe` builds on the parent's: `return super().describe() + \", \" + self.job`."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nperson Ann\nemployee Bo cook\nmanager Cy head 6",
+          "expect": "Ann\nBo, cook\nCy, head, manages 6 people"
+        },
+        {
+          "stdin": "1\nmanager Di lead 12",
+          "expect": "Di, lead, manages 12 people"
+        },
+        {
+          "stdin": "2\nemployee Ed clerk\nperson Flo",
+          "expect": "Ed, clerk\nFlo"
+        },
+        {
+          "stdin": "2\nmanager Gus chef 3\nperson Hal",
+          "expect": "Gus, chef, manages 3 people\nHal"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t4-01",
+      "lesson": 4,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Payment fees",
+      "brief": "Write a class `Payment` with a method `fee(self, amount)` that returns 0.\n\nWrite two child classes:\n- `Cash`, which uses the parent's `fee` (no fee).\n- `Card`, which overrides `fee` to return 2% of the amount.\n\nInput a whole number N (at least 1). Then input N lines, each `cash <amount>` or `card <amount>` (a whole number of pounds). Print `Fee: ` followed by the fee for each, with 2 decimal places.\n\nExample: `cash 100` and `card 150` prints:\n`Fee: 0.00`\n`Fee: 3.00`",
+      "starter": "",
+      "hints": [
+        "Make the right object for each line, then call `payment.fee(amount)` on it. The calling code does not care which class it is.",
+        "Print with `f\"Fee: {payment.fee(amount):.2f}\"`. A fee of 0 prints as `0.00`."
+      ],
+      "tests": [
+        {
+          "stdin": "2\ncash 100\ncard 150",
+          "expect": "Fee: 0.00\nFee: 3.00"
+        },
+        {
+          "stdin": "1\ncard 10",
+          "expect": "Fee: 0.20"
+        },
+        {
+          "stdin": "3\ncard 50\ncash 5\ncard 999",
+          "expect": "Fee: 1.00\nFee: 0.00\nFee: 19.98"
+        },
+        {
+          "stdin": "2\ncash 0\ncard 1",
+          "expect": "Fee: 0.00\nFee: 0.02"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t4-02",
+      "lesson": 4,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "A garage of cars",
+      "brief": "Use composition: one object holds other objects.\n\nWrite a class `Engine` with a constructor `__init__(self, litres)`. Write a class `Car` with a constructor `__init__(self, brand, litres)` that stores the brand and creates its own `Engine` object. `Car` has a method `describe(self)` that returns `<brand> with a <litres> litre engine`.\n\nWrite a class `Garage` that keeps a list of cars and has methods `add(self, car)` and `report(self)`, which returns the list of descriptions in the order added.\n\nInput a whole number N (at least 1), then N lines, each `<brand> <litres>`. Add a `Car` for each to one `Garage`.\n\nPrint `Cars: <N>`, then each description on its own line.\n\nExample: `Ford 1.6` and `Mini 1.2` prints:\n`Cars: 2`\n`Ford with a 1.6 litre engine`\n`Mini with a 1.2 litre engine`",
+      "starter": "",
+      "hints": [
+        "The litres can be kept as the text that was typed in. Keep the engine's value with `self.engine = Engine(litres)`, and describe the car with `self.engine.litres`.",
+        "`Garage` has a list `self.cars`. `report` builds a list of `car.describe()` for each car."
+      ],
+      "tests": [
+        {
+          "stdin": "2\nFord 1.6\nMini 1.2",
+          "expect": "Cars: 2\nFord with a 1.6 litre engine\nMini with a 1.2 litre engine"
+        },
+        {
+          "stdin": "1\nTesla 0",
+          "expect": "Cars: 1\nTesla with a 0 litre engine"
+        },
+        {
+          "stdin": "3\nA 2.0\nB 1.4\nC 3.0",
+          "expect": "Cars: 3\nA with a 2.0 litre engine\nB with a 1.4 litre engine\nC with a 3.0 litre engine"
+        },
+        {
+          "stdin": "2\nFiat 1.0\nVW 1.5",
+          "expect": "Cars: 2\nFiat with a 1.0 litre engine\nVW with a 1.5 litre engine"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t4-03",
+      "lesson": 4,
+      "tier": 3,
+      "difficulty": 4,
+      "xp": 25,
+      "title": "An abstract shape",
+      "brief": "Write a class `Shape` whose method `area(self)` raises `NotImplementedError`. It marks the method as one that every child class must provide.\n\nWrite two child classes:\n- `Rectangle`, with a constructor `__init__(self, width, height)`. Its `area` returns `width * height`.\n- `Triangle`, with a constructor `__init__(self, base, height)`. Its `area` returns `base * height / 2`.\n\nInput a whole number N (at least 1). Then input N lines: `rectangle <w> <h>`, `triangle <b> <h>` or `shape` (a plain `Shape` object).\n\nFor each line, print `Area: ` and the area. If the call raises `NotImplementedError`, print `Not implemented` instead. Use `try` and `except`.\n\nExample: `rectangle 3 4`, `shape`, `triangle 4 5` prints:\n`Area: 12`\n`Not implemented`\n`Area: 10.0`",
+      "starter": "",
+      "hints": [
+        "Make the object for each line, then use `try: print(\"Area: \" + str(shape.area()))` with `except NotImplementedError: print(\"Not implemented\")`.",
+        "The triangle's area uses `/`, so it is a decimal, for example `10.0`."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nrectangle 3 4\nshape\ntriangle 4 5",
+          "expect": "Area: 12\nNot implemented\nArea: 10.0"
+        },
+        {
+          "stdin": "1\nshape",
+          "expect": "Not implemented"
+        },
+        {
+          "stdin": "2\ntriangle 3 3\nrectangle 1 1",
+          "expect": "Area: 4.5\nArea: 1"
+        },
+        {
+          "stdin": "4\nrectangle 2 2\ntriangle 2 2\nshape\nshape",
+          "expect": "Area: 4\nArea: 2.0\nNot implemented\nNot implemented"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-oop-t4-stretch",
+      "lesson": 4,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "A library with loan periods",
+      "brief": "Combine inheritance and composition.\n\nWrite a class `Item` with a constructor `__init__(self, title)` and a method `loan_days(self)` that returns 14. Write two children: `Book` (uses the parent's 14 days) and `DVD` (overrides `loan_days` to return 7).\n\nWrite a class `Member` that holds a list of items (composition). It has `borrow(self, item)` and `total_days(self)`, which returns the total of every item's `loan_days()`.\n\nInput a whole number N (at least 1). Then input N lines, each `book <title>` or `dvd <title>`. The member borrows each one.\n\nPrint `Items: <N>` and then `Total loan days: <total>`.\n\nExample: `book Dune`, `dvd Alien`, `book Emma` prints:\n`Items: 3`\n`Total loan days: 35`",
+      "starter": "",
+      "hints": [
+        "`Member.total_days` loops over its list and adds `item.loan_days()`. It does not need to know whether each item is a `Book` or a `DVD`.",
+        "`class DVD(Item):` and write only `loan_days` again, returning 7."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nbook Dune\ndvd Alien\nbook Emma",
+          "expect": "Items: 3\nTotal loan days: 35"
+        },
+        {
+          "stdin": "1\ndvd Jaws",
+          "expect": "Items: 1\nTotal loan days: 7"
+        },
+        {
+          "stdin": "2\nbook A\nbook B",
+          "expect": "Items: 2\nTotal loan days: 28"
+        },
+        {
+          "stdin": "4\ndvd A\ndvd B\ndvd C\nbook D",
+          "expect": "Items: 4\nTotal loan days: 35"
+        }
+      ]
+    }
+  ],
   "homeworkTasks": [
     {
       "slug": "alevel-oop-hw-01",
@@ -346,6 +1065,7 @@
   "practiceTasks": [
     {
       "slug": "alevel-oop-p-01",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -377,6 +1097,7 @@
     },
     {
       "slug": "alevel-oop-p-02",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -408,6 +1129,7 @@
     },
     {
       "slug": "alevel-oop-p-03",
+      "lesson": 1,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -439,6 +1161,7 @@
     },
     {
       "slug": "alevel-oop-p-04",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -470,6 +1193,7 @@
     },
     {
       "slug": "alevel-oop-p-05",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -501,6 +1225,7 @@
     },
     {
       "slug": "alevel-oop-p-06",
+      "lesson": 2,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -536,6 +1261,7 @@
     },
     {
       "slug": "alevel-oop-p-07",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -567,6 +1293,7 @@
     },
     {
       "slug": "alevel-oop-p-08",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -598,6 +1325,7 @@
     },
     {
       "slug": "alevel-oop-p-09",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -629,6 +1357,7 @@
     },
     {
       "slug": "alevel-oop-p-10",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -660,6 +1389,7 @@
     },
     {
       "slug": "alevel-oop-p-11",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -691,6 +1421,7 @@
     },
     {
       "slug": "alevel-oop-p-12",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -722,6 +1453,7 @@
     },
     {
       "slug": "alevel-oop-p-13",
+      "lesson": 4,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -753,6 +1485,7 @@
     },
     {
       "slug": "alevel-oop-p-14",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -788,6 +1521,7 @@
     },
     {
       "slug": "alevel-oop-p-15",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -819,6 +1553,7 @@
     },
     {
       "slug": "alevel-oop-p-16",
+      "lesson": 1,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -850,6 +1585,7 @@
     },
     {
       "slug": "alevel-oop-p-s1",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -882,6 +1618,7 @@
     },
     {
       "slug": "alevel-oop-p-s2",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -914,6 +1651,7 @@
     },
     {
       "slug": "alevel-oop-p-s3",
+      "lesson": 2,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,

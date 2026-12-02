@@ -1,9 +1,843 @@
 {
   "track": "alevel",
   "topic": "algorithms",
-  "lessons": [],
-  "quiz": [],
-  "tasks": [],
+  "lessons": [
+    {
+      "slug": "alevel-algorithms-1",
+      "title": "Measuring efficiency",
+      "summary": "Big O notation: how the work an algorithm does grows as the input grows.",
+      "notes": "Two algorithms can both give the right answer and still be very different. One finishes instantly. The other takes years once the input is big enough. **Efficiency** is how much **time** (steps) and **memory** an algorithm needs.\n\nWe do not measure seconds, because that depends on the computer. We count **steps** and ask how the number of steps **grows** as the input size, **n**, gets bigger. **Big O notation** describes this growth.\n\n| Big O | Name | Example |\n|---|---|---|\n| O(1) | constant | reading `items[3]` |\n| O(log n) | logarithmic | binary search |\n| O(n) | linear | linear search, one loop over the data |\n| O(n log n) | linearithmic | merge sort |\n| O(n²) | polynomial (quadratic) | a loop inside a loop, bubble sort |\n| O(2^n) | exponential | trying every subset |\n\n---\n\n**How to read Big O**\n\n- it shows the **shape of the growth**, not the exact number of steps\n- drop **constants** and smaller terms: 3n + 20 is O(n), and n² + n is O(n²)\n- it normally describes the **worst case**, the input that makes the algorithm do the most work\n\n```python\nfor i in range(n):          # n steps\n    for j in range(n):      # n steps each time\n        print(i, j)         # n x n steps in total: O(n²)\n```\n\n---\n\n**Halving gives log n.** If every step throws away half of what is left, 1000 items take about 10 steps and a million items take about 20. This is why a binary search is so fast.\n\n**Constants do matter for small n.** An algorithm that takes 50n steps is slower than one that takes n² steps when n is 10. Big O only tells you which one wins once n gets **large enough**.\n\n**Space complexity** is the same idea for memory: how much extra storage the algorithm needs as n grows.",
+      "worked_example": "n = int(input())\n\nlinear = 0\nfor i in range(n):\n    linear = linear + 1\n\nquadratic = 0\nfor i in range(n):\n    for j in range(n):\n        quadratic = quadratic + 1\n\nhalvings = 0\nleft = n\nwhile left > 1:\n    left = left // 2\n    halvings = halvings + 1\n\nprint(\"n =\", n)\nprint(\"one loop:\", linear, \"steps\")\nprint(\"loop inside a loop:\", quadratic, \"steps\")\nprint(\"halving:\", halvings, \"steps\")",
+      "worked_example_note": "The counters show the growth. For n = 16 the single loop takes 16 steps, the nested loops take 256 and halving takes only 4. Try a bigger n and watch how far apart they get.",
+      "worked_example_demo_input": [
+        "16"
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-2",
+      "title": "Searching",
+      "summary": "Linear search and binary search, and why binary search needs sorted data.",
+      "notes": "**Searching** means finding out whether an item is in a collection and, usually, where.\n\n**Linear search** checks each item in turn from the start until it finds the target or reaches the end.\n\n```python\ndef linear_search(items, target):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n    return -1\n```\n\n- works on **any** list, sorted or not\n- worst case: the target is last or missing, so n checks: **O(n)**\n\n---\n\n**Binary search** only works on a list that is **already sorted**. It looks at the middle item and throws away the half that cannot hold the target.\n\n```python\ndef binary_search(items, target):\n    low = 0\n    high = len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            low = mid + 1          # target is in the right half\n        else:\n            high = mid - 1         # target is in the left half\n    return -1\n```\n\nEach check halves the search area, so the worst case is **O(log n)**. A list of 1000 items needs at most about 10 checks. Doubling the list adds only **one** more check.\n\n---\n\n**Choosing between them**\n\n- **sorted list**: binary search is far faster\n- **unsorted list**: use linear search, or sort first. Sorting costs more than one linear search, so it only pays off if you will search many times\n- a binary search can also be used to find **where an item belongs**: when the loop ends, `low` is the position where the target would be inserted\n\nCommon mistakes: forgetting `+ 1` or `- 1` when moving `low` and `high` (the loop then never ends), and using `<` instead of `<=` in the loop condition (the last item is never checked).",
+      "worked_example": "numbers = list(map(int, input().split()))\ntarget = int(input())\n\nlow = 0\nhigh = len(numbers) - 1\nchecks = 0\nfound = -1\nwhile low <= high:\n    mid = (low + high) // 2\n    checks = checks + 1\n    print(\"Checking position\", mid, \"which holds\", numbers[mid])\n    if numbers[mid] == target:\n        found = mid\n        break\n    elif numbers[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1\n\nif found == -1:\n    print(target, \"is not in the list\")\nelse:\n    print(\"Found at position\", found, \"after\", checks, \"checks\")",
+      "worked_example_note": "Every line starting `Checking` is one comparison. The target 33 was found after only 2 checks in a list of 7, because each check throws away half of what is left.",
+      "worked_example_demo_input": [
+        "3 8 12 20 27 33 41",
+        "33"
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-3",
+      "title": "Sorting",
+      "summary": "Bubble, insertion, merge and quick sort, and how they compare.",
+      "notes": "**Sorting** puts items into order. Four algorithms to know:\n\n**Bubble sort.** Go through the list comparing neighbours and swapping any pair in the wrong order. Repeat the passes until a pass makes **no swaps**.\n\n```python\ndef bubble_sort(items):\n    swapped = True\n    while swapped:\n        swapped = False\n        for i in range(len(items) - 1):\n            if items[i] > items[i + 1]:\n                items[i], items[i + 1] = items[i + 1], items[i]\n                swapped = True\n```\n\n- simple, but **O(n²)**. With the `swapped` flag, a list that is already sorted takes one pass: O(n)\n\n**Insertion sort.** Take each item in turn and **insert** it into the right place in the sorted part on its left, shifting larger items up one place. **O(n²)**, but fast on lists that are nearly sorted, and it sorts **in place** (no extra list).\n\n---\n\n**Merge sort.** A **divide and conquer** algorithm. Split the list in half, sort each half (by the same method, recursively), then **merge** the two sorted halves into one.\n\n- **O(n log n)** in every case\n- needs **extra memory** for the merged lists\n\n**Quick sort.** Choose a **pivot**. Put everything smaller than the pivot on its left and everything else on its right (the **partition** step), then sort each side the same way.\n\n- **O(n log n)** on average, but **O(n²)** in the worst case (for example when the pivot is always the smallest item)\n- sorts in place, so it uses little extra memory\n\n---\n\n**Stable sorts.** A sort is **stable** if items with equal keys stay in the order they started in. This matters when sorting records, for example by mark and then by name. Insertion sort and merge sort are stable when written carefully.\n\n**Which one?** Small or nearly sorted list: insertion sort. Large list where time matters: merge or quick sort. Memory is tight: quick sort. You need a guaranteed time: merge sort.",
+      "worked_example": "items = list(map(int, input().split()))\nprint(\"Start: \", items)\n\npass_number = 0\nswapped = True\nwhile swapped:\n    swapped = False\n    pass_number = pass_number + 1\n    for i in range(len(items) - 1):\n        if items[i] > items[i + 1]:\n            items[i], items[i + 1] = items[i + 1], items[i]\n            swapped = True\n    print(\"Pass\", pass_number, \":\", items)\n\nprint(\"Sorted:\", items)",
+      "worked_example_note": "After pass 1 the biggest item has 'bubbled' to the end. The last pass makes no swaps, which is how the algorithm knows it is finished.",
+      "worked_example_demo_input": [
+        "5 1 4 2 8"
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-4",
+      "title": "Graph algorithms",
+      "summary": "Breadth-first and depth-first search, Dijkstra's algorithm and A*.",
+      "notes": "A **graph** is a set of **nodes** (vertices) joined by **edges**. Edges can have a **weight** (a distance or cost). Graphs model maps, networks and social connections.\n\nA **traversal** visits every node that can be reached from a start node.\n\n**Breadth-first search (BFS)** visits the start, then everything one edge away, then everything two edges away, and so on. It uses a **queue**.\n\n```python\ndef bfs(graph, start):\n    visited = {start}\n    queue = [start]\n    while queue:\n        node = queue.pop(0)             # take from the front\n        print(node)\n        for neighbour in graph[node]:\n            if neighbour not in visited:\n                visited.add(neighbour)\n                queue.append(neighbour)  # join the back\n```\n\nBFS finds the route with the **fewest edges**.\n\n**Depth-first search (DFS)** goes as far as it can along one path, then **backtracks**. It uses a **stack** (or recursion, which uses the call stack).\n\n```python\ndef dfs(graph, node, visited):\n    visited.add(node)\n    print(node)\n    for neighbour in graph[node]:\n        if neighbour not in visited:\n            dfs(graph, neighbour, visited)\n```\n\n---\n\n**Dijkstra's algorithm** finds the **shortest weighted route** from a start node to every other node. The weights must **not be negative**.\n\n1. give the start node distance 0 and every other node distance infinity\n2. pick the unvisited node with the **smallest** distance and mark it visited\n3. for each neighbour, check if going through this node gives a shorter distance. If so, update it\n4. repeat from step 2 until every node is visited\n\n**A\\* (A star)** is Dijkstra with a **heuristic**: an estimate of the distance still to go (for example, the straight-line distance to the goal). It picks the node with the smallest *(distance so far + estimate)*, so it heads towards the goal and usually checks far fewer nodes.\n\n---\n\nRemember which structure goes with which: **BFS = queue, DFS = stack, Dijkstra = a priority queue** (or a search for the smallest unvisited distance).",
+      "worked_example": "first = input().split()\nn = int(first[0])\nm = int(first[1])\ngraph = {}\nfor node in range(n):\n    graph[node] = []\nfor i in range(m):\n    a, b = input().split()\n    graph[int(a)].append(int(b))\n    graph[int(b)].append(int(a))\nstart = int(input())\n\ndistance = {start: 0}\nqueue = [start]\norder = []\nwhile queue:\n    node = queue.pop(0)\n    order.append(node)\n    for neighbour in sorted(graph[node]):\n        if neighbour not in distance:\n            distance[neighbour] = distance[node] + 1\n            queue.append(neighbour)\n\nprint(\"Visited in order:\", order)\nfor node in order:\n    print(\"Node\", node, \"is\", distance[node], \"edges from the start\")",
+      "worked_example_note": "The queue makes the search spread out in rings. A node is added with a distance one more than the node that found it, so every distance printed is the fewest edges from the start.",
+      "worked_example_demo_input": [
+        "5 5",
+        "0 1",
+        "1 2",
+        "0 3",
+        "3 2",
+        "2 4",
+        "0"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "lessonSlug": "alevel-algorithms-1",
+      "question": "What does Big O notation describe?",
+      "options": [
+        "How the steps an algorithm needs grow as the input gets bigger",
+        "The exact time in seconds an algorithm takes",
+        "How many lines of code the algorithm has",
+        "Whether the algorithm gives the right answer"
+      ],
+      "answer": "How the steps an algorithm needs grow as the input gets bigger",
+      "explanation": "Big O ignores the speed of the computer and the exact step count. It shows the shape of the growth."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-1",
+      "question": "Which of these grows the slowest as n gets large?",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(n²)",
+        "O(2^n)"
+      ],
+      "answer": "O(log n)",
+      "explanation": "Logarithmic growth is very slow. Doubling n adds only one more step."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-1",
+      "question": "A loop that runs n times, with another loop of n steps inside it, has time complexity:",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(2n)",
+        "O(log n)"
+      ],
+      "answer": "O(n²)",
+      "explanation": "The inner loop does n steps for each of the n steps of the outer loop, so n × n."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-2",
+      "question": "What must be true of a list before you can use a binary search on it?",
+      "options": [
+        "It must already be sorted",
+        "It must contain only numbers",
+        "It must have an even number of items",
+        "It must have no repeated items"
+      ],
+      "answer": "It must already be sorted",
+      "explanation": "A binary search throws away half the list by comparing with the middle item. That only works when the list is in order."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-2",
+      "question": "About how many checks does a binary search need, at most, for a sorted list of 1000 items?",
+      "options": [
+        "10",
+        "100",
+        "500",
+        "1000"
+      ],
+      "answer": "10",
+      "explanation": "Each check halves the list. 1000 halved ten times is about 1, so 10 checks."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-2",
+      "question": "What is the worst case time complexity of a linear search?",
+      "options": [
+        "O(n)",
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "answer": "O(n)",
+      "explanation": "In the worst case the target is last or missing, so every one of the n items is checked."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-3",
+      "question": "Which sorting algorithm splits the list in half, sorts each half, then merges them?",
+      "options": [
+        "Merge sort",
+        "Bubble sort",
+        "Insertion sort",
+        "Linear sort"
+      ],
+      "answer": "Merge sort",
+      "explanation": "Merge sort is divide and conquer: split, sort each half, merge."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-3",
+      "question": "What is the worst case time complexity of bubble sort?",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(n log n)",
+        "O(log n)"
+      ],
+      "answer": "O(n²)",
+      "explanation": "Each pass is up to n steps and up to n passes may be needed."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-3",
+      "question": "Which is a disadvantage of merge sort compared with bubble sort?",
+      "options": [
+        "It needs extra memory for the merged lists",
+        "It is slower on large lists",
+        "It only works on lists that are already sorted",
+        "It cannot sort numbers"
+      ],
+      "answer": "It needs extra memory for the merged lists",
+      "explanation": "Bubble sort works in place. Merge sort creates new lists as it merges, in return for its O(n log n) speed."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-4",
+      "question": "Which data structure does a breadth-first search use to hold the nodes still to be visited?",
+      "options": [
+        "A queue",
+        "A stack",
+        "A binary tree",
+        "A hash table"
+      ],
+      "answer": "A queue",
+      "explanation": "A queue is first in, first out, so nodes are visited in rings: closest first."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-4",
+      "question": "What does Dijkstra's algorithm find?",
+      "options": [
+        "The shortest weighted route from a start node to the other nodes",
+        "The route that visits every node",
+        "Whether a graph contains a cycle",
+        "The deepest node in a tree"
+      ],
+      "answer": "The shortest weighted route from a start node to the other nodes",
+      "explanation": "It works when the weights are not negative. A breadth-first search only counts edges and ignores weights."
+    },
+    {
+      "lessonSlug": "alevel-algorithms-4",
+      "question": "What makes A* different from Dijkstra's algorithm?",
+      "options": [
+        "It uses a heuristic estimate of the distance still to go",
+        "It works on graphs with no edges",
+        "It uses a queue instead of a stack",
+        "It visits nodes in random order"
+      ],
+      "answer": "It uses a heuristic estimate of the distance still to go",
+      "explanation": "The estimate steers the search towards the goal, so it usually looks at fewer nodes."
+    }
+  ],
+  "tasks": [
+    {
+      "slug": "alevel-algorithms-t1-01",
+      "lesson": 1,
+      "tier": 1,
+      "difficulty": 1,
+      "xp": 10,
+      "title": "How many halvings?",
+      "brief": "Input a whole number N (at least 1).\n\nCount how many times you can halve it, using whole-number division (`//`), before it reaches 1. Print that count.\n\nExample: `16` halves to 8, 4, 2, 1. That is 4 halvings, so it prints `4`. `10` goes 5, 2, 1, so it prints `3`.",
+      "starter": "",
+      "hints": [
+        "Start a counter at 0. While the number is more than 1, halve it with `n = n // 2` and add 1 to the counter.",
+        "If N is already 1, the loop never runs and the answer is 0."
+      ],
+      "tests": [
+        {
+          "stdin": "16",
+          "expect": "4"
+        },
+        {
+          "stdin": "10",
+          "expect": "3"
+        },
+        {
+          "stdin": "1",
+          "expect": "0"
+        },
+        {
+          "stdin": "1000",
+          "expect": "9"
+        },
+        {
+          "stdin": "2",
+          "expect": "1"
+        },
+        {
+          "stdin": "7",
+          "expect": "2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t1-02",
+      "lesson": 1,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Which is quicker?",
+      "brief": "Algorithm A takes n × n steps. Algorithm B takes 50 × n steps.\n\nInput a whole number n (at least 1). Print `A` if A takes fewer steps, `B` if B takes fewer steps, or `Same` if they take the same number.\n\nExample: n = 10 gives A 100 steps and B 500 steps, so it prints `A`. For n = 100, A takes 10000 and B takes 5000, so it prints `B`.",
+      "starter": "",
+      "hints": [
+        "Work out both step counts first: `a = n * n` and `b = 50 * n`.",
+        "Compare them with `if a < b:`, `elif b < a:` and `else:`."
+      ],
+      "tests": [
+        {
+          "stdin": "10",
+          "expect": "A"
+        },
+        {
+          "stdin": "100",
+          "expect": "B"
+        },
+        {
+          "stdin": "50",
+          "expect": "Same"
+        },
+        {
+          "stdin": "1",
+          "expect": "A"
+        },
+        {
+          "stdin": "49",
+          "expect": "A"
+        },
+        {
+          "stdin": "51",
+          "expect": "B"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t1-03",
+      "lesson": 1,
+      "tier": 3,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Checking for a repeat",
+      "brief": "Input some whole numbers on one line, separated by spaces.\n\nCheck for a repeated number with two loops. Compare item `i` with every later item `j` (so `j` starts at `i + 1`). Count every comparison. Stop as soon as you find two equal numbers.\n\nPrint `Comparisons: ` and the count. On the next line print `Duplicate found` or `No duplicates`.\n\nExample: `4 9 4 7` compares 4 with 9, then 4 with 4. That is 2 comparisons, so it prints:\n`Comparisons: 2`\n`Duplicate found`",
+      "starter": "",
+      "hints": [
+        "Put the two loops in a function so that `return` can stop both of them at once.",
+        "Add 1 to the counter just before each `if items[i] == items[j]:` check."
+      ],
+      "tests": [
+        {
+          "stdin": "4 9 4 7",
+          "expect": "Comparisons: 2\nDuplicate found"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "Comparisons: 3\nNo duplicates"
+        },
+        {
+          "stdin": "5 5",
+          "expect": "Comparisons: 1\nDuplicate found"
+        },
+        {
+          "stdin": "8",
+          "expect": "Comparisons: 0\nNo duplicates"
+        },
+        {
+          "stdin": "1 2 3 4 5 6 1",
+          "expect": "Comparisons: 6\nDuplicate found"
+        },
+        {
+          "stdin": "9 8 7 6 5 4 3 2 1",
+          "expect": "Comparisons: 36\nNo duplicates"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t1-stretch",
+      "lesson": 1,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "When the quadratic loses",
+      "brief": "Algorithm 1 takes n × n steps (it is O(n²)). Algorithm 2 takes a × n + b steps (it is O(n)).\n\nInput `a`, then `b` (whole numbers, `a` at least 1 and `b` at least 0), one per line.\n\nFind the smallest n, starting from 1, where Algorithm 1 takes **more** steps than Algorithm 2. Print that n.\n\nThis shows that O(n²) is slower for large enough n, even when the constants make it faster for small n.\n\nExample: `a = 2` and `b = 3`. At n = 3 both take 9 steps. At n = 4, Algorithm 1 takes 16 and Algorithm 2 takes 11. It prints `4`.",
+      "starter": "",
+      "hints": [
+        "Start with `n = 1` and use a `while` loop that adds 1 to n until `n * n > a * n + b`.",
+        "At n = 3 in the example the two are equal, which does not count as 'more'."
+      ],
+      "tests": [
+        {
+          "stdin": "2\n3",
+          "expect": "4"
+        },
+        {
+          "stdin": "10\n0",
+          "expect": "11"
+        },
+        {
+          "stdin": "1\n0",
+          "expect": "2"
+        },
+        {
+          "stdin": "50\n1000",
+          "expect": "66"
+        },
+        {
+          "stdin": "5\n100",
+          "expect": "13"
+        },
+        {
+          "stdin": "3\n7",
+          "expect": "5"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t2-01",
+      "lesson": 2,
+      "tier": 1,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Every place it appears",
+      "brief": "A linear search can find every match, not just the first.\n\nInput some whole numbers on one line, separated by spaces. Then input a target number on the next line.\n\nUse a linear search to find every position (counting from 0) where the target appears. Print the positions on one line, separated by spaces, in order. If the target is not in the list, print `Not found`.\n\nExample: `4 8 4 1 4` and a target of `4` prints `0 2 4`.",
+      "starter": "",
+      "hints": [
+        "Loop through every index with `for i in range(len(items)):` and do not stop at the first match.",
+        "Keep the matches in a list. If the list is empty at the end, print `Not found`."
+      ],
+      "tests": [
+        {
+          "stdin": "4 8 4 1 4\n4",
+          "expect": "0 2 4"
+        },
+        {
+          "stdin": "1 2 3\n9",
+          "expect": "Not found"
+        },
+        {
+          "stdin": "7\n7",
+          "expect": "0"
+        },
+        {
+          "stdin": "5 5 5 5\n5",
+          "expect": "0 1 2 3"
+        },
+        {
+          "stdin": "10 20 30 20\n20",
+          "expect": "1 3"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t2-02",
+      "lesson": 2,
+      "tier": 2,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "Searching a word list",
+      "brief": "Input some words on one line, separated by spaces. The words are already in alphabetical order. Then input a word to find on the next line.\n\nUse a binary search (with a loop) to find the word. Print its position, counting from 0. If the word is not in the list, print `Not found`.\n\nPython can compare words with `<` and `>`, using alphabetical order.\n\nExample: `apple banana cherry grape lemon` and `grape` prints `3`.",
+      "starter": "",
+      "hints": [
+        "Keep `low` and `high` as positions. Check `words[mid]` and move `low` up or `high` down, as in the lesson.",
+        "The comparison `words[mid] < target` is true when the middle word comes earlier in the alphabet."
+      ],
+      "tests": [
+        {
+          "stdin": "apple banana cherry grape lemon\ngrape",
+          "expect": "3"
+        },
+        {
+          "stdin": "apple banana cherry grape lemon\napple",
+          "expect": "0"
+        },
+        {
+          "stdin": "apple banana cherry grape lemon\nlemon",
+          "expect": "4"
+        },
+        {
+          "stdin": "apple banana cherry grape lemon\nfig",
+          "expect": "Not found"
+        },
+        {
+          "stdin": "kiwi\nkiwi",
+          "expect": "0"
+        },
+        {
+          "stdin": "ant bee cat dog eel fox\ncow",
+          "expect": "Not found"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t2-03",
+      "lesson": 2,
+      "tier": 3,
+      "difficulty": 4,
+      "xp": 25,
+      "title": "Where does it belong?",
+      "brief": "A binary search can find where a new item should be inserted so a sorted list stays sorted.\n\nInput some whole numbers on one line, already sorted from smallest to largest (the same number can appear more than once). Then input a number.\n\nUse a binary search to print the position (counting from 0) where the number should be inserted. If the number is already in the list, print the position of its **first** copy.\n\nExample: `1 3 3 5 9` and `3` prints `1`. With `4` it prints `3`. With `10` it prints `5`.",
+      "starter": "",
+      "hints": [
+        "Use `low = 0` and `high = len(items)`. While `low < high`, find `mid`. If `items[mid] < target`, move `low = mid + 1`. Otherwise move `high = mid`.",
+        "When the loop ends, `low` is the answer. Equal items are never skipped, so you land on the first copy."
+      ],
+      "tests": [
+        {
+          "stdin": "1 3 3 5 9\n3",
+          "expect": "1"
+        },
+        {
+          "stdin": "1 3 3 5 9\n4",
+          "expect": "3"
+        },
+        {
+          "stdin": "1 3 3 5 9\n10",
+          "expect": "5"
+        },
+        {
+          "stdin": "1 3 3 5 9\n0",
+          "expect": "0"
+        },
+        {
+          "stdin": "5\n5",
+          "expect": "0"
+        },
+        {
+          "stdin": "2 2 2 2\n2",
+          "expect": "0"
+        },
+        {
+          "stdin": "2 4 6 8\n7",
+          "expect": "3"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t2-stretch",
+      "lesson": 2,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "How many copies?",
+      "brief": "Input some whole numbers on one line, already sorted from smallest to largest (numbers can repeat). Then input a target number.\n\nWork out how many times the target appears **without looping through the whole list**. Use binary searches to find where the first copy starts and where the last copy ends.\n\nPrint `Count: ` followed by the number of copies (0 if there are none).\n\nExample: `1 3 3 3 5 9` and `3` prints `Count: 3`.",
+      "starter": "",
+      "hints": [
+        "Write a function that returns the first position where a value could go (the previous task). The count is that position for `target + 1` minus that position for `target`.",
+        "Both searches are binary searches, so the whole task takes O(log n) steps."
+      ],
+      "tests": [
+        {
+          "stdin": "1 3 3 3 5 9\n3",
+          "expect": "Count: 3"
+        },
+        {
+          "stdin": "1 3 3 3 5 9\n4",
+          "expect": "Count: 0"
+        },
+        {
+          "stdin": "2 2 2 2\n2",
+          "expect": "Count: 4"
+        },
+        {
+          "stdin": "1 2 3\n3",
+          "expect": "Count: 1"
+        },
+        {
+          "stdin": "5 6 7\n1",
+          "expect": "Count: 0"
+        },
+        {
+          "stdin": "1 1 2 2 2 2 2 9\n2",
+          "expect": "Count: 5"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t3-01",
+      "lesson": 3,
+      "tier": 1,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "Biggest first",
+      "brief": "Write a bubble sort yourself that puts the numbers in **descending** order (largest first). Do not use `sort()` or `sorted()`.\n\nInput some whole numbers on one line, separated by spaces. Print them from largest to smallest on one line, separated by spaces.\n\nExample: `5 1 4 2 8` prints `8 5 4 2 1`.",
+      "starter": "",
+      "hints": [
+        "It is the same as an ordinary bubble sort, but swap when `items[i] < items[i + 1]`.",
+        "Repeat passes until a whole pass makes no swaps. Use a `swapped` flag."
+      ],
+      "tests": [
+        {
+          "stdin": "5 1 4 2 8",
+          "expect": "8 5 4 2 1"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "3 2 1"
+        },
+        {
+          "stdin": "9",
+          "expect": "9"
+        },
+        {
+          "stdin": "3 3 1 3",
+          "expect": "3 3 3 1"
+        },
+        {
+          "stdin": "10 20 30 40 50",
+          "expect": "50 40 30 20 10"
+        },
+        {
+          "stdin": "-5 0 5 -10",
+          "expect": "5 0 -5 -10"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t3-02",
+      "lesson": 3,
+      "tier": 2,
+      "difficulty": 3,
+      "xp": 20,
+      "title": "How many passes?",
+      "brief": "A bubble sort works in passes. Each pass compares every pair of neighbours from the start of the list to the end, and swaps any pair that is in the wrong order. The sort stops after a pass that makes **no swaps**. That final pass counts too.\n\nInput some whole numbers on one line, separated by spaces. Sort them from smallest to largest with a bubble sort, and print `Passes: ` followed by the number of passes made.\n\nExample: `3 2 1` needs 3 passes. Pass 1 gives `2 1 3`, pass 2 gives `1 2 3`, and pass 3 makes no swaps. A list that is already in order needs just 1 pass.",
+      "starter": "",
+      "hints": [
+        "Add 1 to a counter at the start of every pass, before the `for` loop.",
+        "Set `swapped = False` at the start of each pass and set it to `True` whenever you swap. Stop the `while` loop when it stays `False`."
+      ],
+      "tests": [
+        {
+          "stdin": "3 2 1",
+          "expect": "Passes: 3"
+        },
+        {
+          "stdin": "1 2 3",
+          "expect": "Passes: 1"
+        },
+        {
+          "stdin": "5 1 4 2 8",
+          "expect": "Passes: 3"
+        },
+        {
+          "stdin": "2 1",
+          "expect": "Passes: 2"
+        },
+        {
+          "stdin": "7",
+          "expect": "Passes: 1"
+        },
+        {
+          "stdin": "4 3 2 1 0",
+          "expect": "Passes: 5"
+        },
+        {
+          "stdin": "1 3 2 4",
+          "expect": "Passes: 2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t3-03",
+      "lesson": 3,
+      "tier": 3,
+      "difficulty": 4,
+      "xp": 25,
+      "title": "A stable mark list",
+      "brief": "Write an insertion sort yourself. Do not use `sort()` or `sorted()`.\n\nInput a whole number N (at least 1). Then input N lines, each `<name> <mark>` (the name is one word, the mark a whole number).\n\nSort the students by mark with the **highest first**. If two students have the same mark, they must stay in the order they were entered (a stable sort). Print each student as `<name> <mark>`, one per line.\n\nExample: `Ann 60`, `Bo 75`, `Cy 60` prints:\n`Bo 75`\n`Ann 60`\n`Cy 60`",
+      "starter": "",
+      "hints": [
+        "Keep each student as a list or tuple `[name, mark]`. Work through the list from position 1. Hold the current student and shift earlier ones up while their mark is **lower**.",
+        "Shift only when the earlier mark is strictly lower (`<`, not `<=`). Equal marks then stay in their original order."
+      ],
+      "tests": [
+        {
+          "stdin": "3\nAnn 60\nBo 75\nCy 60",
+          "expect": "Bo 75\nAnn 60\nCy 60"
+        },
+        {
+          "stdin": "1\nDi 50",
+          "expect": "Di 50"
+        },
+        {
+          "stdin": "4\nA 1\nB 2\nC 3\nD 4",
+          "expect": "D 4\nC 3\nB 2\nA 1"
+        },
+        {
+          "stdin": "4\nA 9\nB 9\nC 9\nD 9",
+          "expect": "A 9\nB 9\nC 9\nD 9"
+        },
+        {
+          "stdin": "5\nEd 40\nFi 90\nGus 40\nHal 90\nIvy 70",
+          "expect": "Fi 90\nHal 90\nIvy 70\nEd 40\nGus 40"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t3-stretch",
+      "lesson": 3,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "One quick sort partition",
+      "brief": "The first step of a quick sort is the **partition**: pick a pivot, then split the other items into those smaller than the pivot and the rest.\n\nInput some whole numbers on one line, separated by spaces (at least one). The **first** number is the pivot.\n\nPrint three lines:\n- `Smaller: ` and the other numbers that are **less than** the pivot, in their original order\n- `Pivot: ` and the pivot\n- `Others: ` and the other numbers that are **equal to or greater than** the pivot, in their original order\n\nIf a group has no numbers, print `none` after its label.\n\nExample: `4 7 2 9 1 4` prints:\n`Smaller: 2 1`\n`Pivot: 4`\n`Others: 7 9 4`",
+      "starter": "",
+      "hints": [
+        "Take the pivot with `pivot = items[0]`, then loop over `items[1:]` and add each number to the `smaller` list or the `others` list.",
+        "Join a list into text with `\" \".join(str(x) for x in smaller)`. If the list is empty, print `none` instead."
+      ],
+      "tests": [
+        {
+          "stdin": "4 7 2 9 1 4",
+          "expect": "Smaller: 2 1\nPivot: 4\nOthers: 7 9 4"
+        },
+        {
+          "stdin": "5 1 2 3",
+          "expect": "Smaller: 1 2 3\nPivot: 5\nOthers: none"
+        },
+        {
+          "stdin": "1 5 6",
+          "expect": "Smaller: none\nPivot: 1\nOthers: 5 6"
+        },
+        {
+          "stdin": "7",
+          "expect": "Smaller: none\nPivot: 7\nOthers: none"
+        },
+        {
+          "stdin": "3 3 3",
+          "expect": "Smaller: none\nPivot: 3\nOthers: 3 3"
+        },
+        {
+          "stdin": "10 20 5 15 25",
+          "expect": "Smaller: 5\nPivot: 10\nOthers: 20 15 25"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t4-01",
+      "lesson": 4,
+      "tier": 2,
+      "difficulty": 2,
+      "xp": 15,
+      "title": "How many can you reach?",
+      "brief": "Input `N M` on the first line: the number of nodes (numbered 0 to N - 1) and the number of edges. Then input M lines, each `a b`: an edge between node `a` and node `b` (it can be used in both directions). Then input the start node.\n\nUse a breadth-first or depth-first search to find every node that can be reached from the start. Print the **number** of nodes reached, including the start itself.\n\nExample: 6 nodes with the edges `0 1`, `1 2` and `3 4`, starting at 0, prints `3` (nodes 0, 1 and 2).",
+      "starter": "",
+      "hints": [
+        "Keep a set of visited nodes and a list of nodes still to visit. Start both with the start node.",
+        "Build the neighbours first: for each edge `a b`, add `b` to `graph[a]` and `a` to `graph[b]`. The answer is the size of the visited set."
+      ],
+      "tests": [
+        {
+          "stdin": "6 3\n0 1\n1 2\n3 4\n0",
+          "expect": "3"
+        },
+        {
+          "stdin": "3 0\n1",
+          "expect": "1"
+        },
+        {
+          "stdin": "4 3\n0 1\n1 2\n2 3\n3",
+          "expect": "4"
+        },
+        {
+          "stdin": "5 4\n0 1\n0 2\n0 3\n0 4\n2",
+          "expect": "5"
+        },
+        {
+          "stdin": "5 2\n0 1\n3 4\n4",
+          "expect": "2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t4-02",
+      "lesson": 4,
+      "tier": 3,
+      "difficulty": 4,
+      "xp": 25,
+      "title": "Exactly this far away",
+      "brief": "Input `N M` on the first line: the number of nodes (numbered 0 to N - 1) and the number of edges. Then input M lines, each `a b`: an edge between node `a` and node `b` (it can be used in both directions). Then input the start node, then a whole number D.\n\nA node is D steps away if the fewest edges needed to reach it from the start is exactly D.\n\nPrint every node that is exactly D steps away, in ascending order, on one line separated by spaces. If there are none, print `none`.\n\nExample: 5 nodes with the edges `0 1`, `1 2`, `0 3`, `3 2` and `2 4`, starting at 0 with D = 2, prints `2`. With D = 1 it prints `1 3`.",
+      "starter": "",
+      "hints": [
+        "Use a breadth-first search. When you first reach a neighbour, record its distance as the current node's distance plus 1.",
+        "At the end, collect the nodes whose recorded distance equals D, sort them, and print them. A node you never reached has no distance, so it is never D."
+      ],
+      "tests": [
+        {
+          "stdin": "5 5\n0 1\n1 2\n0 3\n3 2\n2 4\n0\n2",
+          "expect": "2"
+        },
+        {
+          "stdin": "5 5\n0 1\n1 2\n0 3\n3 2\n2 4\n0\n1",
+          "expect": "1 3"
+        },
+        {
+          "stdin": "5 5\n0 1\n1 2\n0 3\n3 2\n2 4\n0\n3",
+          "expect": "4"
+        },
+        {
+          "stdin": "5 5\n0 1\n1 2\n0 3\n3 2\n2 4\n0\n9",
+          "expect": "none"
+        },
+        {
+          "stdin": "4 2\n0 1\n2 3\n0\n1",
+          "expect": "1"
+        },
+        {
+          "stdin": "3 2\n0 1\n1 2\n1\n1",
+          "expect": "0 2"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t4-03",
+      "lesson": 4,
+      "tier": 3,
+      "difficulty": 5,
+      "xp": 30,
+      "title": "The closest other node",
+      "brief": "Input `N M` on the first line: the number of nodes (numbered 0 to N - 1) and the number of edges. Then input M lines, each `a b w`: an edge between node `a` and node `b` with weight `w` (a whole number, at least 1). Each edge can be used in both directions. Then input the start node.\n\nUse Dijkstra's algorithm to find the shortest route from the start to every node. Of the **other** nodes (not the start itself) that can be reached, find the one with the smallest distance. If two nodes tie, choose the lower node number.\n\nPrint `<node> <distance>`. If no other node can be reached, print `none`.\n\nExample: 4 nodes with the edges `0 1 4`, `0 2 1`, `2 1 2` and `1 3 5`, starting at 0, prints `2 1`.",
+      "starter": "",
+      "hints": [
+        "Give every node a distance of `None` (not reached) and the start 0. Repeat: pick the unvisited node with the smallest known distance, mark it visited, and update its neighbours.",
+        "Once all distances are known, loop through the nodes in order 0 to N - 1, skip the start and any unreached node, and keep the first smallest distance you see. That gives the lower node number on a tie."
+      ],
+      "tests": [
+        {
+          "stdin": "4 4\n0 1 4\n0 2 1\n2 1 2\n1 3 5\n0",
+          "expect": "2 1"
+        },
+        {
+          "stdin": "3 0\n1",
+          "expect": "none"
+        },
+        {
+          "stdin": "3 3\n0 1 5\n0 2 5\n1 2 1\n0",
+          "expect": "1 5"
+        },
+        {
+          "stdin": "4 2\n0 1 3\n2 3 1\n3",
+          "expect": "2 1"
+        },
+        {
+          "stdin": "5 4\n0 1 9\n1 2 1\n2 3 1\n3 4 1\n4",
+          "expect": "3 1"
+        }
+      ]
+    },
+    {
+      "slug": "alevel-algorithms-t4-stretch",
+      "lesson": 4,
+      "tier": 4,
+      "difficulty": 5,
+      "xp": 40,
+      "stretch": true,
+      "title": "Is there a cycle?",
+      "brief": "A **cycle** is a path that leads back to where it started without using the same edge twice. A graph with no cycles is a forest (a set of trees).\n\nInput `N M` on the first line: the number of nodes (numbered 0 to N - 1) and the number of edges. Then input M lines, each `a b`: an edge between node `a` and node `b` (it can be used in both directions). No edge is repeated and no edge joins a node to itself.\n\nPrint `Cycle` if the graph contains a cycle, or `No cycle` if it does not.\n\nExample: 3 nodes with the edges `0 1`, `1 2` and `2 0` prints `Cycle`. With only the first two edges it prints `No cycle`.",
+      "starter": "",
+      "hints": [
+        "In a depth-first search, remember which node you came from (the parent). If you meet a visited node that is **not** the parent, there is a cycle.",
+        "Check every node as a start, because the graph may be in several separate pieces. Skip nodes already visited."
+      ],
+      "tests": [
+        {
+          "stdin": "3 3\n0 1\n1 2\n2 0",
+          "expect": "Cycle"
+        },
+        {
+          "stdin": "3 2\n0 1\n1 2",
+          "expect": "No cycle"
+        },
+        {
+          "stdin": "4 0",
+          "expect": "No cycle"
+        },
+        {
+          "stdin": "5 4\n0 1\n1 2\n2 3\n3 1",
+          "expect": "Cycle"
+        },
+        {
+          "stdin": "6 4\n0 1\n1 2\n3 4\n4 5",
+          "expect": "No cycle"
+        },
+        {
+          "stdin": "6 6\n0 1\n1 2\n3 4\n4 5\n5 3\n0 2",
+          "expect": "Cycle"
+        }
+      ]
+    }
+  ],
   "homeworkTasks": [
     {
       "slug": "alevel-algorithms-hw-01",
@@ -382,6 +1216,7 @@
   "practiceTasks": [
     {
       "slug": "alevel-algorithms-p-01",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -417,6 +1252,7 @@
     },
     {
       "slug": "alevel-algorithms-p-02",
+      "lesson": 2,
       "tier": 1,
       "difficulty": 1,
       "xp": 10,
@@ -452,6 +1288,7 @@
     },
     {
       "slug": "alevel-algorithms-p-03",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -487,6 +1324,7 @@
     },
     {
       "slug": "alevel-algorithms-p-04",
+      "lesson": 1,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -522,6 +1360,7 @@
     },
     {
       "slug": "alevel-algorithms-p-05",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -557,6 +1396,7 @@
     },
     {
       "slug": "alevel-algorithms-p-06",
+      "lesson": 3,
       "tier": 2,
       "difficulty": 2,
       "xp": 15,
@@ -592,6 +1432,7 @@
     },
     {
       "slug": "alevel-algorithms-p-07",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -627,6 +1468,7 @@
     },
     {
       "slug": "alevel-algorithms-p-08",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -662,6 +1504,7 @@
     },
     {
       "slug": "alevel-algorithms-p-09",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -697,6 +1540,7 @@
     },
     {
       "slug": "alevel-algorithms-p-10",
+      "lesson": 3,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -732,6 +1576,7 @@
     },
     {
       "slug": "alevel-algorithms-p-11",
+      "lesson": 2,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -767,6 +1612,7 @@
     },
     {
       "slug": "alevel-algorithms-p-12",
+      "lesson": 1,
       "tier": 3,
       "difficulty": 3,
       "xp": 20,
@@ -802,6 +1648,7 @@
     },
     {
       "slug": "alevel-algorithms-p-13",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -837,6 +1684,7 @@
     },
     {
       "slug": "alevel-algorithms-p-14",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -872,6 +1720,7 @@
     },
     {
       "slug": "alevel-algorithms-p-15",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -907,6 +1756,7 @@
     },
     {
       "slug": "alevel-algorithms-p-16",
+      "lesson": 1,
       "tier": 4,
       "difficulty": 4,
       "xp": 30,
@@ -942,6 +1792,7 @@
     },
     {
       "slug": "alevel-algorithms-p-s1",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -978,6 +1829,7 @@
     },
     {
       "slug": "alevel-algorithms-p-s2",
+      "lesson": 4,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,
@@ -1018,6 +1870,7 @@
     },
     {
       "slug": "alevel-algorithms-p-s3",
+      "lesson": 3,
       "tier": 4,
       "difficulty": 5,
       "xp": 40,

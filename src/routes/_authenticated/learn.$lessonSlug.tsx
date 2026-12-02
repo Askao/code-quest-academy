@@ -393,6 +393,7 @@ function LessonPage() {
   // here rather than tightening TaskContent/Lesson's topic type everywhere.
   const topicIndex = topicOrder.indexOf(lesson.topic as (typeof topicOrder)[number]);
   const previousTopicComplete =
+    lesson.track === "alevel" || // A level topics are independent of each other
     topicIndex <= 0 ||
     isTopicComplete(lesson.track, topicOrder[topicIndex - 1]!, passed, quizPassed);
   const previousSibling = siblings.find((l) => l.order === lesson.order - 1);

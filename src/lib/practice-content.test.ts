@@ -71,7 +71,9 @@ test("every practice task has a database row", () => {
   }
 });
 
-test("every lesson has at least 5 practice tasks of its own, and every practice task names a real lesson", () => {
+// A level topics have 3-4 lessons each and a smaller practice bank, so each lesson needs 3 (GCSE needs 5); every A level
+// lesson also has its own 3 required tasks and a stretch task.
+test("every lesson has enough practice tasks of its own, and every practice task names a real lesson", () => {
   for (const { data } of topics) {
     const lessonCount = (data as unknown as { lessons?: unknown[] }).lessons?.length ?? 0;
     if (lessonCount === 0) continue;
@@ -81,8 +83,9 @@ test("every lesson has at least 5 practice tasks of its own, and every practice 
       assert.ok(lesson && lesson >= 1 && lesson <= lessonCount, `${p.slug}: lesson ${lesson} is not one of the topic's ${lessonCount} lessons`);
       if (!p.stretch) counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
     }
+    const need = (data as unknown as { track?: string }).track === "alevel" ? 3 : 5;
     for (let l = 1; l <= lessonCount; l++) {
-      assert.ok((counts.get(l) ?? 0) >= 5, `${data.topic} lesson ${l}: only ${counts.get(l) ?? 0} practice tasks (need 5)`);
+      assert.ok((counts.get(l) ?? 0) >= need, `${data.topic} lesson ${l}: only ${counts.get(l) ?? 0} practice tasks (need ${need})`);
     }
   }
 });
