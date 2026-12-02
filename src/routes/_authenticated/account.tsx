@@ -231,7 +231,7 @@ function Account() {
             </p>
           </div>
           <RadioGroup
-            value={course ?? ""}
+            value={course ?? "gcse"}
             onValueChange={(value) => isCourse(value) && void setCourse(value)}
             className="grid gap-2 sm:grid-cols-3"
           >
