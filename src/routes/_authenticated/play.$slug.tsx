@@ -7,7 +7,7 @@ import type { EditorView } from "@codemirror/view";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { BADGES, topicLabel, type TrackKey } from "@/lib/game";
+import { BADGES, isSqlTopic, topicLabel, type TrackKey } from "@/lib/game";
 import {
   checkSyntax,
   getPyodide,
@@ -72,9 +72,6 @@ export const Route = createFileRoute("/_authenticated/play/$slug")({
 // The one topic that runs SQL instead of Python (AQA's databases content -
 // see game.ts). Everything else on the site is Python, so this is the only
 // place that needs to know the difference.
-function isSqlTopic(topic: string) {
-  return topic === "databases";
-}
 
 function readBoss(): BossState | null {
   try {

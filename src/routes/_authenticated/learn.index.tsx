@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { topicLabel, type Board } from "@/lib/game";
+import { areLessonsInReview, topicLabel, type Board, type TrackKey } from "@/lib/game";
 import {
   LESSONS,
   isLessonAssigned,
@@ -40,6 +40,12 @@ function LearnIndex() {
   // teachers in particular have no class-membership row of their own to
   // auto-detect a board from, so they need a manual way in to preview it.
   const [board, setBoard] = useState<Board>("ocr");
+  // GCSE or A level. Teachers can switch to preview A level lessons, including
+  // ones still in review. Students see A level here once any of its lessons
+  // have been approved and they're on A level (see tracksToShow).
+  const [track, setTrack] = useState<TrackKey>("gcse");
+  const liveAlevelLessons = topicsWithLessons("alevel").length > 0;
+  const canSwitchTrack = isTeacher || liveAlevelLessons;
 
   const { data: passed = new Set<string>() } = useQuery({
     queryKey: ["passed-slugs", user?.id],
@@ -97,9 +103,12 @@ function LearnIndex() {
     },
   });
 
-  const topics = topicsWithLessons("gcse", board);
+  const topics = topicsWithLessons(track, track === "gcse" ? board : undefined, {
+    includeReview: isTeacher,
+  });
+  const inReview = topics.filter((t) => areLessonsInReview(t));
   const roadmap: RoadmapTopic[] = topics.map((topic, i) => {
-    const complete = isTopicComplete("gcse", topic, passed, quizPassed);
+    const complete = isTopicComplete(track, topic, passed, quizPassed);
     // Enrolled students are gated per-lesson by teacher assignment instead
     // of topic order (see isLessonAssigned's doc comment) - a topic section
     // is never shown as locked to them, so an assigned lesson in it is
@@ -108,7 +117,7 @@ function LearnIndex() {
       isTeacher ||
       enrolled ||
       i === 0 ||
-      isTopicComplete("gcse", topics[i - 1]!, passed, quizPassed);
+      isTopicComplete(track, topics[i - 1]!, passed, quizPassed);
     return {
       key: topic,
       label: topicLabel(topic),
@@ -120,10 +129,31 @@ function LearnIndex() {
     <div className="space-y-8">
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            GCSE ·
-          </p>
-          <div className="flex overflow-hidden rounded-md border border-border">
+          {canSwitchTrack ? (
+            <div className="flex overflow-hidden rounded-md border border-border">
+              {(["gcse", "alevel"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTrack(t)}
+                  className={`px-2.5 py-1 font-mono text-xs ${
+                    track === t
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t === "gcse" ? "GCSE" : "A LEVEL"}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
+              GCSE ·
+            </p>
+          )}
+          <div
+            className={`flex overflow-hidden rounded-md border border-border ${track === "gcse" ? "" : "hidden"}`}
+          >
             {(["ocr", "aqa"] as const).map((b) => (
               <button
                 key={b}
@@ -140,12 +170,27 @@ function LearnIndex() {
             ))}
           </div>
         </div>
-        <h1 className="mt-2 text-3xl font-semibold">Lesson paths</h1>
+        <h1 className="mt-2 text-3xl font-semibold">
+          {track === "gcse" ? "Lesson paths" : "A level lesson paths"}
+        </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Each topic runs from teaching notes and a worked example through to exam-style wording.
-          Work down the list, or jump to whatever you need.
+          {track === "gcse"
+            ? "Each topic runs from teaching notes and a worked example through to exam-style wording. Work down the list, or jump to whatever you need."
+            : "The A level topics, on top of everything in GCSE. Switch to GCSE to go back over the foundations."}
         </p>
       </div>
+
+      {isTeacher && inReview.length > 0 ? (
+        <p className="rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-sm">
+          <strong>
+            {inReview.length}{" "}
+            {inReview.length === 1 ? "topic's lessons are" : "topics' lessons are"} waiting for
+            review.
+          </strong>{" "}
+          Students can't see them yet, and they can't be set for a class. Read the notes and try the
+          tasks; once a topic reads clearly, it can be approved.
+        </p>
+      ) : null}
 
       {!isTeacher && classIdsFetched && !enrolled ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-secondary px-4 py-3 text-sm">
@@ -163,7 +208,7 @@ function LearnIndex() {
 
       <div className="space-y-6">
         {topics.map((topic, topicIndex) => {
-          const lessons = LESSONS.filter((l) => l.track === "gcse" && l.topic === topic);
+          const lessons = LESSONS.filter((l) => l.track === track && l.topic === topic);
           const all = lessons.flatMap((l) => tasksForLesson(l.slug));
           const done = all.filter((t) => passed.has(t.slug)).length;
           const topicLocked = !enrolled && roadmap[topicIndex]!.state === "locked";
@@ -177,6 +222,11 @@ function LearnIndex() {
                 <h2 className="flex items-center gap-2 text-xl font-semibold">
                   {topicLabel(topic)}
                   {topicLocked ? " (locked)" : ""}
+                  {isTeacher && areLessonsInReview(topic) ? (
+                    <span className="rounded-full border border-primary/50 px-2 py-0.5 font-mono text-[11px] font-normal text-primary">
+                      In review
+                    </span>
+                  ) : null}
                 </h2>
                 <span className="font-mono text-xs text-muted-foreground">
                   {done}/{all.length} tasks passed

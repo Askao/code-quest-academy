@@ -63,25 +63,100 @@ export const GCSE_TOPICS = [
   },
 ] as const;
 
+/**
+ * A level topics, in teaching order, covering the programming parts of OCR
+ * H446 and AQA 7517.
+ *
+ * Content waiting for the teacher to proofread it (CLAUDE.md: new task
+ * content must be checked for plain clarity before it reaches students):
+ * - `review`: the whole topic is new. Hidden everywhere except the Lessons
+ *   page for teachers: no practice, homework, markbook column or skill row.
+ * - `lessonsReview`: the topic's practice and homework are live, but its
+ *   lessons are new. Teachers can open them from Lessons; students can't,
+ *   and they can't be set for a class.
+ * Approving content = deleting the flag.
+ */
 export const ALEVEL_TOPICS = [
-  { key: "recursion", label: "Recursion", blurb: "Base cases and recursive calls" },
-  { key: "oop", label: "Object-oriented", blurb: "Classes, objects, inheritance" },
-  { key: "algorithms", label: "Algorithms", blurb: "Sorting and searching" },
-  { key: "data structures", label: "Data structures", blurb: "Stacks, queues and more" },
+  {
+    key: "programming-techniques",
+    label: "Programming techniques",
+    blurb: "Scope, passing by value and by reference, and exceptions",
+    review: true,
+  },
+  {
+    key: "oop",
+    label: "Object-oriented",
+    blurb: "Classes, objects, inheritance",
+    lessonsReview: true,
+  },
+  {
+    key: "recursion",
+    label: "Recursion",
+    blurb: "Base cases and recursive calls",
+    lessonsReview: true,
+  },
+  {
+    key: "data-structures",
+    label: "Data structures",
+    blurb: "Stacks, queues and more",
+    lessonsReview: true,
+  },
+  {
+    key: "trees-graphs",
+    label: "Trees & graphs",
+    blurb: "Binary search trees, traversals and graph searches",
+    review: true,
+  },
+  {
+    key: "algorithms",
+    label: "Algorithms",
+    blurb: "Sorting and searching",
+    lessonsReview: true,
+  },
+  {
+    key: "alevel-sql",
+    label: "SQL & databases",
+    blurb: "Joins, grouping, nested queries and changing data",
+    review: true,
+  },
 ] as const;
 
 export type TrackKey = "gcse" | "alevel";
+
+type AnyTopic = (typeof GCSE_TOPICS)[number] | (typeof ALEVEL_TOPICS)[number];
+const ALL_TOPICS: readonly AnyTopic[] = [...GCSE_TOPICS, ...ALEVEL_TOPICS];
+
+/** True while a whole topic is waiting for proofreading (see ALEVEL_TOPICS). */
+export function isTopicInReview(topic: string): boolean {
+  const t = ALL_TOPICS.find((x) => x.key === topic);
+  return !!t && "review" in t && t.review === true;
+}
+
+/** True while a topic's lessons are waiting for proofreading (see ALEVEL_TOPICS). */
+export function areLessonsInReview(topic: string): boolean {
+  const t = ALL_TOPICS.find((x) => x.key === topic);
+  return isTopicInReview(topic) || (!!t && "lessonsReview" in t && t.lessonsReview === true);
+}
+
+/** Topics whose tasks are SQL, marked with the SQL runner rather than Python. */
+export function isSqlTopic(topic: string): boolean {
+  return topic === "databases" || topic === "alevel-sql";
+}
 
 /** `board` only matters for GCSE topics tagged with a `boards` allow-list
  * (currently just "databases") - everything else is common to both boards,
  * so it's shown regardless of which one is passed. Omit `board` (or pass
  * nothing) to get every GCSE topic, board-gating included, which is what
- * anywhere not board-aware yet (still being migrated) should keep doing. */
-export function topicsFor(track: TrackKey, board?: Board) {
-  if (track === "alevel") return [...ALEVEL_TOPICS];
-  if (!board) return [...GCSE_TOPICS];
-  return GCSE_TOPICS.filter(
-    (t) => !("boards" in t) || (t.boards as readonly Board[]).includes(board),
+ * anywhere not board-aware yet (still being migrated) should keep doing.
+ * Topics still in review are left out unless `includeReview` is set (only
+ * the Lessons pages do that, for teachers). */
+export function topicsFor(track: TrackKey, board?: Board, opts: { includeReview?: boolean } = {}) {
+  const live = <T extends { key: string }>(list: readonly T[]) =>
+    opts.includeReview ? [...list] : list.filter((t) => !isTopicInReview(t.key));
+  if (track === "alevel") return live(ALEVEL_TOPICS);
+  if (!board) return live(GCSE_TOPICS);
+  return live(
+    GCSE_TOPICS.filter((t) => !("boards" in t) || (t.boards as readonly Board[]).includes(board)),
   );
 }
 

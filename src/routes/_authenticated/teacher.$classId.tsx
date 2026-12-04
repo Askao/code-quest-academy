@@ -39,6 +39,7 @@ import {
   getLesson,
   homeworkSlugsUpToLesson,
   isLessonComplete,
+  isTaskInReview,
   lessonsForTopic,
   projectGroupsForTopic,
   tasksForLesson,
@@ -529,7 +530,8 @@ function ClassDetail() {
       .eq("track", track)
       .eq("homework_only", true);
     if (selectedTopics.length > 0) query = query.in("topic", selectedTopics);
-    const { data: rawPool } = await query;
+    const { data: rawRows } = await query;
+    const rawPool = (rawRows ?? []).filter((c) => !isTaskInReview(c.slug));
     // A lesson cap only makes sense against a single topic's own lesson
     // list - only applied when exactly one topic is selected, so it can't
     // silently narrow a multi-topic pool by a lesson number from the wrong
@@ -540,7 +542,7 @@ function ClassDetail() {
             const allowed = new Set(
               homeworkSlugsUpToLesson(track, selectedTopics[0]!, homeworkMaxLesson),
             );
-            return (rawPool ?? []).filter((c) => allowed.has(c.slug));
+            return rawPool.filter((c) => allowed.has(c.slug));
           })()
         : rawPool;
     if (!pool || pool.length === 0) {

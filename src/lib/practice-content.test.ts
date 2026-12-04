@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { areLessonsInReview } from "./game.ts";
 
 // Guards the practice-task pools: every topic's tasks are complete enough to be
 // fair (a real brief, two hints, enough test cases), and every one has a row in
@@ -74,7 +75,8 @@ test("every practice task has a database row", () => {
 test("every lesson has at least 5 practice tasks of its own, and every practice task names a real lesson", () => {
   for (const { data } of topics) {
     const lessonCount = (data as unknown as { lessons?: unknown[] }).lessons?.length ?? 0;
-    if (lessonCount === 0) continue;
+    // Lessons still in review (A level) get their practice sets before they're approved.
+    if (lessonCount === 0 || areLessonsInReview(data.topic)) continue;
     const counts = new Map<number, number>();
     for (const p of data.practiceTasks ?? []) {
       const lesson = (p as unknown as { lesson?: number }).lesson;
