@@ -16,20 +16,38 @@ export function isCourse(value: unknown): value is Course {
 }
 
 /**
- * The tracks a student's dashboard shows, GCSE first. GCSE is open to everyone
- * (a teacher can set it for an A level class), so it is shown unless the
- * student chose A level only and has never touched GCSE. A level appears when
- * the student chose it, is in an A level class, or has A level skill progress.
+ * Which courses someone may switch between on Lessons and Practise:
+ * - teachers, and students in no class: both, freely;
+ * - students in an A level class: both (GCSE is the foundations of A level);
+ * - students only in GCSE classes: GCSE only.
+ */
+export function allowedTracks(opts: {
+  isTeacher: boolean;
+  classTracks: readonly TrackKey[];
+}): TrackKey[] {
+  if (opts.isTeacher || opts.classTracks.length === 0 || opts.classTracks.includes("alevel")) {
+    return ["gcse", "alevel"];
+  }
+  return ["gcse"];
+}
+
+/**
+ * The tracks a student's dashboard shows, GCSE first.
+ * - In an A level class: both.
+ * - Only in GCSE classes: GCSE.
+ * - In no class: GCSE unless they chose A level only and have never touched
+ *   GCSE; A level when they chose it or have A level progress.
  */
 export function tracksToShow(opts: {
   course: Course | null;
   classTracks: readonly TrackKey[];
   skillTracks: readonly TrackKey[];
 }): TrackKey[] {
-  const seen = (track: TrackKey) =>
-    opts.classTracks.includes(track) || opts.skillTracks.includes(track);
-  const showGcse = opts.course !== "alevel" || seen("gcse");
-  const showAlevel = opts.course === "alevel" || opts.course === "both" || seen("alevel");
+  if (opts.classTracks.includes("alevel")) return ["gcse", "alevel"];
+  if (opts.classTracks.length > 0) return ["gcse"];
+  const showGcse = opts.course !== "alevel" || opts.skillTracks.includes("gcse");
+  const showAlevel =
+    opts.course === "alevel" || opts.course === "both" || opts.skillTracks.includes("alevel");
   const tracks: TrackKey[] = [];
   if (showGcse) tracks.push("gcse");
   if (showAlevel) tracks.push("alevel");
