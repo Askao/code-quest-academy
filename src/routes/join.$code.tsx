@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { authErrorMessage, withNetworkRetry } from "@/lib/auth-network";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -73,13 +74,15 @@ function JoinPage() {
           setMode("signin");
         }
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await withNetworkRetry(() =>
+          supabase.auth.signInWithPassword({ email, password }),
+        );
         if (error) throw error;
         if (data.user) await joinClass(data.user.id);
         void navigate({ to: "/dashboard" });
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(authErrorMessage(err));
     } finally {
       setBusy(false);
     }
