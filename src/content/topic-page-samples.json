@@ -1,0 +1,239 @@
+{
+  "files": {
+    "examQuestions": 36,
+    "sample": {
+      "id": "ocr-files-01",
+      "board": "ocr",
+      "question": "State **two** reasons why a program might store data in a file instead of only in variables. [2]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "The data is kept after the program ends (persistent storage)",
+          "marks": 1
+        },
+        {
+          "text": "Large amounts of data can be stored",
+          "marks": 1
+        },
+        {
+          "text": "The data can be used again by the same program / by other programs",
+          "marks": 1
+        },
+        {
+          "text": "The data can be shared / edited outside the program",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "functions": {
+    "examQuestions": 48,
+    "sample": {
+      "id": "ocr-functions-01",
+      "board": "ocr",
+      "question": "State **two** benefits of using subprograms in a program. [2]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "Code can be reused / written once and called many times",
+          "marks": 1
+        },
+        {
+          "text": "Reduces repetition / makes the program shorter",
+          "marks": 1
+        },
+        {
+          "text": "Easier to test / debug (each subprogram can be tested separately)",
+          "marks": 1
+        },
+        {
+          "text": "Makes the program easier to read / maintain / understand",
+          "marks": 1
+        },
+        {
+          "text": "Different programmers can work on different subprograms at the same time",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "fundamentals": {
+    "examQuestions": 36,
+    "sample": {
+      "id": "ocr-fundamentals-01",
+      "board": "ocr",
+      "question": "Give the data type of each of the following values.\n\n(a) 7.5 [1]\n\n(b) \"7\" [1]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "(a) Real / float / decimal",
+          "marks": 1
+        },
+        {
+          "text": "(b) String / text",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "iteration": {
+    "examQuestions": 48,
+    "sample": {
+      "id": "ocr-iteration-01",
+      "board": "ocr",
+      "question": "Identify **two** types of loop (iteration) used in programming. [2]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "Count-controlled loop (accept: FOR loop)",
+          "marks": 1
+        },
+        {
+          "text": "Condition-controlled loop (accept: WHILE loop / DO UNTIL loop / REPEAT UNTIL loop)",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "lists": {
+    "examQuestions": 36,
+    "sample": {
+      "id": "ocr-lists-01",
+      "board": "ocr",
+      "question": "Explain what is meant by an **array**. [2]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "A data structure that stores a collection of items (several values) under one name / identifier",
+          "marks": 1
+        },
+        {
+          "text": "Each item is accessed using an index / position number",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "robust-programs": {
+    "examQuestions": 36,
+    "sample": {
+      "id": "ocr-robust-programs-01",
+      "board": "ocr",
+      "question": "State **two** types of validation check. [2]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "Range check",
+          "marks": 1
+        },
+        {
+          "text": "Length check",
+          "marks": 1
+        },
+        {
+          "text": "Presence check",
+          "marks": 1
+        },
+        {
+          "text": "Type check",
+          "marks": 1
+        },
+        {
+          "text": "Format check",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "searching-sorting": {
+    "examQuestions": 36,
+    "sample": {
+      "id": "ocr-searching-sorting-01",
+      "board": "ocr",
+      "question": "State the names of **two** algorithms that can be used to search a list. [2]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "Linear search",
+          "marks": 1
+        },
+        {
+          "text": "Binary search",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "selection": {
+    "examQuestions": 48,
+    "sample": {
+      "id": "ocr-selection-01",
+      "board": "ocr",
+      "question": "State what is meant by selection in a program. [1]",
+      "marks": 1,
+      "markScheme": [
+        {
+          "text": "A decision is made in the program / different code runs depending on whether a condition is true or false",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "sequencing": {
+    "examQuestions": 36,
+    "sample": {
+      "id": "ocr-sequencing-01",
+      "board": "ocr",
+      "question": "State the result of each of the following calculations.\n\n(a) 17 MOD 5 [1]\n\n(b) 17 DIV 5 [1]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "(a) 2",
+          "marks": 1
+        },
+        {
+          "text": "(b) 3",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "strings": {
+    "examQuestions": 36,
+    "sample": {
+      "id": "ocr-strings-01",
+      "board": "ocr",
+      "question": "A program is written in pseudocode.\n\n```\nword = \"computer\"\nprint(word.length)\nprint(word.upper)\n```\n\nState the two values that are output. [2]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "8",
+          "marks": 1
+        },
+        {
+          "text": "COMPUTER",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "databases": {
+    "examQuestions": 18,
+    "sample": {
+      "id": "aqa-databases-01",
+      "board": "aqa",
+      "question": "A database table stores data about students.\n\n(a) State the name given to a **column** in a database table. [1]\n\n(b) State the name given to a **row** in a database table. [1]",
+      "marks": 2,
+      "markScheme": [
+        {
+          "text": "(a) Field",
+          "marks": 1
+        },
+        {
+          "text": "(b) Record",
+          "marks": 1
+        }
+      ]
+    }
+  }
+}
