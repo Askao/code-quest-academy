@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { authErrorMessage, withNetworkRetry } from "@/lib/auth-network";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -181,12 +182,14 @@ function AuthPage() {
           setMode("signin");
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await withNetworkRetry(() =>
+          supabase.auth.signInWithPassword({ email, password }),
+        );
         if (error) throw error;
         void navigate({ to: "/dashboard" });
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(authErrorMessage(err));
     } finally {
       if (mode === "signup") setSignupCooldownUntil(Date.now() + 30_000);
       setBusy(false);
@@ -206,7 +209,7 @@ function AuthPage() {
       toast.success("Password updated.");
       void navigate({ to: "/dashboard" });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(authErrorMessage(err));
     } finally {
       setBusy(false);
     }
