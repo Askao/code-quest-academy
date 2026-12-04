@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { shuffle } from "@/lib/utils";
 import { LessonNotes } from "@/components/LessonNotes";
 import { WorkedExampleTrace } from "@/components/WorkedExampleTrace";
-import { topicLabel, type Board } from "@/lib/game";
+import { areLessonsInReview, topicLabel, type Board } from "@/lib/game";
 import {
   getLesson,
   isLessonAssigned,
@@ -368,7 +368,9 @@ function LessonPage() {
   const tasks = tasksForLesson(lesson.slug);
   const requiredTasks = tasks.filter((t) => !t.stretch);
   const stretchTasks = tasks.filter((t) => t.stretch);
-  const siblings = lessonsForTopic(lesson.track, lesson.topic);
+  // Teachers can open lessons still in review (see ALEVEL_TOPICS); students can't.
+  const inReview = areLessonsInReview(lesson.topic);
+  const siblings = lessonsForTopic(lesson.track, lesson.topic, { includeReview: isTeacher });
   const next = siblings.find((l) => l.order === lesson.order + 1);
   const done = tasks.filter((t) => passed.has(t.slug)).length;
   const lessonPractice = practiceTasksForLesson(lesson.track, lesson.topic, lesson.order);
@@ -386,7 +388,11 @@ function LessonPage() {
   const [recapPassed, setRecapPassed] = useState(false);
   useEffect(() => setRecapPassed(false), [lesson.slug]);
 
-  const topicOrder = topicsWithLessons(lesson.track, gcseBoard);
+  const topicOrder = topicsWithLessons(
+    lesson.track,
+    lesson.track === "gcse" ? gcseBoard : undefined,
+    { includeReview: isTeacher },
+  );
   // topicOrder's elements are typed as the literal GCSE_TOPICS/ALEVEL_TOPICS
   // union (from game.ts's `as const` lists); lesson.topic is deliberately
   // loose (it comes straight off the JSON content), so indexOf needs a cast
@@ -405,6 +411,20 @@ function LessonPage() {
   const masteryLocked = !previousTopicComplete || !previousLessonComplete;
   const notAssigned = enrolled && !isLessonAssigned(lesson.slug, assignedSlugs);
   const locked = !isTeacher && (enrolled ? notAssigned : masteryLocked);
+
+  if (inReview && !isTeacher) {
+    return (
+      <div className="panel p-6">
+        <p className="font-medium">This lesson isn't available yet.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          It's new, and your teacher is checking it before it opens.
+        </p>
+        <Button asChild className="mt-4">
+          <Link to="/learn">Back to lessons</Link>
+        </Button>
+      </div>
+    );
+  }
 
   if (locked) {
     return (
@@ -434,6 +454,13 @@ function LessonPage() {
           {topicLabel(lesson.topic)} · lesson {lesson.order} of {siblings.length}
         </span>
       </div>
+
+      {inReview ? (
+        <p className="rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-sm">
+          <strong>In review.</strong> Students can't see this lesson yet. Once you've read it
+          through and tried the tasks, it can be approved and opened to classes.
+        </p>
+      ) : null}
 
       <div className="space-y-6">
         <section className="panel p-6">

@@ -21,7 +21,17 @@ import alevelAlgorithms from "@/content/alevel-algorithms.json";
 import alevelDataStructures from "@/content/alevel-data-structures.json";
 import alevelOop from "@/content/alevel-oop.json";
 import alevelRecursion from "@/content/alevel-recursion.json";
-import { GCSE_TOPICS, topicsFor, type Board, type TrackKey } from "@/lib/game";
+import alevelProgrammingTechniques from "@/content/alevel-programming-techniques.json";
+import alevelTreesGraphs from "@/content/alevel-trees-graphs.json";
+import alevelSql from "@/content/alevel-sql.json";
+import {
+  areLessonsInReview,
+  GCSE_TOPICS,
+  isTopicInReview,
+  topicsFor,
+  type Board,
+  type TrackKey,
+} from "@/lib/game";
 
 export type LessonContent = {
   slug: string;
@@ -139,11 +149,22 @@ const RAW = [
   robustPrograms,
   databases,
   capstone,
-  alevelRecursion,
+  // A level, in ALEVEL_TOPICS order (game.ts). Lessons are authored and
+  // checked with scripts/alevel/build.mjs; practice and homework with
+  // scripts/practice/.
+  alevelProgrammingTechniques,
   alevelOop,
-  alevelAlgorithms,
+  alevelRecursion,
   alevelDataStructures,
+  alevelTreesGraphs,
+  alevelAlgorithms,
+  alevelSql,
 ] as unknown as RawTopic[];
+
+// A lesson's slug is "<track>-<topic>-<n>", except that a topic key which
+// already starts with its track ("alevel-sql") isn't doubled.
+const lessonSlugPrefix = (track: string, topic: string) =>
+  topic.startsWith(`${track}-`) ? topic : `${track}-${topic}`;
 
 export const LESSONS: LessonContent[] = RAW.flatMap((t) =>
   t.lessons.map((l, i) => ({
@@ -157,7 +178,7 @@ export const LESSONS: LessonContent[] = RAW.flatMap((t) =>
 export const TASKS: TaskContent[] = RAW.flatMap((t) =>
   t.tasks.map((task) => ({
     ...task,
-    lessonSlug: `${t.track}-${t.topic}-${task.lesson}`,
+    lessonSlug: `${lessonSlugPrefix(t.track, t.topic)}-${task.lesson}`,
     track: t.track as TrackKey,
     topic: t.topic,
   })),
@@ -203,7 +224,32 @@ export function getTask(slug: string) {
   return taskBySlug.get(slug) ?? null;
 }
 
-export function lessonsForTopic(track: TrackKey, topic: string) {
+const lessonTaskSlugs = new Set(TASKS.map((t) => t.slug));
+
+/**
+ * True for a task students mustn't be given yet: anything from a topic in
+ * review, or a lesson task from a topic whose lessons are in review (see
+ * ALEVEL_TOPICS). Their database rows exist so teachers can try them, so
+ * anything that picks tasks straight from the database filters with this.
+ */
+export function isTaskInReview(slug: string): boolean {
+  const task = taskBySlug.get(slug);
+  if (!task) return false;
+  if (isTopicInReview(task.topic)) return true;
+  return lessonTaskSlugs.has(slug) && areLessonsInReview(task.topic);
+}
+
+/**
+ * A topic's lessons. Lessons still waiting for proofreading (see
+ * ALEVEL_TOPICS) are left out unless `includeReview` is set, so practice
+ * gating, homework and class tools behave as if they weren't there yet.
+ */
+export function lessonsForTopic(
+  track: TrackKey,
+  topic: string,
+  opts: { includeReview?: boolean } = {},
+) {
+  if (!opts.includeReview && areLessonsInReview(topic)) return [];
   return LESSONS.filter((l) => l.track === track && l.topic === topic);
 }
 
@@ -334,9 +380,17 @@ export function tasksInGroup(group: string) {
  * order is what sequential lesson gating in /learn walks) - not just
  * "whichever topic happened to load first".
  */
-export function topicsWithLessons(track: TrackKey, board?: Board) {
-  const present = new Set(LESSONS.filter((l) => l.track === track).map((l) => l.topic));
-  const ordered = topicsFor(track, board).map((t) => t.key);
+export function topicsWithLessons(
+  track: TrackKey,
+  board?: Board,
+  opts: { includeReview?: boolean } = {},
+) {
+  const present = new Set(
+    LESSONS.filter(
+      (l) => l.track === track && (opts.includeReview || !areLessonsInReview(l.topic)),
+    ).map((l) => l.topic),
+  );
+  const ordered = topicsFor(track, board, opts).map((t) => t.key);
   return ordered.filter((topic) => present.has(topic));
 }
 

@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { BADGES, xpForAttempt, type TrackKey } from "@/lib/game";
+import { isTaskInReview } from "@/lib/content";
 export { pickHomeworkSet } from "@/lib/homework-picks";
 
 /**
@@ -273,7 +274,7 @@ export async function pickChallenge(opts: {
       .eq("practice_only", practiceOnly);
     if (opts.topic) query = query.eq("topic", opts.topic);
     const { data } = await query;
-    return data ?? [];
+    return (data ?? []).filter((c) => !isTaskInReview(c.slug));
   };
 
   let data = await runQuery(opts.practiceOnly ?? false);
