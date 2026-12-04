@@ -19,7 +19,7 @@ export function isNetworkError(err: unknown): boolean {
 }
 
 export const NETWORK_ERROR_MESSAGE =
-  "We couldn't reach the sign-in service. Check your internet connection and try again. On a school network, the web filter may be blocking it: ask your IT team to allow supabase.co.";
+  "We couldn't reach the sign-in service. Check your internet connection and try again. If you're on a school network, its web filter may be blocking the site: please tell your teacher.";
 
 /** The message to show for an error from sign-in, sign-up or a password reset. */
 export function authErrorMessage(err: unknown): string {
