@@ -6,6 +6,7 @@ import { AUTH_EMAIL_HOOK_PATH, handleAuthEmailHook } from "./lib/auth-email-hook
 import { WEEKLY_REPORTS_PATH, handleSendWeeklyReports } from "./lib/weekly-reports.server";
 import { VISIT_PATH, handleVisit } from "./lib/visitor-location.server";
 import { CONTACT_PATH, handleContact } from "./lib/contact.server";
+import { SUPABASE_PROXY_PREFIX, handleSupabaseProxy } from "./lib/supabase-proxy.server";
 import {
   HOMEWORK_MESSAGE_PATH,
   HOMEWORK_NOTIFY_PATH,
@@ -80,6 +81,9 @@ export default {
       // skips that hop instead of momentarily downgrading a secure request.
       url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname.startsWith(`${SUPABASE_PROXY_PREFIX}/`)) {
+      return handleSupabaseProxy(request);
     }
     if (request.method === "POST") {
       try {
