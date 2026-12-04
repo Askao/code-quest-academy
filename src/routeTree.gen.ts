@@ -25,6 +25,8 @@ import { Route as AuthenticatedFeedbackRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedLockerRouteImport } from './routes/_authenticated/locker'
 import { Route as AuthenticatedPracticeRouteImport } from './routes/_authenticated/practice'
+import { Route as GcsePythonIndexRouteImport } from './routes/gcse-python.index'
+import { Route as GcsePythonSlugRouteImport } from './routes/gcse-python.$slug'
 import { Route as JoinCodeRouteImport } from './routes/join.$code'
 import { Route as AuthenticatedAdminTaskDraftsRouteImport } from './routes/_authenticated/admin.task-drafts'
 import { Route as AuthenticatedHomeworkHomeworkIdRouteImport } from './routes/_authenticated/homework.$homeworkId'
@@ -118,6 +120,16 @@ const AuthenticatedPracticeRoute = AuthenticatedPracticeRouteImport.update({
   path: '/practice',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const GcsePythonIndexRoute = GcsePythonIndexRouteImport.update({
+  id: '/gcse-python/',
+  path: '/gcse-python/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GcsePythonSlugRoute = GcsePythonSlugRouteImport.update({
+  id: '/gcse-python/$slug',
+  path: '/gcse-python/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JoinCodeRoute = JoinCodeRouteImport.update({
   id: '/join/$code',
   path: '/join/$code',
@@ -204,7 +216,9 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/locker': typeof AuthenticatedLockerRoute
   '/practice': typeof AuthenticatedPracticeRoute
+  '/gcse-python/$slug': typeof GcsePythonSlugRoute
   '/join/$code': typeof JoinCodeRoute
+  '/gcse-python/': typeof GcsePythonIndexRoute
   '/admin/task-drafts': typeof AuthenticatedAdminTaskDraftsRoute
   '/homework/$homeworkId': typeof AuthenticatedHomeworkHomeworkIdRoute
   '/learn/$lessonSlug': typeof AuthenticatedLearnLessonSlugRoute
@@ -233,7 +247,9 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/locker': typeof AuthenticatedLockerRoute
   '/practice': typeof AuthenticatedPracticeRoute
+  '/gcse-python/$slug': typeof GcsePythonSlugRoute
   '/join/$code': typeof JoinCodeRoute
+  '/gcse-python': typeof GcsePythonIndexRoute
   '/admin/task-drafts': typeof AuthenticatedAdminTaskDraftsRoute
   '/homework/$homeworkId': typeof AuthenticatedHomeworkHomeworkIdRoute
   '/learn/$lessonSlug': typeof AuthenticatedLearnLessonSlugRoute
@@ -264,7 +280,9 @@ export interface FileRoutesById {
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/locker': typeof AuthenticatedLockerRoute
   '/_authenticated/practice': typeof AuthenticatedPracticeRoute
+  '/gcse-python/$slug': typeof GcsePythonSlugRoute
   '/join/$code': typeof JoinCodeRoute
+  '/gcse-python/': typeof GcsePythonIndexRoute
   '/_authenticated/admin/task-drafts': typeof AuthenticatedAdminTaskDraftsRoute
   '/_authenticated/homework/$homeworkId': typeof AuthenticatedHomeworkHomeworkIdRoute
   '/_authenticated/learn/$lessonSlug': typeof AuthenticatedLearnLessonSlugRoute
@@ -295,7 +313,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/locker'
     | '/practice'
+    | '/gcse-python/$slug'
     | '/join/$code'
+    | '/gcse-python/'
     | '/admin/task-drafts'
     | '/homework/$homeworkId'
     | '/learn/$lessonSlug'
@@ -324,7 +344,9 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/locker'
     | '/practice'
+    | '/gcse-python/$slug'
     | '/join/$code'
+    | '/gcse-python'
     | '/admin/task-drafts'
     | '/homework/$homeworkId'
     | '/learn/$lessonSlug'
@@ -354,7 +376,9 @@ export interface FileRouteTypes {
     | '/_authenticated/leaderboard'
     | '/_authenticated/locker'
     | '/_authenticated/practice'
+    | '/gcse-python/$slug'
     | '/join/$code'
+    | '/gcse-python/'
     | '/_authenticated/admin/task-drafts'
     | '/_authenticated/homework/$homeworkId'
     | '/_authenticated/learn/$lessonSlug'
@@ -377,7 +401,9 @@ export interface RootRouteChildren {
   FeaturesRoute: typeof FeaturesRoute
   IdeRoute: typeof IdeRoute
   PrivacyRoute: typeof PrivacyRoute
+  GcsePythonSlugRoute: typeof GcsePythonSlugRoute
   JoinCodeRoute: typeof JoinCodeRoute
+  GcsePythonIndexRoute: typeof GcsePythonIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -493,6 +519,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/practice'
       preLoaderRoute: typeof AuthenticatedPracticeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/gcse-python/': {
+      id: '/gcse-python/'
+      path: '/gcse-python'
+      fullPath: '/gcse-python/'
+      preLoaderRoute: typeof GcsePythonIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gcse-python/$slug': {
+      id: '/gcse-python/$slug'
+      path: '/gcse-python/$slug'
+      fullPath: '/gcse-python/$slug'
+      preLoaderRoute: typeof GcsePythonSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/join/$code': {
       id: '/join/$code'
@@ -646,7 +686,9 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesRoute: FeaturesRoute,
   IdeRoute: IdeRoute,
   PrivacyRoute: PrivacyRoute,
+  GcsePythonSlugRoute: GcsePythonSlugRoute,
   JoinCodeRoute: JoinCodeRoute,
+  GcsePythonIndexRoute: GcsePythonIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -12,6 +12,9 @@ export function SiteFooter() {
         <Link to="/features" className="underline hover:text-foreground">
           Features
         </Link>
+        <Link to="/gcse-python" className="underline hover:text-foreground">
+          GCSE Python topics
+        </Link>
         <Link to="/contact" className="underline hover:text-foreground">
           Contact us
         </Link>
