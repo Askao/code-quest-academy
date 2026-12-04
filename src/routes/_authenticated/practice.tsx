@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { sb } from "@/lib/assessments-db";
-import { isCourse } from "@/lib/courses";
+import { allowedTracks, isCourse } from "@/lib/courses";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -97,7 +97,9 @@ function Practice() {
       const quizPassed = new Set((quizRes.data ?? []).map((r) => r.lesson_slug));
       return {
         skills: skills.data ?? [],
-        allowAlevel: (memberships.data ?? []).some((m) => m.classes?.track === "alevel"),
+        classTracks: (memberships.data ?? []).flatMap((m) =>
+          m.classes?.track ? [m.classes.track as TrackKey] : [],
+        ),
         course: isCourse(courseRes.data?.course) ? courseRes.data.course : null,
         recent: (attempts.data ?? []).map((a) => a.challenge_id),
         passedSlugs,
@@ -106,14 +108,24 @@ function Practice() {
     },
   });
 
+  // Who may switch: teachers and students in no class freely, students in an
+  // A level class both, students only in GCSE classes GCSE (lib/courses.ts).
+  const classTracks = data?.classTracks ?? [];
+  const tracks = allowedTracks({ isTeacher, classTracks });
+  const canAlevel = tracks.includes("alevel");
+  const inAlevelClass = classTracks.includes("alevel");
+  useEffect(() => {
+    if (!canAlevel && track === "alevel") setTrack("gcse");
+  }, [canAlevel, track]);
+
   // Open on A level straight away for a student who chose "A level" on their
   // account page. Only done once, so it never fights a button press.
   const startedTrack = useRef(false);
   useEffect(() => {
     if (!data || startedTrack.current) return;
     startedTrack.current = true;
-    if (data.course === "alevel") setTrack("alevel");
-  }, [data]);
+    if (data.course === "alevel" && canAlevel) setTrack("alevel");
+  }, [data, canAlevel]);
 
   const { data: recap } = useQuery({
     queryKey: ["recap", user?.id, data?.passedSlugs, data?.quizPassed, isTeacher],
@@ -315,7 +327,7 @@ function Practice() {
     });
   };
 
-  const alevelLocked = track === "alevel" && !data?.allowAlevel && !isTeacher;
+  const alevelLocked = track === "alevel" && !inAlevelClass && !isTeacher;
 
   const topicsWithProjects = topicsFor("gcse", board)
     .map((t) => ({ ...t, projects: projectsForTopic("gcse", t.key) }))
@@ -475,15 +487,17 @@ function Practice() {
       </section>
 
       <div className="flex flex-wrap items-center gap-2">
-        {(["gcse", "alevel"] as const).map((t) => (
-          <Button
-            key={t}
-            variant={track === t ? "default" : "secondary"}
-            onClick={() => setTrack(t)}
-          >
-            {t === "gcse" ? "GCSE" : "A level"}
-          </Button>
-        ))}
+        {tracks.length > 1
+          ? tracks.map((t) => (
+              <Button
+                key={t}
+                variant={track === t ? "default" : "secondary"}
+                onClick={() => setTrack(t)}
+              >
+                {t === "gcse" ? "GCSE" : "A level"}
+              </Button>
+            ))
+          : null}
         {track === "gcse" ? (
           <div className="flex overflow-hidden rounded-md border border-border">
             {(["ocr", "aqa"] as const).map((b) => (

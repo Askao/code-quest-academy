@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { allowedTracks } from "@/lib/courses";
 import { areLessonsInReview, topicLabel, type Board, type TrackKey } from "@/lib/game";
 import {
   LESSONS,
@@ -44,8 +45,6 @@ function LearnIndex() {
   // ones still in review. Students see A level here once any of its lessons
   // have been approved and they're on A level (see tracksToShow).
   const [track, setTrack] = useState<TrackKey>("gcse");
-  const liveAlevelLessons = topicsWithLessons("alevel").length > 0;
-  const canSwitchTrack = isTeacher || liveAlevelLessons;
 
   const { data: passed = new Set<string>() } = useQuery({
     queryKey: ["passed-slugs", user?.id],
@@ -78,18 +77,31 @@ function LearnIndex() {
   // locked until their teacher assigns them, on top of the mastery gate.
   // Teachers/admins are exempt (see isTeacher use below) - they need to
   // freely browse every lesson, not progress through it like a student.
-  const { data: classIds = [], isFetched: classIdsFetched } = useQuery({
-    queryKey: ["class-ids", user?.id],
+  // Its own cache key: the lesson page caches its class rows in a different
+  // shape under "class-ids", and sharing the key mixed the two up.
+  const { data: classes = [], isFetched: classIdsFetched } = useQuery({
+    queryKey: ["learn-classes", user?.id],
     enabled: !!user && !isTeacher,
     queryFn: async () => {
       const { data } = await supabase
         .from("class_members")
-        .select("class_id")
+        .select("class_id, classes(track)")
         .eq("student_id", user!.id);
-      return (data ?? []).map((r) => r.class_id);
+      return (data ?? []).map((r) => ({
+        id: r.class_id,
+        track: (r.classes?.track ?? "gcse") as TrackKey,
+      }));
     },
   });
+  const classIds = classes.map((c) => c.id);
   const enrolled = classIds.length > 0;
+  // Teachers and students in no class switch freely; students in an A level
+  // class see both; students only in GCSE classes see GCSE (lib/courses.ts).
+  const tracks = allowedTracks({ isTeacher, classTracks: classes.map((c) => c.track) });
+  const canSwitchTrack = tracks.length > 1;
+  useEffect(() => {
+    if (!tracks.includes(track)) setTrack("gcse");
+  }, [tracks, track]);
 
   const { data: assignedSlugs = new Set<string>() } = useQuery({
     queryKey: ["assigned-lesson-slugs", classIds],
@@ -204,7 +216,14 @@ function LearnIndex() {
         </div>
       ) : null}
 
-      <TopicRoadmap topics={roadmap} />
+      {topics.length === 0 ? (
+        <p className="panel p-6 text-sm text-muted-foreground">
+          A level lessons are on their way. Until then, A level practice is on the Practise page,
+          and every GCSE lesson is under GCSE.
+        </p>
+      ) : (
+        <TopicRoadmap topics={roadmap} />
+      )}
 
       <div className="space-y-6">
         {topics.map((topic, topicIndex) => {

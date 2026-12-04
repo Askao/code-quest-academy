@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isCourse, tracksToShow } from "./courses.ts";
+import { allowedTracks, isCourse, tracksToShow } from "./courses.ts";
 
 test("a student with no choice and no history sees GCSE only", () => {
   assert.deepEqual(tracksToShow({ course: null, classTracks: [], skillTracks: [] }), ["gcse"]);
@@ -27,15 +27,38 @@ test("choosing A level adds it; choosing both shows both", () => {
   ]);
 });
 
-test("A level only still shows GCSE if the student has GCSE history or a GCSE class", () => {
-  assert.deepEqual(tracksToShow({ course: "alevel", classTracks: ["gcse"], skillTracks: [] }), [
-    "gcse",
-    "alevel",
-  ]);
+test("A level only still shows GCSE if the student has GCSE history", () => {
   assert.deepEqual(tracksToShow({ course: "alevel", classTracks: [], skillTracks: ["gcse"] }), [
     "gcse",
     "alevel",
   ]);
+});
+
+test("students only in GCSE classes see GCSE, whatever they chose or did before", () => {
+  assert.deepEqual(tracksToShow({ course: "alevel", classTracks: ["gcse"], skillTracks: [] }), [
+    "gcse",
+  ]);
+  assert.deepEqual(
+    tracksToShow({ course: "both", classTracks: ["gcse"], skillTracks: ["alevel"] }),
+    ["gcse"],
+  );
+});
+
+test("students in an A level class see both, whatever they chose", () => {
+  assert.deepEqual(tracksToShow({ course: "alevel", classTracks: ["alevel"], skillTracks: [] }), [
+    "gcse",
+    "alevel",
+  ]);
+});
+
+test("who can switch between GCSE and A level", () => {
+  const both = ["gcse", "alevel"];
+  assert.deepEqual(allowedTracks({ isTeacher: true, classTracks: ["gcse"] }), both);
+  assert.deepEqual(allowedTracks({ isTeacher: false, classTracks: [] }), both);
+  assert.deepEqual(allowedTracks({ isTeacher: false, classTracks: ["alevel"] }), both);
+  assert.deepEqual(allowedTracks({ isTeacher: false, classTracks: ["gcse", "alevel"] }), both);
+  assert.deepEqual(allowedTracks({ isTeacher: false, classTracks: ["gcse"] }), ["gcse"]);
+  assert.deepEqual(allowedTracks({ isTeacher: false, classTracks: ["gcse", "gcse"] }), ["gcse"]);
 });
 
 test("choosing GCSE does not hide A level from someone already in an A level class", () => {
