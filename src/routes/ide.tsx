@@ -7,6 +7,7 @@ import type { EditorView } from "@codemirror/view";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { AppShell } from "@/components/AppShell";
+import { EditorFrame, useWideEditor, WideEditorButton } from "@/components/EditorFrame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { checkSyntax, getPyodide, runInteractive } from "@/lib/python-runner";
@@ -47,6 +48,7 @@ function loadDraft() {
 
 function Ide() {
   const editorColorScheme = useEditorColorScheme();
+  const [wide, toggleWide] = useWideEditor();
   const { user } = useAuth();
   const qc = useQueryClient();
 
@@ -253,12 +255,13 @@ function Ide() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <div className="space-y-3">
-          <div className="h-[20rem] overflow-hidden rounded-xl border border-border sm:h-[26rem]">
+      <div className={`grid gap-6 ${wide ? "" : "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"}`}>
+        <div className="min-w-0 space-y-3">
+          <EditorFrame>
             <CodeMirror
               value={code}
               height="100%"
+              className="h-full"
               theme={editorColorScheme}
               extensions={pythonEditorExtensions}
               onChange={(value) => {
@@ -272,7 +275,7 @@ function Ide() {
               placeholder="# write your Python here"
               basicSetup={{ tabSize: 4 }}
             />
-          </div>
+          </EditorFrame>
           {syntaxError ? (
             <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 font-mono text-sm text-destructive">
               Line {syntaxError.line}: {syntaxError.message}
@@ -285,6 +288,7 @@ function Ide() {
             <Button variant="secondary" onClick={downloadCode} title="Save your code as a file">
               ⬇ Download
             </Button>
+            <WideEditorButton wide={wide} onToggle={toggleWide} />
           </div>
           <p className="font-mono text-xs text-muted-foreground">
             Python runs entirely in your browser — nothing is executed on the server.

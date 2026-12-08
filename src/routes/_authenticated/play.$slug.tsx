@@ -6,6 +6,7 @@ import CodeMirror from "@uiw/react-codemirror";
 import type { EditorView } from "@codemirror/view";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { EditorFrame, useWideEditor, WideEditorButton } from "@/components/EditorFrame";
 import { Button } from "@/components/ui/button";
 import { BADGES, isSqlTopic, topicLabel, type TrackKey } from "@/lib/game";
 import {
@@ -84,6 +85,7 @@ function readBoss(): BossState | null {
 
 function Play() {
   const editorColorScheme = useEditorColorScheme();
+  const [wide, toggleWide] = useWideEditor();
   const { slug } = Route.useParams();
   const search = Route.useSearch();
   const { user, isTeacher } = useAuth();
@@ -634,12 +636,13 @@ function Play() {
         ) : null}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <div className={`grid gap-6 ${wide ? "" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"}`}>
         {/* order-2 on mobile: the editor (second in this markup) needs to be
             the first thing a student on a phone sees, not something they
             scroll past the brief and hints to reach. lg:order-none restores
             normal document order once the grid goes two-column side by side. */}
-        <div className="order-2 space-y-4 lg:order-none">
+        {/* Wide editor: one column at every size, editor first, as on a phone. */}
+        <div className={`order-2 min-w-0 space-y-4 ${wide ? "" : "lg:order-none"}`}>
           <div className="panel p-5">
             <h1 className="text-2xl font-bold">{challenge.title}</h1>
             <p className="mt-3 whitespace-pre-wrap text-muted-foreground">
@@ -817,11 +820,12 @@ function Play() {
           ) : null}
         </div>
 
-        <div className="order-1 space-y-3 lg:order-none">
-          <div className="h-[20rem] overflow-hidden rounded-xl border border-border sm:h-[26rem]">
+        <div className={`order-1 min-w-0 space-y-3 ${wide ? "" : "lg:order-none"}`}>
+          <EditorFrame>
             <CodeMirror
               value={code}
               height="100%"
+              className="h-full"
               theme={editorColorScheme}
               extensions={isSql ? sqlEditorExtensions : pythonEditorExtensions}
               onChange={(value) => {
@@ -835,7 +839,7 @@ function Play() {
               placeholder={isSql ? "-- write your SQL here" : "# write your Python here"}
               basicSetup={{ tabSize: 4 }}
             />
-          </div>
+          </EditorFrame>
           {syntaxError ? (
             <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 font-mono text-sm text-destructive">
               Line {syntaxError.line}: {syntaxError.message}
@@ -884,6 +888,7 @@ function Play() {
             <Button variant="secondary" onClick={downloadCode} title="Save your code as a file">
               ⬇ Download
             </Button>
+            <WideEditorButton wide={wide} onToggle={toggleWide} />
             {solved ? (
               <Button variant="secondary" onClick={nextChallenge}>
                 Next challenge →
