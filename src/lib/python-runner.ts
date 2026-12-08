@@ -286,10 +286,18 @@ const STDIN_EXHAUSTED_MARKER = "__STDIN_EXHAUSTED__";
 
 const MAKE_INTERACTIVE_INPUT_SNIPPET = `
 import json as __json__
+import sys as __sys__
 def __make_interactive_input__(known_json, echo, state):
     __known = __json__.loads(known_json)
     __cursor = [0]
     def input(prompt=""):
+        # Show the question first, as real Python does: input("Name? ")
+        # prints "Name? " with no new line, then the typed answer follows it.
+        # (Only here, on Run. Test runs ignore the prompt - see
+        # MAKE_TEST_INPUT_SNIPPET - so a prompt never changes a task's marks.)
+        if prompt != "":
+            __sys__.stdout.write(str(prompt))
+            __sys__.stdout.flush()
         if __cursor[0] < len(__known):
             __value = __known[__cursor[0]]
             __cursor[0] += 1
