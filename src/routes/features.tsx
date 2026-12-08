@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { PublicHeader } from "@/components/PublicHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { useAuth } from "@/hooks/useAuth";
 import { GCSE_TOPICS } from "@/lib/game";
 
 const TITLE = "Features — H-Code Academy";
@@ -254,33 +253,9 @@ const JUMP = [
 ] as const;
 
 function Features() {
-  const { user, loading } = useAuth();
   return (
     <div className="min-h-screen overflow-x-clip">
-      <header className="sticky top-0 z-40 border-b border-border bg-card">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4">
-          <Link to="/" className="text-lg font-bold text-foreground">
-            <span className="text-primary">H-Code</span> Academy
-          </Link>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-              <Link to="/ide">Try the IDE</Link>
-            </Button>
-            {loading ? null : user ? (
-              <Button asChild size="sm">
-                <Link to="/dashboard">Go to dashboard</Link>
-              </Button>
-            ) : (
-              <Button asChild size="sm">
-                <Link to="/auth" search={{ mode: "signup" }}>
-                  Get started
-                </Link>
-              </Button>
-            )}
-          </div>
-        </div>
-      </header>
+      <PublicHeader />
 
       <section className="mx-auto max-w-6xl px-4 pt-14 pb-12 lg:pt-20">
         <p className="font-mono text-xs tracking-[0.08em] text-primary uppercase">Features</p>

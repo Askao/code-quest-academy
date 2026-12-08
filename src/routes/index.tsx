@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/useAuth";
 import { GCSE_TOPICS } from "@/lib/game";
+import { TOPIC_PAGES } from "@/lib/topic-pages";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -358,15 +359,28 @@ function Landing() {
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <SectionHeading>Every GCSE programming topic</SectionHeading>
         <ul className="mt-6 flex flex-wrap gap-2">
-          {GCSE_TOPICS.map((t) => (
-            <li key={t.key} className="rounded-full border border-border px-3 py-1.5 text-sm">
-              {t.label}
-              {"boards" in t ? <span className="ml-1 text-muted-foreground">(AQA)</span> : null}
-            </li>
-          ))}
+          {GCSE_TOPICS.map((t) => {
+            const page = TOPIC_PAGES.find((p) => p.topic === t.key);
+            return (
+              <li key={t.key}>
+                <Link
+                  to="/gcse-python/$slug"
+                  params={{ slug: page?.slug ?? "" }}
+                  className="block rounded-full border border-border px-3 py-1.5 text-sm transition-colors hover:border-primary hover:text-primary"
+                >
+                  {t.label}
+                  {"boards" in t ? <span className="ml-1 text-muted-foreground">(AQA)</span> : null}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <p className="mt-4 text-sm text-muted-foreground">
-          A level has its own separate track, which GCSE students never see.
+          Each topic has its own page with a sample lesson, task and exam question.{" "}
+          <Link to="/gcse-python" className="text-primary underline-offset-4 hover:underline">
+            See every GCSE Python topic
+          </Link>
+          . There's A level practice too, and A level students can use every GCSE topic.
         </p>
       </section>
 
